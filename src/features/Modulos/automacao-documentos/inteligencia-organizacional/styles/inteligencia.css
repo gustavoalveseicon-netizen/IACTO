@@ -1,0 +1,2 @@
+.io { display: grid; gap: 16px; margin-top: 20px; }
+.io-cliente { display: inline-flex; min-height: 38px; align-items: center; padding: 0 12px; border: 1px solid #cfe8ee; border-radius: 9px; color: #17697a; background: #eef9fb; font-size: 12px; font-weight: 700; }

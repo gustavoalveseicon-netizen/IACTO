@@ -1,0 +1,73 @@
+/* ORGANIZAÇÃO DE TAREFAS · janela da tarefa (título, descrição, listas, anexos, comentários e painel lateral). */
+.ot-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; border: 0; white-space: nowrap; clip: rect(0 0 0 0); }
+
+.ot-tarefa { display: grid; gap: 14px; }
+.ot-tarefa-titulo { display: block; width: 100%; min-height: 44px; padding: 8px 10px; overflow: hidden; border: 1px solid transparent; border-radius: 9px; color: var(--ot-texto); background: transparent; font: inherit; font-size: 20px; font-weight: 800; line-height: 1.3; text-align: left; resize: none; overflow-wrap: anywhere; }
+.ot-tarefa-titulo:not([readonly]):hover { border-color: var(--ot-borda); }
+.ot-tarefa-titulo:focus { border-color: var(--ot-azul); outline: 2px solid #8dc2ff; outline-offset: 1px; background: #fff; }
+.ot-tarefa-grade { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 20px; align-items: start; }
+.ot-tarefa-principal { display: grid; gap: 18px; min-width: 0; }
+.ot-tarefa-lateral { padding: 14px; border: 1px solid var(--ot-borda); border-radius: 12px; background: #f6fafd; }
+.ot-tarefa-propriedades { display: grid; gap: 14px; }
+.ot-tarefa-prazo { display: flex; align-items: center; gap: 6px; }
+.ot-tarefa-situacao { justify-self: start; }
+.ot-tarefa-responsaveis { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.ot-tarefa-responsaveis legend { margin-bottom: 6px; padding: 0; color: var(--ot-texto-2); font-size: 12px; font-weight: 700; }
+.ot-tarefa-pessoa { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; }
+.ot-tarefa-pessoa-nome { min-width: 0; overflow-wrap: anywhere; }
+.ot-tarefa-pessoa input, .ot-tarefa-item-texto input { flex: 0 0 auto; width: 16px; height: 16px; accent-color: var(--ot-azul); }
+
+.ot-tarefa-secao { display: grid; gap: 8px; min-width: 0; }
+.ot-tarefa-secao-titulo { margin: 0; font-size: 14px; }
+.ot-tarefa-historico > summary { cursor: pointer; }
+.ot-tarefa-texto { margin: 0; font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ot-tarefa-descricao { min-height: 96px; resize: vertical; line-height: 1.5; }
+.ot-tarefa-acoes { display: flex; gap: 6px; }
+.ot-tarefa-confirmacao { margin-right: auto; align-self: center; color: var(--ot-perigo); font-size: 13px; font-weight: 700; }
+.ot-tarefa-excluir { margin-right: auto; }
+
+.ot-tarefa-itens { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ot-tarefa-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px; border-radius: 8px; }
+.ot-tarefa-item:hover { background: #f1f7fb; }
+.ot-tarefa-item-texto { display: flex; flex: 1; align-items: flex-start; gap: 8px; min-width: 0; padding: 4px 0; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.ot-tarefa-item-texto--feito span { color: var(--ot-texto-3); text-decoration: line-through; }
+.ot-novo-item { display: flex; gap: 6px; }
+.ot-novo-item .ot-input { min-width: 0; min-height: 34px; }
+
+.ot-progresso { display: flex; align-items: center; gap: 8px; }
+.ot-progresso-trilho { flex: 1; height: 8px; overflow: hidden; border-radius: 999px; background: #dbe6ef; }
+.ot-progresso-barra { display: block; height: 100%; border-radius: 999px; background: var(--ot-azul); transition: width .2s; }
+.ot-progresso-barra--completa { background: #2e9a63; }
+.ot-progresso-texto { min-width: 34px; color: var(--ot-texto-2); font-size: 11px; font-weight: 800; }
+
+.ot-checklist { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--ot-borda); border-radius: 10px; }
+.ot-checklist-cabeca { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ot-checklist-titulo { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.ot-checklist-confirmar { display: inline-flex; align-items: center; gap: 6px; color: var(--ot-perigo); font-size: 12px; font-weight: 700; }
+
+.ot-anexos, .ot-comentarios, .ot-historico-lista { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ot-anexo { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--ot-borda); border-radius: 10px; }
+.ot-anexo-miniatura, .ot-anexo-icone { display: grid; flex: 0 0 auto; width: 40px; height: 40px; place-items: center; border-radius: 8px; color: var(--ot-texto-3); background: #eef3f7; object-fit: cover; }
+.ot-anexo-info { display: grid; flex: 1; min-width: 0; }
+.ot-anexo-nome { font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.ot-anexo a.ot-btn { text-decoration: none; }
+.ot-anexo-enviar { position: relative; cursor: pointer; }
+.ot-anexo-enviar:focus-within { outline: 2px solid var(--ot-azul); outline-offset: 1px; }
+.ot-anexo-enviar--desativado { cursor: not-allowed; opacity: .55; }
+.ot-anexo-erros { display: grid; gap: 2px; }
+
+.ot-comentario-novo { display: grid; gap: 6px; }
+.ot-comentario { display: flex; align-items: flex-start; gap: 10px; }
+.ot-comentario-corpo { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 10px; background: #f3f8fc; }
+.ot-comentario-meta { margin: 0 0 3px; color: var(--ot-texto-3); font-size: 12px; }
+.ot-comentario-meta strong { color: var(--ot-texto); }
+.ot-historico-lista li { display: grid; padding: 6px 0; border-bottom: 1px solid #edf2f6; font-size: 13px; line-height: 1.45; }
+
+@media (max-width: 760px) {
+  .ot-tarefa-grade { grid-template-columns: 1fr; }
+  .ot-tarefa-lateral { order: -1; }
+  .ot-tarefa-titulo { font-size: 18px; }
+  .ot-anexo { flex-wrap: wrap; }
+  .ot-dialogo-corpo { padding: 12px 14px; }
+  .ot-dialogo-rodape { padding: 10px 14px; }
+}

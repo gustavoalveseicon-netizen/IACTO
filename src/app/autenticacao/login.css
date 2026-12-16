@@ -1,0 +1,26 @@
+/* TELA DE LOGIN (teste) · fundo em degradê azul, cartão central com o logotipo, os usuários de teste e o botão Entrar. */
+.login { display: grid; min-height: 100vh; place-items: center; padding: 24px 16px; background: radial-gradient(circle at 15% 10%, #dff1ff, transparent 40%), radial-gradient(circle at 90% 90%, #e8defc, transparent 40%), #f3f8fc; }
+.login-cartao { display: grid; gap: 16px; width: min(420px, 100%); padding: 32px 30px 28px; border: 1px solid #dbe8f5; border-radius: 22px; background: #fff; box-shadow: 0 24px 60px rgba(30, 72, 124, .14); }
+.login-logo { width: 150px; max-width: 70%; justify-self: center; margin-bottom: 4px; }
+.login-cartao h1 { margin: 0; color: #12253d; font-size: 24px; text-align: center; letter-spacing: -.03em; }
+.login-sub { margin: -6px 0 4px; color: #6a7f93; font-size: 13px; text-align: center; }
+.login-usuarios { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; }
+.login-usuario { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border: 1px solid #dbe6ef; border-radius: 14px; background: #f8fbfe; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.login-usuario:hover { border-color: #9fc9ef; }
+.login-usuario--ativo { border-color: #0b66e6; background: #eef5ff; box-shadow: 0 0 0 3px rgba(11, 102, 230, .12); }
+.login-usuario input { position: absolute; opacity: 0; pointer-events: none; }
+.login-usuario:has(input:focus-visible) { outline: 3px solid #009ab0; outline-offset: 2px; }
+.login-avatar { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #0aa2ad, #1671e9); font-size: 15px; font-weight: 800; }
+.login-usuario:nth-of-type(2) .login-avatar { background: linear-gradient(135deg, #a64df0, #4a6ff0); }
+.login-usuario-texto { display: grid; gap: 2px; }
+.login-usuario-texto strong { color: #12253d; font-size: 15px; }
+.login-usuario-texto small { color: #7a8d9e; font-size: 12px; }
+.login-entrar { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; margin-top: 6px; border: 0; border-radius: 13px; color: #fff; background: linear-gradient(180deg, #1a78f2, #0750b8); font-size: 15px; font-weight: 800; box-shadow: 0 8px 20px rgba(11, 102, 230, .28); }
+.login-entrar:hover { filter: brightness(1.06); }
+.login-so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.login-senha { display: grid; gap: 6px; margin-top: 2px; color: #42586a; font-size: 13px; font-weight: 700; }
+.login-senha input { min-height: 44px; padding: 8px 14px; border: 1px solid #dbe6ef; border-radius: 12px; background: #f8fbfe; font: inherit; font-weight: 500; }
+.login-senha input:focus { border-color: #0b66e6; outline: 3px solid rgba(11, 102, 230, .15); }
+.login-senha input[aria-invalid] { border-color: #c9564b; }
+.login-erro { min-height: 0; margin: -6px 0 0; color: #b3372d; font-size: 13px; font-weight: 600; }
+.login-erro:empty { display: none; }

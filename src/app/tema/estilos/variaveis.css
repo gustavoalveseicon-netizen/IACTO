@@ -1,0 +1,32 @@
+/* PALETA DO MODO ESCURO · todas as cores do tema vêm daqui.
+   Para mudar um tom, altere SÓ a variável; os outros arquivos usam  var(--t-...). */
+.app[data-tema="escuro"] {
+  color-scheme: dark;
+
+  /* Fundos (do mais fundo ao mais claro) */
+  --t-fundo-base: #050d1b;      /* fundo geral da aplicação */
+  --t-fundo-pagina: #060f20;    /* área de conteúdo */
+  --t-superficie: #0a1a30;      /* cartões e painéis */
+  --t-superficie-2: #0c2140;    /* itens dentro de painéis (atalhos, favoritos) */
+  --t-superficie-3: #10294d;    /* itens ao passar o mouse */
+
+  /* Bordas */
+  --t-borda: #15325a;
+  --t-borda-forte: #1d4a80;
+
+  /* Textos */
+  --t-texto: #eaf2ff;           /* títulos e texto principal */
+  --t-texto-2: #c3d3ea;         /* texto de apoio */
+  --t-texto-3: #9fb4d0;         /* descrições */
+  --t-texto-4: #6f88a8;         /* rodapés e legendas */
+
+  /* Destaques */
+  --t-ciano: #22c8ff;
+  --t-azul: #3b8cff;
+  --t-verde: #2fe08b;
+  --t-laranja: #ffb23a;
+  --t-roxo: #b46bff;
+
+  color: var(--t-texto);
+  background: var(--t-fundo-base);
+}

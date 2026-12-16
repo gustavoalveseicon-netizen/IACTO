@@ -1,0 +1,45 @@
+/* ESTRUTURA ESCURA · o que existe em toda tela: menu lateral, barra superior, fundo e abas laterais.
+   Os elementos vêm de src/app/layout (Sidebar.jsx, Header.jsx, AbasLaterais.jsx) e src/styles/global.css. */
+
+/* ── Menu lateral (Sidebar.jsx) ── */
+.app[data-tema="escuro"] .sidebar { border-right-color: #10284a; background: linear-gradient(180deg, #071225 0%, #050d1b 100%); }
+.app[data-tema="escuro"] .sidebar-brand { border-bottom-color: #10284a; }
+/* O logotipo original é cinza; no escuro ele vira branco. */
+.app[data-tema="escuro"] .sidebar-brand img { filter: brightness(0) invert(1); }
+.app[data-tema="escuro"] .sidebar-label { color: #7f98ba; }
+.app[data-tema="escuro"] .nav-item { color: #d6e4f7; }
+.app[data-tema="escuro"] .nav-item svg { color: #9db6d6; }
+.app[data-tema="escuro"] .nav-item:hover { color: #fff; background: rgba(34, 200, 255, .09); }
+.app[data-tema="escuro"] .nav-item--active, .app[data-tema="escuro"] .nav-item--active:hover { color: #fff; background: linear-gradient(110deg, #0a8fe0, #1668f5); box-shadow: 0 8px 20px rgba(20, 110, 240, .35); }
+.app[data-tema="escuro"] .nav-item--active svg { color: #fff; }
+
+/* Rodapé do menu: a onda azul (imagens/onda-menu.svg) ocupa o espaço que sobra abaixo da navegação,
+   com o botão de recolher no canto inferior esquerdo. O cartão "Precisa de ajuda?" não aparece no escuro. */
+.app[data-tema="escuro"] .sidebar-help { display: none; }
+.app[data-tema="escuro"] .sidebar-bottom { display: flex; flex: 1 1 auto; align-items: flex-end; min-height: 130px; margin-top: 0; padding: 36px 12px 16px; }
+/* A máscara apaga a borda de cima da onda aos poucos, para ela nunca aparecer cortada em linha reta. */
+.app[data-tema="escuro"] .sidebar-bottom::before { background: url('../imagens/onda-menu.svg') left bottom / 100% auto no-repeat; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%); mask-image: linear-gradient(to bottom, transparent 0, #000 45%); }
+.app[data-tema="escuro"] .sidebar-toggle { z-index: 1; margin: 0 0 0 1px; }
+/* Menu recolhido ou celular: sem a onda (a regra clara que a esconde continua valendo). */
+.app[data-tema="escuro"] .sidebar--collapsed .sidebar-bottom::before { display: none; }
+@media (max-height: 700px) {
+  .app[data-tema="escuro"] .sidebar .sidebar-bottom::before { display: block; }
+  .app[data-tema="escuro"] .sidebar--collapsed .sidebar-bottom::before { display: none; }
+}
+
+/* ── Barra superior (Header.jsx) ── */
+.app[data-tema="escuro"] .topbar { border-bottom-color: #10284a; background: rgba(5, 13, 27, .94); }
+.app[data-tema="escuro"] .preview-label { color: #8aa2c2; }
+.app[data-tema="escuro"] .profile { color: #e5eefc; }
+.app[data-tema="escuro"] .header-button { border-color: #1d3a66; color: #dbe7f8; background: #0b1b33; }
+.app[data-tema="escuro"] .header-button:hover { background: #10284a; }
+.app[data-tema="escuro"] .header-button--primary, .app[data-tema="escuro"] .header-button--primary:hover { border-color: #19a3ad; color: #fff; background: #0a6f78; }
+
+/* ── Botões de ícone (menu recolher, fechar etc.) ── */
+.app[data-tema="escuro"] .icon-button { border-color: #1a3a66; color: #b9cbe3; background: #0b1b33; }
+.app[data-tema="escuro"] .icon-button:hover { color: #fff; background: #10284a; }
+
+/* ── Área de conteúdo ── */
+.app[data-tema="escuro"] .main-content { background: radial-gradient(circle at 85% 4%, rgba(17, 80, 160, .3), transparent 38%), var(--t-fundo-pagina); }
+
+/* ── Abas laterais "!" e "?" continuam com as cores próprias (vermelha e azul), sem ajuste. ── */

@@ -1,0 +1,27 @@
+/* ORGANIZAÇÃO DE TAREFAS · sino de notificações e seu painel suspenso. */
+.ot-so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.ot-sino { position: relative; }
+.ot-btn.ot-sino-botao { position: relative; width: 38px; padding: 0; }
+.ot-sino-contador { position: absolute; top: -6px; right: -6px; display: grid; min-width: 18px; height: 18px; place-items: center; padding: 0 4px; border: 2px solid #fff; border-radius: 999px; color: #fff; background: #d6402f; box-sizing: content-box; font-size: 10px; font-weight: 800; line-height: 1; }
+.ot-sino-painel { position: absolute; z-index: 40; top: calc(100% + 6px); right: 0; display: flex; flex-direction: column; width: min(380px, calc(100vw - 24px)); max-height: min(70vh, 480px); border: 1px solid var(--ot-borda); border-radius: 14px; color: var(--ot-texto); background: #fff; box-shadow: 0 18px 50px rgba(16, 36, 54, .24); }
+.ot-sino-cabeca { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 14px 8px; }
+.ot-sino-cabeca h2 { margin: 0; font-size: 15px; }
+.ot-sino-ajuda { padding: 0 14px 8px; border-bottom: 1px solid #edf2f6; }
+.ot-sino-painel > .ot-sino-ajuda:last-child { padding-top: 8px; border-top: 1px solid #edf2f6; border-bottom: 0; }
+.ot-sino-lista { min-height: 0; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.ot-sino-item { display: grid; gap: 3px; padding: 10px 14px 10px 18px; border-bottom: 1px solid #edf2f6; font-size: 13px; line-height: 1.4; }
+.ot-sino-item:last-child { border-bottom: 0; }
+.ot-sino-item--nova { position: relative; background: #eef6ff; }
+.ot-sino-item--nova::before { content: ''; position: absolute; top: 14px; left: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--ot-azul); }
+.ot-sino-item--nova .ot-sino-texto { font-weight: 700; }
+.ot-sino-texto { overflow-wrap: anywhere; }
+.ot-sino-meta { color: var(--ot-texto-3); font-size: 11px; }
+.ot-sino-vazio { display: grid; justify-items: center; gap: 4px; padding: 26px 18px; color: var(--ot-texto-3); text-align: center; }
+.ot-sino-vazio p { margin: 0; color: var(--ot-texto-2); font-size: 13px; font-weight: 700; }
+.ot-sino-vazio .ot-muted { font-weight: 400; color: var(--ot-texto-3); }
+
+@media (max-width: 700px) {
+  .ot-sino { position: static; }
+  .ot-sino-painel { position: fixed; top: var(--ot-sino-topo, 120px); right: 12px; left: 12px; width: auto; max-height: calc(100vh - var(--ot-sino-topo, 120px) - 12px); }
+}

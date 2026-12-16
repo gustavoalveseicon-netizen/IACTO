@@ -1,0 +1,6 @@
+/* JANELAS NO MODO ESCURO · diálogo "Favoritos" (Home) e avisos das abas laterais "!" e "?" (AbasLaterais.jsx). */
+.app[data-tema="escuro"] .favorites-dialog, .app[data-tema="escuro"] .aba-dialogo { border-color: #1a3d6b; color: var(--t-texto); background: var(--t-superficie); box-shadow: 0 24px 70px rgba(0, 0, 0, .6); }
+.app[data-tema="escuro"] .favorites-dialog::backdrop, .app[data-tema="escuro"] .aba-dialogo::backdrop { background: rgba(2, 8, 18, .7); }
+.app[data-tema="escuro"] .dialog-heading p, .app[data-tema="escuro"] .aba-dialogo p { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .favorite-options label { border-top-color: var(--t-borda); color: var(--t-texto-2); }
+.app[data-tema="escuro"] .aba-painel { border-left-color: #1a3d6b; color: var(--t-texto); background: var(--t-superficie); box-shadow: -12px 0 40px rgba(0, 0, 0, .5); }

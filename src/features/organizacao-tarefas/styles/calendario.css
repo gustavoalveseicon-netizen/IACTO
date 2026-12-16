@@ -1,0 +1,60 @@
+/* ORGANIZAÇÃO DE TAREFAS · visão em calendário (grade mensal; no celular os dias mostram só pontos e abrem a lista do dia). */
+.ot-so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.ot-cal { display: grid; gap: 12px; min-width: 0; }
+.ot-cal-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ot-cal-titulo { margin: 0; font-size: 18px; }
+.ot-cal-nav { display: flex; align-items: center; gap: 4px; }
+
+.ot-cal-grade { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid var(--ot-borda); border-radius: 12px; background: #fff; }
+.ot-cal-grade th { padding: 8px 4px; border-bottom: 1px solid var(--ot-borda); color: var(--ot-texto-2); background: #f7fafd; font-size: 12px; font-weight: 800; text-align: center; }
+.ot-cal-dia { height: 100px; padding: 4px; border-right: 1px solid #edf2f6; border-bottom: 1px solid #edf2f6; vertical-align: top; overflow: hidden; }
+.ot-cal-grade tr > td:last-child { border-right: 0; }
+.ot-cal-grade tbody tr:last-child > td { border-bottom: 0; }
+.ot-cal-dia--fora { background: #f8fafc; }
+.ot-cal-dia--fora .ot-cal-numero, .ot-cal-dia--fora .ot-cal-chips { opacity: .5; }
+.ot-cal-numero { display: flex; align-items: center; gap: 6px; padding: 1px 4px; border: 0; border-radius: 8px; color: var(--ot-texto-2); background: transparent; font: inherit; font-size: 12px; font-weight: 800; }
+button.ot-cal-numero:hover { background: #eaf1f7; }
+button.ot-cal-numero:focus-visible, .ot-cal-chip:focus-visible, .ot-cal-mais:focus-visible { outline: 2px solid #8dc2ff; outline-offset: 1px; }
+.ot-cal-dia--hoje { background: #f1f7ff; box-shadow: inset 0 0 0 2px #8dc2ff; }
+.ot-cal-dia--hoje .ot-cal-numero > span:first-child { display: inline-grid; min-width: 22px; height: 22px; place-items: center; padding: 0 4px; border-radius: 999px; color: #fff; background: var(--ot-azul); }
+.ot-cal-pontos { display: none; gap: 3px; }
+.ot-cal-ponto { width: 6px; height: 6px; border-radius: 50%; background: #7a8d9e; }
+.ot-cal-ponto--baixa { background: #3aa66f; }
+.ot-cal-ponto--media { background: #2b7de0; }
+.ot-cal-ponto--alta { background: #e0861a; }
+.ot-cal-ponto--urgente { background: #d6402f; }
+
+.ot-cal-chips, .ot-cal-sem-prazo ul, .ot-cal-dia-lista { margin: 0; padding: 0; list-style: none; }
+.ot-cal-chips { display: grid; gap: 2px; margin-top: 3px; }
+.ot-cal-chips li { min-width: 0; }
+.ot-cal-chip { display: block; width: 100%; padding: 2px 6px; border: 0; border-left: 3px solid transparent; border-radius: 6px; font: inherit; font-size: 11px; font-weight: 700; text-align: left; }
+.ot-cal-chip-texto { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ot-cal-chip--baixa { color: #2d6a4f; background: #def5e8; }
+.ot-cal-chip--media { color: #0c58b0; background: #e1eeff; }
+.ot-cal-chip--alta { color: #99560a; background: #ffeed6; }
+.ot-cal-chip--urgente { color: #a32818; background: #ffe1dc; }
+.ot-cal-chip--atrasada { border-left-color: #d6402f; box-shadow: inset 0 0 0 1px #efb3ab; }
+.ot-cal-chip--hoje { border-left-color: #e0861a; }
+.ot-cal-chip--concluida { opacity: .55; }
+.ot-cal-chip--concluida .ot-cal-chip-texto { text-decoration: line-through; }
+.ot-cal-chip:hover { filter: brightness(.96); }
+.ot-cal-mais { padding: 1px 6px; border: 0; color: var(--ot-azul-escuro); background: transparent; font: inherit; font-size: 11px; font-weight: 800; text-decoration: underline; }
+
+.ot-cal-sem-prazo { padding: 12px 14px; border: 1px solid var(--ot-borda); border-radius: 12px; background: #fff; }
+.ot-cal-sem-prazo h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 14px; }
+.ot-cal-sem-prazo ul { display: flex; flex-wrap: wrap; gap: 6px; }
+.ot-cal-sem-prazo .ot-cal-chip { width: auto; max-width: 260px; padding: 4px 10px; font-size: 12px; }
+
+.ot-cal-dia-lista { display: grid; gap: 8px; }
+.ot-cal-chip--detalhado { padding: 8px 12px; font-size: 13px; }
+.ot-cal-chip-meta { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; opacity: .85; }
+
+@media (max-width: 760px) {
+  .ot-cal-titulo { font-size: 16px; }
+  .ot-cal-dia { height: 54px; padding: 2px; }
+  .ot-cal-numero { flex-direction: column; justify-content: flex-start; width: 100%; height: 100%; padding: 3px 0; gap: 3px; }
+  .ot-cal-pontos { display: flex; }
+  .ot-cal-dia .ot-cal-chips { display: none; }
+  .ot-cal-grade th { font-size: 11px; }
+}

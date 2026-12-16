@@ -1,0 +1,13 @@
+/* ENTRADA DOS ESTILOS DO TEMA — importe só este arquivo (feito em src/main.jsx).
+   Cada arquivo abaixo cuida de uma parte da tela:
+     botao.css      → o botão "Modo escuro / Modo claro" (aparece nos dois temas)
+     variaveis.css  → a paleta de cores do modo escuro (todas as cores ficam aqui)
+     estrutura.css  → o que é comum a toda tela: menu lateral, barra superior, fundo e abas "!" e "?"
+     home.css       → o conteúdo da Home (boas-vindas, módulos, painéis)
+     dialogos.css   → janelas (favoritos e avisos das abas laterais)
+   Regra de ouro: TODA regra escura começa com  .app[data-tema="escuro"]  — assim o modo claro nunca muda. */
+@import './botao.css';
+@import './variaveis.css';
+@import './estrutura.css';
+@import './home.css';
+@import './dialogos.css';

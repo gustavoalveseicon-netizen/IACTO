@@ -1,0 +1,46 @@
+/* ORGANIZAÇÃO DE TAREFAS · visão em lista (tabela no computador, cartões no celular). */
+.ot-so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.ot-lista { display: grid; gap: 10px; min-width: 0; }
+.ot-lista-ordem { display: none; align-items: end; gap: 8px; }
+.ot-lista-ordem .ot-campo { flex: 1; }
+.ot-lista-rolagem { min-width: 0; overflow-x: auto; border: 1px solid var(--ot-borda); border-radius: 12px; background: #fff; }
+.ot-lista-tabela { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ot-lista-tabela th { padding: 0; border-bottom: 1px solid var(--ot-borda); color: var(--ot-texto-2); background: #f7fafd; font-size: 12px; font-weight: 800; text-align: left; white-space: nowrap; }
+.ot-lista-tabela th:not(:has(button)) { padding: 10px 12px; }
+.ot-lista-ordenar { display: inline-flex; width: 100%; align-items: center; gap: 5px; padding: 10px 12px; border: 0; color: inherit; background: transparent; font: inherit; text-align: left; }
+.ot-lista-ordenar:hover { color: var(--ot-azul-escuro); background: #eaf1f7; }
+.ot-lista-ordenar:focus-visible, .ot-lista-titulo:focus-visible { outline: 2px solid #8dc2ff; outline-offset: -2px; }
+.ot-lista-ordenar-neutro { opacity: .45; }
+.ot-lista-tabela th[aria-sort="ascending"], .ot-lista-tabela th[aria-sort="descending"] { color: var(--ot-azul-escuro); }
+.ot-lista-tabela td { padding: 9px 12px; border-bottom: 1px solid #edf2f6; vertical-align: middle; }
+.ot-lista-linha { cursor: pointer; }
+.ot-lista-linha:hover { background: #f4f9fe; }
+.ot-lista-linha:last-child td { border-bottom: 0; }
+.ot-lista-celula-titulo { min-width: 220px; max-width: 420px; }
+.ot-lista-titulo { display: block; max-width: 100%; padding: 2px 0; border: 0; color: var(--ot-texto); background: transparent; font: inherit; font-weight: 700; text-align: left; overflow-wrap: anywhere; }
+.ot-lista-linha:hover .ot-lista-titulo { color: var(--ot-azul-escuro); text-decoration: underline; }
+.ot-lista-linha--concluida .ot-lista-titulo { color: var(--ot-texto-3); text-decoration: line-through; }
+.ot-lista-etapa { max-width: 170px; min-height: 32px; padding: 4px 8px; border: 1px solid var(--ot-borda); border-radius: 8px; color: var(--ot-texto); background: #fff; font: inherit; font-size: 12px; }
+.ot-lista-prazo { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; white-space: nowrap; }
+.ot-lista-resp { display: inline-flex; align-items: center; gap: 8px; }
+.ot-lista-resp-nome { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ot-lista-progresso { display: inline-flex; align-items: center; gap: 8px; color: var(--ot-texto-2); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.ot-lista-barra { display: inline-block; width: 64px; height: 6px; overflow: hidden; border-radius: 999px; background: #e3ebf2; }
+.ot-lista-barra i { display: block; height: 100%; background: var(--ot-ciano); }
+
+.ot-lista-vazio { display: grid; justify-items: center; gap: 6px; padding: 40px 20px; border: 1px dashed var(--ot-borda); border-radius: 12px; color: var(--ot-texto-3); background: #fff; text-align: center; }
+.ot-lista-vazio h2 { margin: 4px 0 0; color: var(--ot-texto); font-size: 16px; }
+
+@media (max-width: 760px) {
+  .ot-lista-ordem { display: flex; }
+  .ot-lista-rolagem { overflow: visible; border: 0; background: transparent; }
+  .ot-lista-tabela, .ot-lista-tabela tbody { display: grid; gap: 10px; }
+  .ot-lista-tabela thead { display: none; }
+  .ot-lista-linha { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--ot-borda); border-radius: 12px; background: #fff; }
+  .ot-lista-tabela td { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding: 0; border: 0; }
+  .ot-lista-tabela td[data-rotulo]::before { content: attr(data-rotulo); flex: 0 0 auto; color: var(--ot-texto-3); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+  .ot-lista-celula-titulo { max-width: none; min-width: 0; }
+  .ot-lista-titulo { font-size: 15px; }
+  .ot-lista-etapa { max-width: 60%; }
+}

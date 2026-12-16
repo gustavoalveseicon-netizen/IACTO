@@ -1,0 +1,29 @@
+/* RESULTADO FINAL · conteúdo do resultado (popup e fim da página) e janela do popup. */
+.vc-final { display: grid; gap: 12px; }
+.vc-final .vc-criterio { margin: 0; }
+.vc-final-secao { display: grid; gap: 10px; margin-top: 6px; padding-top: 16px; border-top: 1px solid #e0eaf2; scroll-margin-top: 12px; }
+.vc-final-secao h3 { margin: 0; color: #21394a; font-size: 17px; }
+
+.vc-final-ambientes { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.vc-final-ambiente { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid #e0eaf2; border-left-width: 4px; border-radius: 10px; background: #fff; }
+.vc-final-ambiente--ok { border-left-color: #1a9c6b; }
+.vc-final-ambiente--neutro { border-left-color: #8799a6; }
+.vc-final-ambiente--aviso { border-left-color: #d79a1d; }
+.vc-final-ambiente--erro { border-left-color: #c9564b; }
+.vc-final-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.vc-final-topo strong { color: #2a4153; font-size: 14px; }
+.vc-final-motivo { color: #6c8190; font-size: 12px; line-height: 1.45; }
+.vc-final-clientes { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.vc-final-clientes > li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 10px; border-radius: 8px; background: #f6f9fb; font-size: 13px; }
+.vc-final-cliente { color: #2a4153; font-weight: 700; }
+.vc-final-pessoa { flex-basis: 100%; color: #42586a; font-size: 12px; }
+
+.vc-popup { width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 0; border-radius: 16px; color: #21394a; background: #fff; box-shadow: 0 24px 60px rgba(16, 38, 58, .35); overflow: hidden; }
+.vc-popup[open] { display: flex; flex-direction: column; }
+.vc-popup::backdrop { background: rgba(16, 38, 58, .5); }
+.vc-popup-cabeca { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px 12px; border-bottom: 1px solid #e0eaf2; }
+.vc-popup-cabeca h2 { margin: 2px 0 0; font-size: 20px; }
+.vc-popup-x { display: grid; width: 34px; height: 34px; place-items: center; border: 0; border-radius: 10px; color: #42586a; background: #eef3f6; cursor: pointer; }
+.vc-popup-x:hover { background: #e1eaf0; }
+.vc-popup-corpo { flex: 1; min-height: 0; padding: 16px 20px; overflow-y: auto; }
+.vc-popup-rodape { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: 12px 20px 16px; border-top: 1px solid #e0eaf2; }

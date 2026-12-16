@@ -1,0 +1,3 @@
+.automacao-categoria .monitoring-grid { grid-auto-rows: 1fr; }
+.automacao-categoria .monitoring-card--pink { --accent: #dd1764; --icon-bg: #ffe6f0; --button-text: #a90949; }
+.automacao-categoria .monitoring-card--teal { --accent: #009c91; --icon-bg: #dff9f4; --button-text: #006d65; }

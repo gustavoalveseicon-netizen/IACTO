@@ -1,0 +1,41 @@
+# Organização de Tarefas
+
+Aba do menu lateral com um quadro Kanban no estilo Trello: quadros pessoais ou compartilhados, etapas, tarefas, prazos, prioridades, responsáveis, comentários, anexos, histórico e notificações.
+
+> **Demonstração**: o login é de teste (`src/app/autenticacao`: Gustavo Berreto e Isis Almeida) e não há servidor. Os dados ficam no `localStorage` do navegador, então os dois usuários, em abas diferentes, compartilham quadros: ao adicionar "Isis Almeida" (por nome, e-mail ou usuário) o quadro aparece na conta dela. Outras pessoas continuam sendo nomes simulados; o seletor **"Atuar como (teste)"**, no cabeçalho do quadro, troca quem está agindo para testar permissões e notificações. Abas abertas do mesmo navegador se atualizam entre si.
+
+## Onde está cada coisa
+
+| Pasta / arquivo | O que é |
+| --- | --- |
+| `pages/OrganizacaoTarefasPage.jsx` | Página da aba: decide entre a tela inicial e a tela de um quadro. |
+| `pages/QuadroPage.jsx` | Tela de um quadro: cabeçalho, filtros e a visão escolhida (Kanban, Lista ou Calendário). |
+| `hooks/useOrganizacaoTarefas.js` | Estado do módulo: carrega, aplica ações, salva e acompanha outras abas. |
+| `services/armazenamento.js` | Guarda e lê os dados (`localStorage`). **Único arquivo a trocar** para usar um banco de dados. |
+| `lib/modelo.js` | Constantes (etapas padrão, prioridades, perfis, limites) e fábricas dos dados. |
+| `lib/permissoes.js` | Quem pode o quê: Proprietário (controle total), Editor (cria e edita tarefas), Visualizador (somente leitura). |
+| `lib/reducer.js` | Todas as mudanças de dados (ações), com checagem de permissão e registro no histórico. |
+| `lib/consultas.js` | Leituras: filtros, prazos, pendências, atividades, notificações, calendário. |
+| `components/inicio/` | Tela inicial: apresentação, lista de quadros, pendências/atividades e criação de quadro. |
+| `components/quadro/` | Cabeçalho, filtros, compartilhamento, histórico e notificações do quadro. |
+| `components/kanban/` | Colunas, cartões e arrastar e soltar. |
+| `components/tarefa/` | Janela da tarefa: descrição, subtarefas, checklists, comentários, anexos e histórico. |
+| `components/lista/`, `components/calendario/` | As outras duas formas de ver as tarefas. |
+| `components/DialogoBase.jsx`, `Avatar.jsx` | Peças compartilhadas (janela modal e avatares). |
+| `styles/` | Um CSS por área; todas as classes começam com `ot-`. |
+
+Testes: `tests/organizacao-tarefas*.test.js` (lógica pura).
+
+## Regras principais
+
+- Etapas padrão: A fazer, Em andamento, Em validação, Concluído. A **última etapa é sempre a de conclusão**.
+- Quadro **pessoal** é só do criador; **compartilhado** aceita outros participantes (por nome, e-mail ou usuário). Um quadro só volta a ser pessoal sem outros participantes.
+- Anexos: até 5 por tarefa e 400 KB cada, guardados no próprio navegador.
+- Notificações: o que **outras** pessoas fizeram e diz respeito a quem agiu (atribuições, mudanças de acesso, alterações nas tarefas dele).
+
+## Para virar produto
+
+1. Trocar `services/armazenamento.js` por chamadas a um servidor com banco de dados.
+2. Trocar o login de teste (`src/app/autenticacao`) pela conta autenticada do IACTO e buscar participantes reais.
+3. Remover o seletor "Atuar como" (`components/quadro/CabecalhoQuadro.jsx`).
+4. Fazer o servidor repetir as checagens de `lib/permissoes.js`.

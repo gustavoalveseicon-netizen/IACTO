@@ -1,0 +1,3 @@
+.automacao-ferramentas { max-width: 1088px; margin: 0 auto; }
+.automacao-voltar { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 16px; padding: 7px 0; border: 0; color: #075bd5; background: transparent; font-size: 13px; font-weight: 700; }
+.automacao-voltar:hover { text-decoration: underline; }

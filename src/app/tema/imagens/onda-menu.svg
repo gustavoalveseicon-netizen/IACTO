@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Onda azul do rodapé do menu lateral no modo escuro (usada por estilos/estrutura.css).
+     Camadas, de baixo para cima: fundo azul-marinho, brilho central, fitas translúcidas e fios de luz. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 300" preserveAspectRatio="xMinYMax slice">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050d1b" stop-opacity="0"/>
+      <stop offset="1" stop-color="#03101f" stop-opacity=".9"/>
+    </linearGradient>
+    <radialGradient id="brilho" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#5db4ff" stop-opacity="1"/>
+      <stop offset=".4" stop-color="#1e78ff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#0a3a8a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fita" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0b3f9a" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#2a8bff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#8fd0ff" stop-opacity=".15"/>
+    </linearGradient>
+    <linearGradient id="fio" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a8bff" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#7fc4ff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#bfe6ff" stop-opacity=".25"/>
+    </linearGradient>
+    <filter id="suave" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="fino" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".6"/></filter>
+  </defs>
+
+  <rect width="280" height="300" fill="url(#fundo)"/>
+  <ellipse cx="170" cy="176" rx="125" ry="22" transform="rotate(-24 170 176)" fill="url(#brilho)" filter="url(#suave)"/>
+
+  <!-- fitas translúcidas -->
+  <path d="M-10 262 C 50 252 112 214 168 176 C 205 152 245 140 290 138 L290 160 C 245 166 208 184 160 212 C 108 242 50 272 -10 280 Z" fill="url(#fita)"/>
+  <path d="M10 292 C 70 270 130 232 190 196 C 225 176 258 164 290 160 L290 176 C 255 184 222 202 180 226 C 128 256 70 288 10 300 Z" fill="url(#fita)" opacity=".6"/>
+  <path d="M96 214 C 150 176 210 126 290 84 L290 100 C 220 140 166 186 118 226 Z" fill="url(#fita)" opacity=".35"/>
+
+  <!-- fios de luz -->
+  <g fill="none" stroke="url(#fio)" stroke-linecap="round" filter="url(#fino)">
+    <path d="M-10 266 C 52 254 114 214 170 176 C 207 152 247 141 290 139" stroke-width="1.6"/>
+    <path d="M-10 272 C 56 262 118 224 176 188 C 212 166 250 154 290 150" stroke-width="1" opacity=".8"/>
+    <path d="M0 284 C 64 272 126 236 186 200 C 220 180 256 168 290 164" stroke-width=".8" opacity=".6"/>
+    <path d="M100 216 C 156 176 214 130 290 90" stroke-width=".9" opacity=".55"/>
+    <path d="M126 222 C 176 186 228 146 290 112" stroke-width=".7" opacity=".4"/>
+  </g>
+</svg>

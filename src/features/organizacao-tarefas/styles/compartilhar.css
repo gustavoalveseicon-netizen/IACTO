@@ -1,0 +1,49 @@
+/* ORGANIZAÇÃO DE TAREFAS · compartilhamento: tipo do quadro, participantes, formulário de convite e permissões. */
+.ot-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ot-aviso-demo { margin: 0; padding: 9px 12px; border: 1px solid #cfe2f6; border-radius: 10px; color: #1f3a57; background: #f0f7ff; font-size: 12.5px; line-height: 1.5; }
+.ot-aviso-ok { margin: 0; padding: 8px 12px; border-radius: 10px; color: #1e6b45; background: #def5e8; font-size: 12.5px; font-weight: 700; }
+.ot-bloco { display: grid; gap: 9px; }
+.ot-bloco h3 { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 14px; }
+
+/* Tipo do quadro (cartões selecionáveis, usados como <label> com rádio ou como <button>) */
+.ot-tipos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ot-tipo { position: relative; display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border: 1.5px solid var(--ot-borda); border-radius: 12px; color: var(--ot-texto); background: #fff; font: inherit; text-align: left; cursor: pointer; }
+.ot-tipo:hover:not(:disabled) { border-color: #aacbf0; background: #f6faff; }
+.ot-tipo input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.ot-tipo:focus-within { outline: 3px solid #8dc2ff; outline-offset: 2px; }
+.ot-tipo--ativo { border-color: var(--ot-azul); background: #eef6ff; box-shadow: 0 0 0 1px var(--ot-azul) inset; }
+.ot .ot-tipo--ativo:disabled { opacity: 1; cursor: default; }
+.ot-tipo-icone { display: inline-grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border-radius: 10px; color: var(--ot-azul); background: #e1eeff; }
+.ot-tipo-texto { display: grid; gap: 2px; min-width: 0; font-size: 12px; line-height: 1.4; color: var(--ot-texto-2); }
+.ot-tipo-texto strong { color: var(--ot-texto); font-size: 13.5px; }
+
+/* Lista de participantes */
+.ot-pessoas { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ot-pessoas--compacta { max-height: 150px; overflow-y: auto; }
+.ot-pessoa { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #e7eef4; border-radius: 10px; background: #fbfdff; }
+.ot-pessoa-dados { display: grid; flex: 1; gap: 1px; min-width: 0; font-size: 13px; overflow-wrap: anywhere; }
+.ot-pessoa .ot-pessoa-perfil { width: 150px; min-width: 0; flex: 0 0 150px; min-height: 34px; }
+.ot-confirma { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; color: #8a2f22; font-size: 12px; font-weight: 700; }
+
+/* Formulário "Adicionar pessoa" */
+.ot-form-pessoa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px; border: 1px dashed #b9d4ec; border-radius: 12px; background: #f6faff; }
+.ot-sugestoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: #5a6b7d; }
+.ot-sugestao { border: 1px solid #b9d4ec; background: #fff; color: #1f5fbf; border-radius: 999px; padding: 4px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+.ot-sugestao:hover { background: #eaf3ff; }
+.ot-form-pessoa-botao { align-self: end; }
+.ot-form-pessoa-erro { grid-column: 1 / -1; }
+.ot-vazio-compartilhar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border: 1px dashed #b9d4ec; border-radius: 12px; background: #f6faff; }
+
+/* Permissões */
+.ot-permissoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.ot-permissao { display: grid; align-content: start; gap: 6px; padding: 10px 12px; border: 1px solid #e7eef4; border-radius: 10px; }
+.ot-permissao dt, .ot-permissao dd { margin: 0; }
+.ot-permissao dd { color: var(--ot-texto-2); font-size: 12.5px; }
+
+@media (max-width: 700px) {
+  .ot-tipos, .ot-permissoes { grid-template-columns: 1fr; }
+  .ot-form-pessoa { grid-template-columns: 1fr; }
+  .ot-pessoa { flex-wrap: wrap; }
+  .ot-pessoa-dados { flex-basis: calc(100% - 52px); }
+  .ot-pessoa .ot-pessoa-perfil { flex: 1 1 120px; }
+}

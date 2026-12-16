@@ -1,0 +1,50 @@
+/* ORGANIZAÇÃO DE TAREFAS · estilos base compartilhados (botões, campos, chips, janelas, avatares).
+   Todas as classes do módulo começam com `ot-`. Cada área tem seu próprio arquivo em styles/. */
+.ot { --ot-azul: #0b66e6; --ot-azul-escuro: #0750b8; --ot-ciano: #008b9e; --ot-texto: #172a3f; --ot-texto-2: #4b6075; --ot-texto-3: #7a8d9e; --ot-borda: #dbe6ef; --ot-fundo: #f3f8fc; --ot-card: #fff; --ot-perigo: #c2402f; color: var(--ot-texto); }
+.ot button:disabled { cursor: not-allowed; opacity: .55; }
+.ot-muted { margin: 0; color: var(--ot-texto-3); font-size: 12px; line-height: 1.5; }
+
+/* Botões */
+.ot-btn { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; gap: 7px; padding: 7px 14px; border: 1px solid var(--ot-borda); border-radius: 9px; color: var(--ot-texto-2); background: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.ot-btn:hover:not(:disabled) { background: #f1f7fb; }
+.ot-btn--primario { border-color: var(--ot-azul); color: #fff; background: linear-gradient(180deg, #1a78f2, var(--ot-azul-escuro)); }
+.ot-btn--primario:hover:not(:disabled) { background: linear-gradient(180deg, #2a86ff, var(--ot-azul)); }
+.ot-btn--perigo { border-color: #efc4be; color: var(--ot-perigo); background: #fff7f6; }
+.ot-btn--pequeno { min-height: 30px; padding: 4px 10px; font-size: 12px; }
+.ot-icone-botao { display: inline-grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; padding: 0; border: 0; border-radius: 8px; color: var(--ot-texto-3); background: transparent; }
+.ot-icone-botao:hover:not(:disabled) { color: var(--ot-texto); background: #eaf1f7; }
+
+/* Campos */
+.ot-campo { display: grid; gap: 5px; color: var(--ot-texto-2); font-size: 12px; font-weight: 700; }
+.ot-campo input, .ot-campo select, .ot-campo textarea, .ot-input { width: 100%; min-height: 38px; padding: 8px 10px; border: 1px solid var(--ot-borda); border-radius: 9px; color: var(--ot-texto); background: #fff; font: inherit; font-size: 13px; font-weight: 500; }
+.ot-campo textarea { min-height: 84px; resize: vertical; }
+.ot-campo input:focus, .ot-campo select:focus, .ot-campo textarea:focus, .ot-input:focus { outline: 2px solid #8dc2ff; outline-offset: 1px; }
+.ot-erro { margin: 0; color: var(--ot-perigo); font-size: 12px; }
+
+/* Selos e prioridades */
+.ot-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; color: var(--ot-texto-2); background: #eef3f7; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.ot-prioridade--baixa { color: #2d6a4f; background: #def5e8; }
+.ot-prioridade--media { color: #0c58b0; background: #e1eeff; }
+.ot-prioridade--alta { color: #99560a; background: #ffeed6; }
+.ot-prioridade--urgente { color: #a32818; background: #ffe1dc; }
+.ot-prazo--atrasada { color: #a32818; background: #ffe1dc; }
+.ot-prazo--hoje { color: #99560a; background: #ffeed6; }
+.ot-prazo--proxima { color: #7a5a00; background: #fff4cc; }
+.ot-prazo--concluida { color: #2d6a4f; background: #def5e8; }
+
+/* Avatares */
+.ot-avatar { display: inline-grid; flex: 0 0 auto; place-items: center; border: 2px solid #fff; border-radius: 50%; color: #fff; font-weight: 800; line-height: 1; }
+.ot-avatar--resto { color: var(--ot-texto-2); background: #dbe6ef; }
+.ot-pilha { display: inline-flex; }
+.ot-pilha .ot-avatar + .ot-avatar { margin-left: -8px; }
+
+/* Janelas */
+.ot-dialogo { width: min(560px, calc(100% - 28px)); max-height: calc(100% - 28px); padding: 0; border: 1px solid var(--ot-borda); border-radius: 16px; color: var(--ot-texto); background: #fff; box-shadow: 0 24px 70px rgba(16, 36, 54, .28); }
+.ot-dialogo--sm { width: min(420px, calc(100% - 28px)); }
+.ot-dialogo--lg { width: min(860px, calc(100% - 28px)); }
+.ot-dialogo::backdrop { background: rgba(16, 36, 54, .5); }
+.ot-dialogo[open] { display: flex; flex-direction: column; }
+.ot-dialogo-cabeca { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px 12px; border-bottom: 1px solid #edf2f6; }
+.ot-dialogo-cabeca h2 { margin: 0 0 3px; font-size: 18px; }
+.ot-dialogo-corpo { display: grid; flex: 1; align-content: start; gap: 14px; min-height: 0; padding: 16px 20px; overflow-y: auto; }
+.ot-dialogo-rodape { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid #edf2f6; background: #fafcfe; }
