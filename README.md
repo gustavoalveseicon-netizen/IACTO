@@ -109,7 +109,7 @@ Em **Automação & Documentos → Verificação de Cadastro**, entre com a conta
 
 ## Login de teste e Organização de Tarefas
 
-Ao abrir o app aparece a tela de login com dois usuários de teste (**Gustavo Barreto** e **Isis Almeida**) e o botão **Entrar** (sem senha); a sessão vale por aba e **Sair** volta ao login. Código e instruções em `src/app/autenticacao/` (README próprio).
+Ao abrir o app aparece a tela inicial de login. **Login a mão** leva ao formulário de usuários de teste; a opção Microsoft e o suporte ainda não estão disponíveis. A sessão vale por aba e **Sair** volta ao login. Código e instruções em `src/app/autenticacao/` (README próprio).
 
 A aba **Organização de Tarefas** (`src/features/organizacao-tarefas/`, README próprio) é um quadro Kanban no estilo Trello. Os dados ficam no `localStorage` e as ações são registradas em nome do usuário logado; os dois usuários de teste compartilham quadros (adicione um ao outro em *Compartilhar*).
 

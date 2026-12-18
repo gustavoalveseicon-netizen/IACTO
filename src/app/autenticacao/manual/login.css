@@ -1,6 +1,8 @@
 /* TELA DE LOGIN (teste) · fundo em degradê azul, cartão central com o logotipo, os usuários de teste e o botão Entrar. */
 .login { display: grid; min-height: 100vh; place-items: center; padding: 24px 16px; background: radial-gradient(circle at 15% 10%, #dff1ff, transparent 40%), radial-gradient(circle at 90% 90%, #e8defc, transparent 40%), #f3f8fc; }
 .login-cartao { display: grid; gap: 16px; width: min(420px, 100%); padding: 32px 30px 28px; border: 1px solid #dbe8f5; border-radius: 22px; background: #fff; box-shadow: 0 24px 60px rgba(30, 72, 124, .14); }
+.login-voltar { display: inline-flex; align-items: center; justify-self: start; gap: 6px; padding: 4px 0; border: 0; color: #356087; background: transparent; font-size: 13px; font-weight: 700; }
+.login-voltar:hover { color: #0750b8; }
 .login-logo { width: 150px; max-width: 70%; justify-self: center; margin-bottom: 4px; }
 .login-cartao h1 { margin: 0; color: #12253d; font-size: 24px; text-align: center; letter-spacing: -.03em; }
 .login-sub { margin: -6px 0 4px; color: #6a7f93; font-size: 13px; text-align: center; }
