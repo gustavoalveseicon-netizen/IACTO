@@ -11,6 +11,8 @@ npm run dev
 
 Abra o endereço informado pelo Vite. Em desenvolvimento, o próprio Vite inicia a API local. Para servir o build localmente, execute `npm run build` e depois `npm start`; acesse `http://127.0.0.1:3101`. O servidor escuta apenas conexões locais.
 
+Para a versão temporária de testes na Vercel, com API em Vercel Functions e sem banco de dados, consulte [Vercel/README.md](Vercel/README.md) e suas limitações.
+
 ## Acompanhamento de OSs
 
 Abra **Monitoração & Saúde do Ambiente → Acompanhamento de OSs**, entre com sua conta ACTO e selecione o cliente e o serviço. Não há login separado no IACTO. O servidor guarda o token ACTO em memória e expõe à interface apenas uma sessão temporária; reiniciar o servidor encerra as sessões. Nenhuma senha é gravada.
