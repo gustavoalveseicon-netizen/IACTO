@@ -25,10 +25,32 @@
 .qa-codigo strong { font-size: 30px; letter-spacing: 4px; }
 .qa-codigo a { color: #3b82f6; }
 .qa-diagnostico { margin-top: 24px; }
+.qa-resumo { margin: 20px 0; padding: 18px; border: 1px solid var(--t-borda, #d6e2f0); border-radius: 10px; background: var(--t-superficie-2, #f6f9fd); }
+.qa-nota { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; font-weight: 700; }
+.qa-nota strong { font-size: 2rem; }
+.qa-resumo-categorias { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.qa-resumo-categoria { display: grid; gap: 4px; padding: 10px; border: 1px solid var(--t-borda, #d6e2f0); border-left: 4px solid #64748b; border-radius: 8px; }
+.qa-resumo-categoria[data-estado="Aprovado"] { border-left-color: #16a34a; }
+.qa-resumo-categoria[data-estado="Com defeito"] { border-left-color: #dc2626; }
+.qa-resumo-categoria[data-estado="Em investigação"] { border-left-color: #d97706; }
+.qa-resumo-categoria span { font-size: .85rem; }
+.qa-legenda-severidade { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.qa-legenda-severidade span, .qa-achado-tag { padding: 4px 8px; border: 1px solid var(--qa-cor, #64748b); border-radius: 6px; background: var(--t-superficie, #fff); font-size: .8rem; font-weight: 700; }
+.qa-severidade--critica { --qa-cor: #dc2626; }
+.qa-severidade--alta { --qa-cor: #ea580c; }
+.qa-severidade--media { --qa-cor: #ca8a04; }
+.qa-severidade--baixa { --qa-cor: #16a34a; }
+.qa-severidade--informativa { --qa-cor: #2563eb; }
+.qa-legenda-severidade span { border-left: 5px solid var(--qa-cor); }
 .qa-achado { margin-top: 16px; padding: 20px; border: 1px solid var(--t-borda, #d6e2f0); border-left: 4px solid #64748b; border-radius: 8px; min-width: 0; }
 .qa-achado--defeito-confirmado { border-left-color: #ef4444; }
 .qa-achado--falso-positivo, .qa-achado--correto { border-left-color: #22c55e; }
 .qa-achado--investigar { border-left-color: #f59e0b; }
+.qa-achado[class*="qa-severidade--"] { border-left-color: var(--qa-cor); }
+.qa-achado-cabecalho { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.qa-achado-tag { border-left: 5px solid var(--qa-cor, #64748b); }
+.qa-achado-local { color: var(--t-texto-2, #42526e); font-size: .85rem; }
+.qa-achado h4 { font-size: 1rem; margin: 8px 0; }
 .qa-achado dt { font-weight: 700; margin-top: 12px; }
 .qa-achado dd { margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .qa-achado pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; max-height: 360px; overflow: auto; }

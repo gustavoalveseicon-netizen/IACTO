@@ -6,6 +6,7 @@ import { ocultarSegredos } from './autenticacao.js';
 import { ocultarPii, ocultarSegredos as ocultarCredenciais } from '../../../src/features/Modulos/automacao-documentos/inteligencia-organizacional/lib/isis.js';
 
 export const CLASSIFICACOES = ['defeito-confirmado', 'investigar', 'falso-positivo', 'correto', 'inconclusivo'];
+export const SEVERIDADES = ['critica', 'alta', 'media', 'baixa', 'informativa'];
 const LEITURAS_LISTA = new Set([
   '/api/Formulario/PesquisarCamposComValor', '/api/Formulario/PesquisarCampos',
   '/api/Integracao/pesquisarIntegracoesMapeamento', '/api/Integracao/pesquisarMapeamentosParametroPorIntegracao',
@@ -41,12 +42,16 @@ export function montarEvidencias(relatorio, fontes = []) {
     evidencias.push(evidencia);
     return evidencia.id;
   }
-  incluir('fluxo', relatorio.svc);
+  const fluxoId = incluir('fluxo', relatorio.svc);
+  itens.push({ id: 'verificacao:gerais:geral', titulo: 'Serviço / configurações gerais', evidencias: [fluxoId] });
   for (const et of relatorio.etapas) {
     const id = incluir('etapa', { codEtapa: et.codEtapa, nome: et.nome, sequencia: et.sequencia,
       codFormulario: et.codFormulario, estruturaAdm: et.estruturaAdm, estruturaExe: et.estruturaExe,
       estruturaCon: et.estruturaCon, acoes: et.acoes, alertas: et.alertas, eventos: et.eventos }, et.codEtapa);
     itens.push({ id: `etapa:${et.codEtapa}`, titulo: et.nome, evidencias: [id] });
+    for (const [tipo, titulo] of [['estruturas', 'estruturas de acesso'], ['alertas', 'alertas'], ['eventos', 'eventos']]) {
+      itens.push({ id: `verificacao:${tipo}:${et.codEtapa}`, titulo: `${et.nome} / ${titulo}`, evidencias: [id], etapas: [et.codEtapa] });
+    }
     const detalhe = fontes.find(f => f.caminho.startsWith('/api/Etapa/Carregar?') &&
       new URL(f.caminho, 'http://localhost').searchParams.get('codEtapa') === String(et.codEtapa));
     if (detalhe) incluir('configuracao-etapa', detalhe.dados?.data ?? detalhe.dados, et.codEtapa);
@@ -82,8 +87,31 @@ export function montarEvidencias(relatorio, fontes = []) {
       });
     });
   }
+  const categoriasFonte = {
+    dependencias: 'dependencias', 'vinculos-usuario': 'dependencias',
+    'regras-formulario': 'condicoes', 'valores-automaticos': 'carregamento',
+    'configuracao-consulta': 'consultas', consultas: 'consultas', 'abertura-servico': 'carregamento',
+    'campos-unificados': 'unificacao', responsabilidades: 'responsabilidades',
+    'campos-responsabilidade': 'responsabilidades', 'caixas-pdf': 'pdf',
+    'anexos-subscritos': 'pdf', 'campos-etapa': 'gerais', 'condicoes-alerta': 'alertas',
+  };
+  const gruposFonte = new Map();
+  const nomesFonte = { dependencias: 'Dependências e vínculos', condicoes: 'Condições e regras',
+    carregamento: 'Carregamento de dados', consultas: 'Consultas', unificacao: 'Unificação de campos',
+    responsabilidades: 'Responsabilidades', pdf: 'PDF e anexos', gerais: 'Configurações gerais', alertas: 'Alertas' };
   for (const fonte of fontes.filter(f => f.categoria)) {
-    incluir(fonte.categoria, fonte.dados?.data ?? fonte.dados, fonte.etapa);
+    const id = incluir(fonte.categoria, fonte.dados?.data ?? fonte.dados, fonte.etapa);
+    const categoria = categoriasFonte[fonte.categoria];
+    if (!categoria) continue;
+    const chave = `${categoria}:${fonte.etapa ?? 'geral'}`;
+    if (!gruposFonte.has(chave)) gruposFonte.set(chave, { categoria, etapa: fonte.etapa, evidencias: [] });
+    gruposFonte.get(chave).evidencias.push(id);
+  }
+  for (const grupo of gruposFonte.values()) {
+    const etapa = relatorio.etapas.find(e => String(e.codEtapa) === String(grupo.etapa));
+    itens.push({ id: `fonte:${grupo.categoria}:${grupo.etapa ?? 'geral'}`,
+      titulo: `${etapa?.nome || 'Serviço'} / ${nomesFonte[grupo.categoria]}`, evidencias: grupo.evidencias,
+      ...(etapa ? { etapas: [etapa.codEtapa] } : {}) });
   }
   relatorio.copias.forEach((copia, idx) => {
     const id = incluir('copia', copia);
@@ -104,18 +132,31 @@ export function validarDiagnostico(texto, itens, evidencias, parcial) {
   catch { throw new ErroActo('A Ísis não retornou JSON válido. Nenhum diagnóstico foi considerado aprovado.', 502); }
   if (!Array.isArray(dados.resultados) || dados.resultados.length !== itens.length) throw new ErroActo('A Ísis retornou cobertura incompleta dos itens investigados.', 502);
   const permitidos = new Set(evidencias.map(e => e.id)), esperados = new Set(itens.map(i => i.id)), vistos = new Set();
+  const porId = new Map(itens.map(i => [i.id, i]));
   for (const r of dados.resultados) {
     if (!r || !esperados.has(r.id) || vistos.has(r.id) || !CLASSIFICACOES.includes(r.classificacao) ||
       !['problema', 'evidencia', 'impacto', 'correcao', 'rastreio'].every(k => typeof r[k] === 'string' && r[k].trim()) ||
       !Array.isArray(r.evidencias) || r.evidencias.some(id => !permitidos.has(id))) throw new ErroActo('Diagnóstico da Ísis fora do contrato ou com evidências inexistentes.', 502);
     if (r.classificacao !== 'inconclusivo' && !r.evidencias.length) throw new ErroActo('A Ísis classificou um item sem evidência verificável.', 502);
+    if (r.classificacao !== 'inconclusivo' && !porId.get(r.id).evidencias.some(id => r.evidencias.includes(id))) {
+      throw new ErroActo('A Ísis concluiu um item sem citar sua evidência principal.', 502);
+    }
+    if (r.classificacao === 'falso-positivo' && !r.id.startsWith('qa:')) {
+      throw new ErroActo('Falso positivo só pode classificar um apontamento do QA clássico.', 502);
+    }
+    if (r.classificacao === 'defeito-confirmado' &&
+        (!SEVERIDADES.includes(r.severidade) || !['sim', 'nao', 'incerto'].includes(r.impactoCliente))) {
+      throw new ErroActo('A Ísis não informou severidade e impacto no cliente válidos para um defeito confirmado.', 502);
+    }
     if (parcial && ['defeito-confirmado', 'falso-positivo', 'correto'].includes(r.classificacao)) {
       throw new ErroActo('A Ísis tentou concluir um item apesar de uma coleta incompleta. Refaça a coleta.', 502);
     }
     vistos.add(r.id);
   }
   return dados.resultados.map(r => ({ id: r.id, classificacao: r.classificacao, problema: r.problema,
-    evidencia: r.evidencia, impacto: r.impacto, correcao: r.correcao, rastreio: r.rastreio, evidencias: r.evidencias }));
+    evidencia: r.evidencia, impacto: r.impacto, correcao: r.correcao, rastreio: r.rastreio, evidencias: r.evidencias,
+    severidade: r.classificacao === 'defeito-confirmado' ? r.severidade : null,
+    impactoCliente: r.classificacao === 'defeito-confirmado' ? r.impactoCliente : null }));
 }
 
 export function compactarEvidencias(evidencias) {
@@ -163,9 +204,11 @@ Quando houver evidência de abertura da primeira etapa, compare-a com a configur
 Não há teste de execução de OS nem garantia de sucesso de integração. Um mapeamento de saída é evidência de configuração, não prova de valor recebido em produção. Se CBO_ORIGEM não tem cópia, investigue a integração que recebe o ID e produz CBO_ORIGEM antes de concluir. Falta de cópia pode ser falso positivo; falta de evidência é inconclusiva.
 Para cada cópia ausente, rastreie também cópias de outras etapas ou de campos com nomes diferentes, regras, fórmulas, valores automáticos, consultas, integrações e unificações disponíveis nas evidências. Uma cópia de uma etapa anterior pode trazer o valor original sem preservar eventuais alterações na etapa intermediária. Uma fórmula ou fonte alternativa só refuta o apontamento se as evidências demonstrarem que ela entrega o dado necessário no momento apropriado; não suponha execução, equivalência ou persistência. Se isso não estiver demonstrado, classifique como investigar ou inconclusivo e indique como verificar, sem prescrever criar cópia como fato comprovado.
 Examine dados gerais, invisibilidade, dependências, vínculos, responsabilidades, alertas, eventos, consultas, unificações, anexos subscritos e PDF quando houver evidência. Não suponha persistência ou disponibilidade dos valores entre etapas: indique inconclusivo quando a configuração ou execução não demonstrar o comportamento.
-Compare com descrição, regras esperadas e documentos, sem inventar requisito de negócio. Considere registros e configurações corretos também. Categorias: defeito-confirmado (prova da falha de configuração e requisito explícito), investigar (inconsistência ainda não comprovada), falso-positivo (apontamento refutado por evidência), correto (configuração demonstradamente coerente), inconclusivo (dados insuficientes).
-Responda SOMENTE JSON {"resultados":[{"id":"ID recebido","classificacao":"categoria","problema":"diagnóstico ou situação correta","evidencia":"explicação da prova e limites","impacto":"impacto ou ausência dele","correcao":"correção recomendada ou nenhuma","rastreio":"origem → preenchimento → campo → etapas seguintes, indicando vínculos e lacunas","evidencias":["E1"]}]}.
-Inclua exatamente um resultado para CADA item pedido. Use apenas IDs de evidência fornecidos. Em listas de ações ou regras, {"evidencia":"E..."} referencia o conteúdo completo da evidência de mesmo ID neste lote. Em coleta parcial, use somente investigar/inconclusivo. Não interprete ausência de dados como ausência de configuração.`;
+Compare com descrição, regras esperadas e documentos, sem inventar requisito de negócio. Considere registros e configurações corretos também. Categorias: defeito-confirmado (prova da falha de configuração e requisito explícito), investigar (inconsistência ainda não comprovada), falso-positivo (somente itens com ID qa:, quando o apontamento clássico for refutado por evidência), correto (configuração demonstradamente coerente), inconclusivo (dados insuficientes).
+Os itens de verificação devem ser avaliados especificamente para a etapa ou serviço indicados, considerando todas as suas evidências principais. Ausência de alerta ou evento não é defeito por si só. Se a necessidade ou funcionamento não puder ser verificado, use inconclusivo. Estruturas de administração, execução e acompanhamento têm funções diferentes; não suponha que acompanhamento substitua execução.
+Se houver defeito confirmado, informe severidade critica (impede serviço ou perda grave), alta (impacto importante), media (falha situacional), baixa (impacto pontual) ou informativa. Informe impactoCliente como sim quando impedir o cliente de selecionar, visualizar ou usar o serviço; nao apenas quando a evidência permitir excluir esse impacto; caso contrário incerto. Para outras classificações use null. Não invente execução nem severidade confirmada para suspeitas. Escreva problema e correção de forma objetiva, indicando o local conhecido da configuração.
+Responda SOMENTE JSON {"resultados":[{"id":"ID recebido","classificacao":"categoria","severidade":"critica|alta|media|baixa|informativa ou null","impactoCliente":"sim|nao|incerto ou null","problema":"diagnóstico ou situação correta","evidencia":"explicação da prova e limites","impacto":"impacto ou ausência dele","correcao":"correção recomendada ou nenhuma","rastreio":"origem → preenchimento → campo → etapas seguintes, indicando vínculos e lacunas","evidencias":["E1"]}]}.
+Inclua exatamente um resultado para CADA item pedido. Use apenas IDs de evidência fornecidos e cite pelo menos uma evidência principal do item para toda conclusão diferente de inconclusivo. Em listas de ações ou regras, {"evidencia":"E..."} referencia o conteúdo completo da evidência de mesmo ID neste lote. Em coleta parcial, use somente investigar/inconclusivo. Não interprete ausência de dados como ausência de configuração.`;
 
 export async function investigarFluxo({ acto, sessao, codFluxo, codCatalogo, modelo, expectativa = '', documentos = '',
   autenticacao, dono, signal, progresso = () => {} }) {
@@ -387,7 +430,7 @@ export async function investigarFluxo({ acto, sessao, codFluxo, codCatalogo, mod
   if (sessao.clientId !== contexto.clientId) throw new ErroActo('O cliente mudou durante a investigação. Refaça o QA.', 409);
   if (sessao.bearerToken === tokenInicial) sessao.bearerToken = contexto.bearerToken;
   return { fluxo: relatorio.svc, geradoEm: new Date().toISOString(), modelo, parcial: falhas.length > 0,
-    falhas: sanitizarContexto(falhas), evidencias, resultados, consumo,
+    falhas: sanitizarContexto(falhas), evidencias, itens: sanitizarContexto(itens), resultados, consumo,
     escopo: fontes.some(f => f.categoria === 'abertura-servico')
       ? 'Configuração e resposta inicial do serviço; integrações e execução de OS não testadas.'
       : 'Diagnóstico de configuração; abertura do serviço, integrações e execução de OS não verificadas.' };

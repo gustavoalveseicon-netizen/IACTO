@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { requisitarQa } from '../services/qaService.js';
+import { organizarDiagnostico, SEVERIDADES } from './resumo.js';
 
 const rotulos = { 'defeito-confirmado': 'Defeitos confirmados', investigar: 'Precisam de investigação',
   'falso-positivo': 'Falsos positivos', correto: 'Configurações corretas', inconclusivo: 'Inconclusivos' };
@@ -78,11 +79,14 @@ export default function InvestigacaoIsis({ sessao, obterRelatorio, revisao }) {
     }
   }
   function exportar() {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(resultado, null, 2)], { type: 'application/json' }));
+    const { percentual, situacao, categorias, bloqueioCliente, desconhecido } = organizarDiagnostico(resultado);
+    const dados = { ...resultado, resumo: { percentual, situacao, categorias, bloqueioCliente, desconhecido } };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }));
     const a = document.createElement('a'); a.href = url; a.download = `isis_qa_${resultado.fluxo.codFluxo}.json`; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  const visiveis = resultado?.resultados.filter(r => !filtro || r.classificacao === filtro) || [];
+  const resumo = resultado ? organizarDiagnostico(resultado) : null;
+  const visiveis = resumo?.linhas.filter(r => !filtro || r.classificacao === filtro) || [];
   const escolhido = modelos.find(m => m.id === modelo);
   const numero = valor => valor == null ? 'não informado' : valor.toLocaleString('pt-BR');
   return <section className="qa-caixa qa-isis">
@@ -119,13 +123,32 @@ export default function InvestigacaoIsis({ sessao, obterRelatorio, revisao }) {
       <h3>{resultado.fluxo.nome}</h3><p>{resultado.escopo} · {resultado.resultados.length} itens · {new Date(resultado.geradoEm).toLocaleString('pt-BR')}</p>
       {resultado.consumo && <p>Consumo informado pelo Copilot: {numero(resultado.consumo.entrada)} tokens de entrada · {numero(resultado.consumo.saida)} de saída · {numero(resultado.consumo.total)} no total · {resultado.consumo.chamadas} chamada(s). O custo depende da licença e das tarifas da conta.</p>}
       {resultado.parcial && <p className="qa-erro">Coleta parcial. As conclusões estão limitadas a investigação/inconclusivo.</p>}
+      <div className="qa-resumo">
+        <div className="qa-nota"><strong>{resumo.percentual}%</strong><span>{resumo.situacao}</span></div>
+        <p>Nota da configuração avaliada: cada diagnóstico de defeito confirmado desconta pontos conforme a severidade.
+          Um impacto confirmado no cliente impede a aprovação; pendências e coleta parcial exigem investigação.
+          O mesmo defeito pode aparecer em mais de um diagnóstico. A nota não testa a execução real nem garante o funcionamento do serviço.</p>
+        <div className="qa-legenda-severidade" aria-label="Desconto por severidade">
+          {Object.entries(SEVERIDADES).map(([id, s]) => <span className={`qa-severidade--${id}`} key={id}>
+            {s.nome}: −{s.desconto} pontos</span>)}
+        </div>
+        {resumo.bloqueioCliente && <p className="qa-erro">Não aprovado: há defeito confirmado com impacto no cliente.</p>}
+        {resumo.desconhecido && <p className="qa-erro">Não é possível concluir a aprovação: falta localização, severidade ou avaliação do impacto no cliente.</p>}
+        <div className="qa-resumo-categorias">{resumo.categorias.map(c => <div key={c.id} className="qa-resumo-categoria" data-estado={c.estado}>
+          <strong>{c.nome}</strong><span>{c.estado} · {c.total} item(ns)</span>
+        </div>)}</div>
+        <p>“Não avaliado” não significa aprovado. Consulte também as evidências e os itens inconclusivos.</p>
+      </div>
       <div className="qa-classificacoes"><button aria-pressed={!filtro} onClick={() => setFiltro('')}>Todos ({resultado.resultados.length})</button>
         {Object.entries(rotulos).map(([id, texto]) => <button key={id} aria-pressed={filtro === id} onClick={() => setFiltro(id)}>
           {texto} ({resultado.resultados.filter(r => r.classificacao === id).length})</button>)}</div>
-      {visiveis.map(r => <article className={`qa-achado qa-achado--${r.classificacao}`} key={r.id}>
-        <span>{rotulos[r.classificacao]} · {r.id}</span><h4>{r.problema}</h4>
-        <dl><dt>Evidência</dt><dd>{r.evidencia}</dd><dt>Rastreamento dos dados</dt><dd>{r.rastreio}</dd>
-          <dt>Impacto</dt><dd>{r.impacto}</dd><dt>Como corrigir</dt><dd>{r.correcao}</dd></dl>
+      {visiveis.map(r => <article className={`qa-achado qa-achado--${r.classificacao} ${r.severidade ? `qa-severidade--${r.severidade}` : ''}`} key={r.id}>
+        <div className="qa-achado-cabecalho"><strong>{r.locais.length ? r.locais.join(' → ') : r.contextoGeral ? 'Serviço · configuração geral' : 'Etapa não identificada'}</strong>
+          <span className="qa-achado-tag">{r.severidade ? `Severidade ${SEVERIDADES[r.severidade]?.nome || 'não informada'}` : rotulos[r.classificacao]}</span></div>
+        <p className="qa-achado-local">{r.titulo} · {r.id}</p><h4>{r.problema}</h4>
+        <dl><dt>Impacto</dt><dd>{r.impacto}</dd><dt>Como corrigir</dt><dd>{r.correcao}</dd></dl>
+        <details><summary>Evidência e rastreamento</summary><dl><dt>Evidência</dt><dd>{r.evidencia}</dd>
+          <dt>Rastreamento dos dados</dt><dd>{r.rastreio}</dd></dl></details>
         <details><summary>Configuração e evidências citadas</summary>{r.evidencias.map(id => <pre key={id}>
           {JSON.stringify(resultado.evidencias.find(e => e.id === id), null, 2)}</pre>)}</details>
       </article>)}

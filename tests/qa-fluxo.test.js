@@ -400,8 +400,8 @@ test('requisições completas enviam menos bytes mantendo todos os itens e evid�
   };
   const resultado = await investigarFluxo({ acto, sessao: s(), codFluxo: 3, modelo: 'teste',
     expectativa: 'Preservar CBO_ORIGEM', autenticacao, dono: 'conta', signal: new AbortController().signal });
-  assert.equal(resultado.resultados.length, 9);
-  assert.equal(pedidos.length, 2);
+  assert.equal(resultado.resultados.length, resultado.itens.length);
+  assert(pedidos.length >= 2);
   const originais = new Map(resultado.evidencias.map(e => [e.id, e]));
   let bytesAtual = 0, bytesAnterior = 0;
   for (const { mensagens, carga } of pedidos) {
@@ -422,6 +422,11 @@ test('diagnóstico não aceita cobertura incompleta, provas inventadas ou conclu
   assert.throws(() => validarDiagnostico('{"resultados":[]}', itens, evidencias, false), /incompleta/);
   assert.throws(() => validarDiagnostico(JSON.stringify({ resultados: [resultadoModelo(itens[0], 'inventada')] }), itens, evidencias, false), /inexistentes/);
   assert.throws(() => validarDiagnostico(JSON.stringify(valido), itens, evidencias, true), /coleta incompleta/);
+  const defeito = { ...resultadoModelo(itens[0], 'E1', 'defeito-confirmado'), severidade: 'media', impactoCliente: 'nao' };
+  assert.equal(validarDiagnostico(JSON.stringify({ resultados: [defeito] }), itens, evidencias, false)[0].severidade, 'media');
+  assert.throws(() => validarDiagnostico(JSON.stringify({ resultados: [{ ...defeito, impactoCliente: 'talvez' }] }), itens, evidencias, false), /severidade e impacto/);
+  assert.throws(() => validarDiagnostico(JSON.stringify({ resultados: [resultadoModelo(itens[0], 'E1', 'falso-positivo')] }), itens, evidencias, false), /Falso positivo/);
+  assert.throws(() => validarDiagnostico(JSON.stringify({ resultados: [resultadoModelo(itens[0], 'E2')] }), itens, [...evidencias, { id: 'E2' }], false), /evidência principal/);
 });
 test('investigação faz nova coleta somente leitura, usa referências e cobre todos os itens', async t => {
   const { auth, chamadas } = authFake(t, { cofre: cofreMemoria([{ id: 'conta', login: 'teste', token: 'ghu_ficticio' }]) });
@@ -429,12 +434,19 @@ test('investigação faz nova coleta somente leitura, usa referências e cobre t
   const acto = actoFake(), resultado = await investigarFluxo({ acto, sessao: s(), codFluxo: 3, modelo: 'modelo-ficticio',
     expectativa: 'O CBO deve vir da integração.', documentos: 'Manual fictício do processo.', autenticacao: auth, dono: 'conta',
     signal: new AbortController().signal, progresso: p => progresso.push(p) });
-  assert.deepEqual(resultado.resultados.map(r => r.id), ['etapa:1', 'formulario:1:10', 'campo:1:100', 'acao:1:0', 'condicao:1:0:0']);
+  const ids = resultado.resultados.map(r => r.id);
+  for (const id of ['etapa:1', 'verificacao:estruturas:1', 'verificacao:alertas:1', 'verificacao:eventos:1',
+    'formulario:1:10', 'campo:1:100', 'acao:1:0', 'condicao:1:0:0', 'verificacao:gerais:geral',
+    'fonte:dependencias:1', 'fonte:alertas:1', 'fonte:condicoes:1', 'fonte:carregamento:1',
+    'fonte:consultas:1', 'fonte:pdf:geral', 'fonte:responsabilidades:geral', 'fonte:unificacao:geral']) assert(ids.includes(id), id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(resultado.itens.length, resultado.resultados.length);
   assert.equal(resultado.parcial, false);
-  assert.deepEqual(resultado.consumo, { chamadas: 1, entrada: 120, saida: 40, total: 160 });
+  assert.deepEqual(resultado.consumo, { chamadas: Math.ceil(ids.length / 8),
+    entrada: 120 * Math.ceil(ids.length / 8), saida: 40 * Math.ceil(ids.length / 8), total: 160 * Math.ceil(ids.length / 8) });
   assert(acto.chamadas.every(c => c.metodo === 'GET'));
   assert(progresso.some(p => p.fase === 'Coletando configurações' && /Etapa 1 de 1/.test(p.detalhe)));
-  assert(progresso.some(p => p.fase === 'Ísis analisando as evidências' && /Lote 1 de 1/.test(p.detalhe)));
+  assert(progresso.some(p => p.fase === 'Ísis analisando as evidências' && /Lote 1 de \d+/.test(p.detalhe)));
   assert.equal(progresso.at(-1).fase, 'Finalizando o relatório');
   const pedido = JSON.parse(chamadas.find(c => c.url.endsWith('/chat/completions')).opts.body);
   assert(pedido.messages[1].content.includes('Manual fictício')); assert(pedido.messages[1].content.includes('CBO_ORIGEM'));
@@ -462,7 +474,7 @@ test('progresso acompanha a investigação ativa e é isolado por identificador 
   const estado = await (await api.chamar(`/isis/progresso?id=${id}`)).json();
   assert.equal(estado.ativo, true);
   assert.equal(estado.progresso.fase, 'Ísis analisando as evidências');
-  assert.match(estado.progresso.detalhe, /Lote 1 de 1/);
+  assert.match(estado.progresso.detalhe, /Lote 1 de \d+/);
   assert.deepEqual(await (await api.chamar(`/isis/progresso?id=${'b'.repeat(32)}`)).json(), { ativo: false });
   const outraSessao = await (await fetch(`${api.base}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username: 'outro', password: 'ficticia', destino: 'acto' }) })).json();
@@ -532,7 +544,7 @@ test('modelos são atualizados da conta com limites e multiplicador apenas quand
 test('limite de entrada não desconta saída e lotes são divididos sem descartar evidências', async () => {
   const pedidos = [];
   const autenticacao = {
-    modelos: async () => [{ id: 'teste', entrada: 9600, janela: null, saida: 8192 }],
+    modelos: async () => [{ id: 'teste', entrada: 10900, janela: null, saida: 8192 }],
     conversar: async (_dono, _modelo, mensagens, saida) => {
       const dados = JSON.parse(mensagens[1].content); pedidos.push({ dados, saida });
       return { texto: JSON.stringify({ resultados: dados.itens.map(i => resultadoModelo(i, i.evidencias[0])) }),
@@ -541,7 +553,7 @@ test('limite de entrada não desconta saída e lotes são divididos sem descarta
   };
   const resultado = await investigarFluxo({ acto: actoFake(), sessao: s(), codFluxo: 3, modelo: 'teste',
     expectativa: 'regra '.repeat(400), autenticacao, dono: 'conta', signal: new AbortController().signal });
-  assert.equal(resultado.resultados.length, 5);
+  assert.equal(resultado.resultados.length, resultado.itens.length);
   assert(pedidos.length > 1, `Esperava divisão de lote, recebeu ${pedidos.length}`);
   assert.equal(resultado.consumo.total, pedidos.length * 15);
   assert(pedidos.every(p => p.dados.evidencias.some(e => e.tipo === 'regra-esperada')));
