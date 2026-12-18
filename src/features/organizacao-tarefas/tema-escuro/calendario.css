@@ -1,0 +1,30 @@
+/* MODO ESCURO · Organização de Tarefas · visão em calendário (grade mensal e lista do dia). */
+.app[data-tema="escuro"] .ot-cal-titulo { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-cal-grade { border-color: var(--t-borda); background: var(--t-superficie); }
+.app[data-tema="escuro"] .ot-cal-grade th { border-bottom-color: var(--t-borda); color: var(--t-texto-2); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-cal-dia { border-right-color: var(--t-borda); border-bottom-color: var(--t-borda); }
+.app[data-tema="escuro"] .ot-cal-dia--fora { background: var(--t-fundo-base); }
+.app[data-tema="escuro"] .ot-cal-numero { color: var(--t-texto-2); }
+.app[data-tema="escuro"] button.ot-cal-numero:hover { color: var(--t-texto); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] button.ot-cal-numero:focus-visible, .app[data-tema="escuro"] .ot-cal-chip:focus-visible, .app[data-tema="escuro"] .ot-cal-mais:focus-visible { outline-color: var(--t-ciano); }
+.app[data-tema="escuro"] .ot-cal-dia--hoje { background: rgba(34, 200, 255, .08); box-shadow: inset 0 0 0 2px rgba(34, 200, 255, .65); }
+.app[data-tema="escuro"] .ot-cal-dia--hoje .ot-cal-numero > span:first-child { color: #04121f; background: var(--t-ciano); }
+.app[data-tema="escuro"] .ot-cal-ponto { background: var(--t-texto-4); }
+.app[data-tema="escuro"] .ot-cal-ponto--baixa { background: var(--t-verde); }
+.app[data-tema="escuro"] .ot-cal-ponto--media { background: var(--t-azul); }
+.app[data-tema="escuro"] .ot-cal-ponto--alta { background: var(--t-laranja); }
+.app[data-tema="escuro"] .ot-cal-ponto--urgente { background: #ff5c4a; }
+
+/* Tarefas no calendário (mesmas cores dos chips de prioridade) */
+.app[data-tema="escuro"] .ot-cal-chip--baixa { color: #8cf0bf; background: rgba(47, 224, 139, .15); }
+.app[data-tema="escuro"] .ot-cal-chip--media { color: #9cc4ff; background: rgba(59, 140, 255, .2); }
+.app[data-tema="escuro"] .ot-cal-chip--alta { color: #ffd089; background: rgba(255, 178, 58, .16); }
+.app[data-tema="escuro"] .ot-cal-chip--urgente { color: #ff9d92; background: rgba(255, 92, 74, .18); }
+.app[data-tema="escuro"] .ot-cal-chip--atrasada { border-left-color: #ff5c4a; box-shadow: inset 0 0 0 1px rgba(255, 92, 74, .45); }
+.app[data-tema="escuro"] .ot-cal-chip--hoje { border-left-color: var(--t-laranja); }
+.app[data-tema="escuro"] .ot-cal-chip--concluida { opacity: .75; }
+.app[data-tema="escuro"] .ot-cal-chip:hover { filter: brightness(1.25); }
+.app[data-tema="escuro"] .ot-cal-mais { color: var(--t-ciano); }
+
+.app[data-tema="escuro"] .ot-cal-sem-prazo { border-color: var(--t-borda); background: var(--t-superficie); }
+.app[data-tema="escuro"] .ot-cal-sem-prazo h3 { color: var(--t-texto); }

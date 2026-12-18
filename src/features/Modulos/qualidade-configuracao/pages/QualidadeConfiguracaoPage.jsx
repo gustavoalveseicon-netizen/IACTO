@@ -1,4 +1,4 @@
-import { Bot, ClipboardCheck, Info, Layers3, SlidersHorizontal, WandSparkles } from 'lucide-react';
+import { Bot, ClipboardCheck, Info, Layers3, SlidersHorizontal } from 'lucide-react';
 import CategoriaModulos from '../../components/CategoriaModulos.jsx';
 
 function IlustracaoQualidade() {
@@ -26,7 +26,6 @@ function IlustracaoQualidade() {
 
 const modules = [
   { name: 'Auditoria', description: 'Auditoria da configuração dos serviços e geração de relatórios.', icon: ClipboardCheck, color: 'blue' },
-  { name: 'Editor de Formulários com IA', description: 'Edição de formulários do ACTO com assistência de IA.', icon: WandSparkles, color: 'green' },
   { name: 'Implantação IA', description: 'Planejamento e edição de formulários com assistência de IA.', icon: Bot, color: 'purple' },
 ];
 

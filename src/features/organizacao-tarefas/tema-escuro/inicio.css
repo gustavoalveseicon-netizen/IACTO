@@ -1,0 +1,84 @@
+/* MODO ESCURO · Organização de Tarefas · tela inicial: apresentação, quadros, resumo e janela "Criar quadro". */
+
+/* Apresentação */
+.app[data-tema="escuro"] .ot-hero { border-color: var(--t-borda); background: linear-gradient(110deg, #0a1a30 5%, #0b2342 62%, #0d2f5c); box-shadow: 0 10px 28px rgba(0, 0, 0, .4); }
+.app[data-tema="escuro"] .ot-hero h1 { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-hero-topo p { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .ot-hero-divisor { background: var(--t-borda-forte); }
+.app[data-tema="escuro"] .ot-hero-lista { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .ot-hero-beneficio { color: #3ee0c4; }
+.app[data-tema="escuro"] .ot-hero-icone { box-shadow: 0 8px 18px rgba(20, 110, 240, .45); }
+.app[data-tema="escuro"] .ot-hero-contorno { border-color: var(--t-azul); color: #9cc4ff; background: rgba(59, 140, 255, .1); box-shadow: none; }
+.app[data-tema="escuro"] .ot-hero-contorno:hover:not(:disabled) { color: #fff; background: rgba(59, 140, 255, .24); }
+.app[data-tema="escuro"] .ot-hero-onda { opacity: .5; }
+/* Ilustração: as cores claras do notebook viram tons escuros da paleta. */
+.app[data-tema="escuro"] .ot-hero-arte [fill="#bcd4f3"] { fill: #1d4a80; }
+.app[data-tema="escuro"] .ot-hero-arte [fill="#dbeafc"] { fill: #0f2c52; }
+.app[data-tema="escuro"] .ot-hero-arte [fill="#aac0dc"] { fill: #2a4f80; }
+.app[data-tema="escuro"] .ot-hero-arte [fill="#c9d7ea"] { fill: #3a679f; }
+.app[data-tema="escuro"] .ot-hero-arte [fill="#1f2d4a"] { fill: #3a8cff; }
+.app[data-tema="escuro"] .ot-hero-arte [fill="#f7fbff"] { fill: #071428; }
+.app[data-tema="escuro"] .ot-hero-arte [fill="#e0ecfb"] { fill: #0c2140; }
+.app[data-tema="escuro"] .ot-hero-arte [fill="#bcd3f3"] { fill: #2c5a94; }
+.app[data-tema="escuro"] .ot-hero-arte [fill="#edf3fb"] { fill: #0f2a4d; }
+.app[data-tema="escuro"] .ot-hero-arte rect[fill="#fff"] { fill: #162f55; }
+.app[data-tema="escuro"] .ot-hero-arte [fill="#cfdcee"] { fill: #35609a; }
+.app[data-tema="escuro"] .ot-hero-arte [fill="#dfe8f4"] { fill: #2a4c7e; }
+.app[data-tema="escuro"] .ot-hero-arte [fill="#dff5ea"] { fill: #0f3a2c; }
+.app[data-tema="escuro"] .ot-hero-arte [fill="#8da7c8"] { fill: #4f84c7; }
+.app[data-tema="escuro"] .ot-hero-arte [fill="#f4f7fb"] { fill: #cfe0f5; }
+
+/* Convites e tarefas atribuídas */
+.app[data-tema="escuro"] .ot-painel--convites, .app[data-tema="escuro"] .ot-painel--atribuidas { box-shadow: 0 10px 28px rgba(0, 0, 0, .38); }
+.app[data-tema="escuro"] .ot-painel-icone, .app[data-tema="escuro"] .ot-atribuidas-titulo > svg { color: var(--t-ciano); }
+.app[data-tema="escuro"] .ot-painel-cabeca p { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .ot-convite { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-convite-icone { background: rgba(59, 140, 255, .16); }
+.app[data-tema="escuro"] .ot-convite-divisor { background: var(--t-borda-forte); }
+.app[data-tema="escuro"] .ot-convite-texto span { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .ot-convite-selo { color: #6df0b2; background: rgba(47, 224, 139, .15); }
+.app[data-tema="escuro"] .ot-btn--aceitar { border-color: #19b57b; color: #fff; background: linear-gradient(180deg, #19b57b, #0b8f5f); box-shadow: 0 6px 14px rgba(15, 158, 107, .35); }
+.app[data-tema="escuro"] .ot-btn--recusar { border-color: var(--t-borda-forte); color: var(--t-texto-2); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-btn--recusar svg { color: #ff7a6e; }
+.app[data-tema="escuro"] .ot-btn--recusar:hover:not(:disabled) { border-color: #8a3a34; background: rgba(255, 92, 80, .12); }
+.app[data-tema="escuro"] .ot-convites-vazio { border-color: var(--t-borda-forte); color: var(--t-texto-2); }
+.app[data-tema="escuro"] .ot-chip--convite { color: #ffcf7a; background: rgba(255, 178, 58, .16); }
+.app[data-tema="escuro"] .ot-convites-vazio svg { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .ot-atribuidas-vazio { border-top-color: var(--t-borda); color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-atribuidas-arte { color: #5b9bff; background: radial-gradient(circle at 50% 40%, #0f2a4d, #0a1a30); }
+.app[data-tema="escuro"] .ot-atribuidas-arte > span { background: #1fb8a6; }
+
+/* Painéis */
+.app[data-tema="escuro"] .ot-painel { border-color: var(--t-borda); background: var(--t-superficie); box-shadow: 0 8px 22px rgba(0, 0, 0, .3); }
+.app[data-tema="escuro"] .ot-painel-titulo { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-grupo-titulo { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .ot-grupo-contagem { color: #9cc4ff; background: rgba(59, 140, 255, .2); }
+
+/* Cartões de quadro */
+.app[data-tema="escuro"] .ot-quadro-cartao { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-quadro-cartao:hover { border-color: var(--t-azul); background: var(--t-superficie-3); box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
+.app[data-tema="escuro"] .ot-quadro-cartao:focus-visible, .app[data-tema="escuro"] .ot-quadro-novo:focus-visible, .app[data-tema="escuro"] .ot-resumo-item:focus-visible, .app[data-tema="escuro"] .ot-tipo:focus-visible { outline-color: var(--t-ciano); }
+.app[data-tema="escuro"] .ot-quadro-cartao-topo strong { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-quadro-descricao-curta, .app[data-tema="escuro"] .ot-quadro-numeros { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .ot-quadro-data { color: var(--t-texto-4); }
+.app[data-tema="escuro"] .ot-barra { background: var(--t-fundo-base); }
+.app[data-tema="escuro"] .ot-barra > span { background: linear-gradient(90deg, #1fb86f, var(--t-verde)); }
+.app[data-tema="escuro"] .ot-quadro-novo { border-color: var(--t-borda-forte); color: #9cc4ff; background: rgba(59, 140, 255, .06); }
+.app[data-tema="escuro"] .ot-quadro-novo:hover { border-color: var(--t-ciano); color: #fff; background: rgba(34, 200, 255, .1); }
+.app[data-tema="escuro"] .ot-perfil--proprietario { color: #d6b0ff; background: rgba(180, 107, 255, .18); }
+.app[data-tema="escuro"] .ot-perfil--editor { color: #9cc4ff; background: rgba(59, 140, 255, .2); }
+.app[data-tema="escuro"] .ot-perfil--visualizador { color: var(--t-texto-2); background: var(--t-superficie-3); }
+
+/* Estado vazio */
+.app[data-tema="escuro"] .ot-vazio-icone { color: var(--t-ciano); background: rgba(34, 200, 255, .12); }
+
+/* Resumo (pendências e atividades) */
+.app[data-tema="escuro"] .ot-resumo-item { border-color: var(--t-borda); color: var(--t-texto); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-resumo-item:hover { border-color: var(--t-azul); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .ot-resumo-texto strong { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-resumo-lista { scrollbar-color: var(--t-borda-forte) transparent; }
+
+/* Janela "Criar quadro" */
+.app[data-tema="escuro"] .ot-grupo-campos > legend { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .ot-cor--ativa { box-shadow: 0 0 0 2px var(--t-superficie), 0 0 0 4px var(--t-texto); }
+.app[data-tema="escuro"] .ot-cor:focus-within { outline-color: var(--t-ciano); }

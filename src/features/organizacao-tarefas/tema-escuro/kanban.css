@@ -1,0 +1,36 @@
+/* MODO ESCURO · Organização de Tarefas · Kanban: colunas, cartões arrastáveis, indicador de soltura e menu flutuante. */
+
+/* Colunas */
+.app[data-tema="escuro"] .ot-coluna { border-color: var(--t-borda); background: var(--t-fundo-base); }
+.app[data-tema="escuro"] .ot-coluna--alvo { border-color: var(--t-ciano); background: rgba(34, 200, 255, .08); box-shadow: 0 0 0 1px var(--t-ciano) inset; }
+.app[data-tema="escuro"] .ot-coluna-nome { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-coluna-contador { color: var(--t-texto-2); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .ot-coluna-lista { scrollbar-color: var(--t-borda-forte) transparent; }
+.app[data-tema="escuro"] .ot-coluna-vazia { border-color: var(--t-borda-forte); color: var(--t-texto-4); }
+.app[data-tema="escuro"] .ot-coluna-adicionar { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .ot-coluna-adicionar:hover { color: var(--t-texto); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-coluna-nova { border-color: var(--t-borda-forte); background: var(--t-superficie); }
+.app[data-tema="escuro"] .ot-kanban-nova-etapa { border-color: var(--t-borda-forte); color: var(--t-texto-3); background: rgba(10, 26, 48, .6); }
+.app[data-tema="escuro"] .ot-kanban-nova-etapa:hover { border-color: var(--t-ciano); color: #fff; background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-kanban-colunas { scrollbar-color: var(--t-borda-forte) transparent; }
+
+/* Cartões */
+.app[data-tema="escuro"] .ot-cartao { border-color: var(--t-borda); background: var(--t-superficie-2); box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.app[data-tema="escuro"] .ot-cartao:hover { border-color: var(--t-azul); background: var(--t-superficie-3); box-shadow: 0 6px 14px rgba(0, 0, 0, .45); }
+.app[data-tema="escuro"] .ot-cartao--arrastando { opacity: .4; }
+.app[data-tema="escuro"] .ot-cartao-titulo { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-cartao--concluido .ot-cartao-titulo { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .ot-cartao--antes::before, .app[data-tema="escuro"] .ot-cartao--depois::after { background: var(--t-ciano); box-shadow: 0 0 8px rgba(34, 200, 255, .7); }
+.app[data-tema="escuro"] .ot-cartao-corpo:focus-visible, .app[data-tema="escuro"] .ot-menu-botao:focus-visible, .app[data-tema="escuro"] .ot-coluna-adicionar:focus-visible, .app[data-tema="escuro"] .ot-menu-item:focus-visible { outline-color: var(--t-ciano); }
+.app[data-tema="escuro"] .ot-indicador { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .ot-indicador--completo { color: var(--t-verde); }
+
+/* Menu flutuante (cartão e etapa) */
+.app[data-tema="escuro"] .ot-menu { border-color: var(--t-borda-forte); color: var(--t-texto); background: var(--t-superficie-2); box-shadow: 0 14px 36px rgba(0, 0, 0, .6); scrollbar-color: var(--t-borda-forte) transparent; }
+.app[data-tema="escuro"] .ot-menu-titulo { color: var(--t-texto-4); }
+.app[data-tema="escuro"] .ot-menu-item { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-menu-item:hover:not(:disabled), .app[data-tema="escuro"] .ot-menu-item:focus-visible { background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .ot-menu-item--perigo { color: #ff9d92; }
+.app[data-tema="escuro"] .ot-menu-item--perigo:hover:not(:disabled) { background: rgba(255, 92, 74, .16); }
+.app[data-tema="escuro"] .ot-menu-item:disabled { color: var(--t-texto-4); }
+.app[data-tema="escuro"] .ot-menu-item[aria-current="true"] { color: var(--t-texto-3); }

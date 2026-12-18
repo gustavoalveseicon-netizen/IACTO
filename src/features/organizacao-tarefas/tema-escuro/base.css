@@ -1,0 +1,62 @@
+/* MODO ESCURO · Organização de Tarefas · base compartilhada (variáveis do módulo, botões, campos, chips, avatares e janelas).
+   Os arquivos claros usam  var(--ot-...) ; aqui essas variáveis são trocadas pelas da paleta escura (app/tema/estilos/variaveis.css),
+   então a maior parte das cores muda sozinha. As regras abaixo cobrem o que está com cor fixa no CSS claro. */
+.app[data-tema="escuro"] .ot {
+  --ot-azul: #3b8cff; --ot-azul-escuro: #9cc4ff; --ot-ciano: var(--t-ciano);
+  --ot-texto: var(--t-texto); --ot-texto-2: var(--t-texto-2); --ot-texto-3: var(--t-texto-3);
+  --ot-borda: var(--t-borda); --ot-fundo: var(--t-fundo-pagina); --ot-card: var(--t-superficie); --ot-perigo: #ff8a7d;
+  color-scheme: dark; color: var(--t-texto);
+}
+.app[data-tema="escuro"] .ot-muted { color: var(--t-texto-3); }
+
+/* Botões */
+.app[data-tema="escuro"] .ot-btn { border-color: var(--t-borda-forte); color: var(--t-texto-2); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-btn:hover:not(:disabled) { color: var(--t-texto); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .ot-btn--primario { border-color: #2f7fee; color: #fff; background: linear-gradient(180deg, #1f7bf0, #0f55c4); }
+.app[data-tema="escuro"] .ot-btn--primario:hover:not(:disabled) { background: linear-gradient(180deg, #3d90ff, #1b68de); }
+.app[data-tema="escuro"] .ot-btn--perigo { border-color: rgba(255, 138, 125, .45); color: #ff9d92; background: rgba(255, 92, 74, .12); }
+.app[data-tema="escuro"] .ot-btn--perigo:hover:not(:disabled) { color: #ffb4ab; background: rgba(255, 92, 74, .22); }
+.app[data-tema="escuro"] .ot button:disabled { opacity: .45; }
+.app[data-tema="escuro"] .ot-btn:focus-visible, .app[data-tema="escuro"] .ot-icone-botao:focus-visible, .app[data-tema="escuro"] .ot-link:focus-visible { outline: 2px solid var(--t-ciano); outline-offset: 2px; }
+.app[data-tema="escuro"] .ot-icone-botao { color: var(--t-texto-3); background: transparent; }
+.app[data-tema="escuro"] .ot-icone-botao:hover:not(:disabled) { color: var(--t-texto); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .ot-link { color: var(--t-ciano); }
+
+/* Campos */
+.app[data-tema="escuro"] .ot-campo { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .ot-campo input, .app[data-tema="escuro"] .ot-campo select, .app[data-tema="escuro"] .ot-campo textarea, .app[data-tema="escuro"] .ot-input {
+  border-color: var(--t-borda-forte); color: var(--t-texto); background: var(--t-fundo-base); color-scheme: dark;
+}
+.app[data-tema="escuro"] .ot-campo input::placeholder, .app[data-tema="escuro"] .ot-campo textarea::placeholder, .app[data-tema="escuro"] .ot-input::placeholder { color: var(--t-texto-4); opacity: 1; }
+.app[data-tema="escuro"] .ot-campo input:hover, .app[data-tema="escuro"] .ot-campo select:hover, .app[data-tema="escuro"] .ot-campo textarea:hover, .app[data-tema="escuro"] .ot-input:hover { border-color: #2a62a3; }
+.app[data-tema="escuro"] .ot-campo input:focus, .app[data-tema="escuro"] .ot-campo select:focus, .app[data-tema="escuro"] .ot-campo textarea:focus, .app[data-tema="escuro"] .ot-input:focus { border-color: var(--t-ciano); outline: 2px solid rgba(34, 200, 255, .45); outline-offset: 0; }
+.app[data-tema="escuro"] .ot-campo input:disabled, .app[data-tema="escuro"] .ot-campo select:disabled, .app[data-tema="escuro"] .ot-campo textarea:disabled, .app[data-tema="escuro"] .ot-input:disabled { color: var(--t-texto-4); background: var(--t-superficie); }
+.app[data-tema="escuro"] .ot-campo select option, .app[data-tema="escuro"] .ot-input option { color: var(--t-texto); background: var(--t-superficie); }
+.app[data-tema="escuro"] .ot input[type="date"], .app[data-tema="escuro"] .ot input[type="file"], .app[data-tema="escuro"] .ot select { color-scheme: dark; }
+.app[data-tema="escuro"] .ot input[type="checkbox"], .app[data-tema="escuro"] .ot input[type="radio"] { accent-color: var(--t-azul); }
+
+/* Avisos */
+.app[data-tema="escuro"] .ot-erro { color: #ff9d92; }
+.app[data-tema="escuro"] .ot-aviso { border-color: rgba(255, 138, 125, .4); color: #ffb4ab; background: rgba(255, 92, 74, .12); }
+.app[data-tema="escuro"] .ot-aviso-demo { border-color: var(--t-borda-forte); color: var(--t-texto-2); background: rgba(59, 140, 255, .1); }
+.app[data-tema="escuro"] .ot-aviso-ok { color: #8cf0bf; background: rgba(47, 224, 139, .14); }
+
+/* Selos, prioridades e prazos */
+.app[data-tema="escuro"] .ot-chip { color: var(--t-texto-2); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .ot-prioridade--baixa, .app[data-tema="escuro"] .ot-prazo--concluida { color: #8cf0bf; background: rgba(47, 224, 139, .15); }
+.app[data-tema="escuro"] .ot-prioridade--media { color: #9cc4ff; background: rgba(59, 140, 255, .2); }
+.app[data-tema="escuro"] .ot-prioridade--alta, .app[data-tema="escuro"] .ot-prazo--hoje { color: #ffd089; background: rgba(255, 178, 58, .16); }
+.app[data-tema="escuro"] .ot-prioridade--urgente, .app[data-tema="escuro"] .ot-prazo--atrasada { color: #ff9d92; background: rgba(255, 92, 74, .18); }
+.app[data-tema="escuro"] .ot-prazo--proxima { color: #ffe08a; background: rgba(255, 214, 64, .14); }
+
+/* Avatares: o fundo colorido vem do JSX (inline) e continua valendo; só a borda acompanha a superfície. */
+.app[data-tema="escuro"] .ot-avatar { border-color: var(--t-superficie); }
+.app[data-tema="escuro"] .ot-avatar--resto { color: var(--t-texto-2); background: var(--t-superficie-3); }
+
+/* Janelas (<dialog>) */
+.app[data-tema="escuro"] .ot-dialogo { border-color: var(--t-borda-forte); color: var(--t-texto); background: var(--t-superficie); box-shadow: 0 24px 70px rgba(0, 0, 0, .65); color-scheme: dark; }
+.app[data-tema="escuro"] .ot-dialogo::backdrop { background: rgba(2, 7, 16, .72); }
+.app[data-tema="escuro"] .ot-dialogo-cabeca { border-bottom-color: var(--t-borda); background: linear-gradient(110deg, var(--t-superficie) 5%, #0b2342 100%); }
+.app[data-tema="escuro"] .ot-dialogo-cabeca h2 { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-dialogo-corpo { color-scheme: dark; scrollbar-color: var(--t-borda-forte) transparent; }
+.app[data-tema="escuro"] .ot-dialogo-rodape { border-top-color: var(--t-borda); background: var(--t-fundo-pagina); }

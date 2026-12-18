@@ -6,8 +6,9 @@ const TODAS_AS_ABAS = [homeItem, ...categories, tarefasItem];
 
 export const abasDoUsuario = (usuario) => TODAS_AS_ABAS.filter((aba) => !usuario?.abas || usuario.abas.includes(aba.label));
 
-// Só as abas do menu são controladas; qualquer outra tela (páginas internas de um módulo, avisos) segue livre.
+// Só as abas do menu e a Administração são controladas; qualquer outra tela (páginas internas de um módulo, avisos) segue livre.
 export function podeAbrir(usuario, label) {
+  if (label === 'Administração') return Boolean(usuario?.admin);
   const ehAba = TODAS_AS_ABAS.some((aba) => aba.label === label);
   return !ehAba || abasDoUsuario(usuario).some((aba) => aba.label === label);
 }

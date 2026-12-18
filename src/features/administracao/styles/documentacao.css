@@ -1,0 +1,42 @@
+/* ADMINISTRAÇÃO · Documentação da API: documentos, rotas por grupo e armadilhas. Escuro em ../tema-escuro/documentacao.css. */
+.adm-doc { --cor: #0b66e6; --fundo: #e4efff; display: flex; flex-direction: column; gap: 14px; padding: 18px; border: 1px solid var(--adm-borda); border-radius: 18px; background: linear-gradient(180deg, var(--fundo) 0, var(--adm-superficie) 90px); box-shadow: var(--adm-sombra); }
+.adm-doc--roxo { --cor: #7c4de0; --fundo: #efe9ff; }
+.adm-doc--verde { --cor: #14a06a; --fundo: #def6ec; }
+.adm-doc-icone { display: grid; width: 46px; height: 46px; place-items: center; border-radius: 14px; color: #fff; background: var(--cor); box-shadow: 0 8px 16px color-mix(in srgb, var(--cor) 38%, transparent); }
+.adm-doc-texto { display: grid; flex: 1; align-content: start; gap: 6px; }
+.adm-doc-texto h3 { margin: 0; font-size: 15px; letter-spacing: -.01em; }
+.adm-doc-texto p { margin: 0; color: var(--adm-texto-2); font-size: 12.5px; line-height: 1.5; }
+.adm-doc-meta { display: flex; align-items: center; gap: 8px; color: var(--adm-texto-3); font-size: 11px; font-weight: 600; }
+.adm-doc-acoes { display: flex; gap: 8px; }
+
+.adm-busca--doc { width: min(320px, 100%); }
+.adm-api-grupos { display: grid; gap: 10px; }
+.adm-api-grupo { border: 1px solid var(--adm-borda); border-radius: 14px; background: var(--adm-superficie); overflow: hidden; }
+.adm-api-cabeca { display: flex; width: 100%; align-items: center; gap: 12px; padding: 12px 14px; border: 0; color: inherit; background: var(--adm-superficie-2); font: inherit; text-align: left; }
+.adm-api-cabeca:hover { background: #eaf3ff; }
+.adm-api-seta { flex: 0 0 auto; color: var(--adm-texto-3); transition: transform .18s ease; }
+.adm-api-grupo--aberto .adm-api-seta { transform: rotate(90deg); }
+.adm-api-icone { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 10px; color: var(--adm-azul); background: #e4efff; }
+.adm-api-titulo { display: grid; flex: 1; min-width: 0; gap: 1px; }
+.adm-api-titulo strong { font-size: 14px; }
+.adm-api-titulo small { color: var(--adm-texto-3); font-size: 11.5px; }
+.adm-api-rotas { display: grid; margin: 0; padding: 4px 14px 8px; list-style: none; }
+.adm-api-rotas li { display: grid; grid-template-columns: 64px minmax(0, 1.2fr) minmax(0, 1.4fr); align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid #edf2f8; font-size: 13px; }
+.adm-api-rotas li:last-child { border-bottom: 0; }
+.adm-api-rotas code { overflow-wrap: anywhere; color: var(--adm-texto); font-family: Consolas, "Cascadia Mono", monospace; font-size: 12.5px; font-weight: 600; }
+.adm-api-descricao { color: var(--adm-texto-2); }
+.adm-metodo { display: inline-grid; min-width: 58px; place-items: center; padding: 3px 0; border-radius: 8px; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .04em; }
+.adm-metodo--get { background: #14a06a; }
+.adm-metodo--post { background: #1668f5; }
+.adm-metodo--put { background: #e08a1a; }
+.adm-metodo--delete { background: #d04a3d; }
+
+.adm-armadilhas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.adm-armadilhas li { display: grid; gap: 4px; padding: 12px 14px; border-left: 4px solid #e0a31a; border-radius: 12px; background: var(--adm-superficie-2); font-size: 13px; line-height: 1.5; }
+.adm-armadilhas span { color: var(--adm-texto-2); }
+
+@media (max-width: 900px) {
+  .adm-api-rotas li { grid-template-columns: 64px minmax(0, 1fr); }
+  .adm-api-descricao { grid-column: 1 / -1; }
+  .adm-armadilhas { grid-template-columns: 1fr; }
+}

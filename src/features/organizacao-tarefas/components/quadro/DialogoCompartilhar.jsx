@@ -46,7 +46,7 @@ export default function DialogoCompartilhar({ ctx, aoFechar }) {
       rodape={<button type="button" className="ot-btn ot-btn--primario" onClick={aoFechar}>Concluir</button>}
     >
       <p className="ot-aviso-demo">
-        Os usuários de teste <strong>Gustavo Berreto</strong> e <strong>Isis Almeida</strong> veem o quadro na própria conta; outras pessoas são <strong>simuladas</strong>. Para testar o que cada perfil pode fazer, use o seletor <strong>“Atuar como”</strong> no cabeçalho do quadro.
+        Os usuários de teste <strong>Gustavo Barreto</strong> e <strong>Isis Almeida</strong> veem o quadro na própria conta; outras pessoas são <strong>simuladas</strong>. Para testar o que cada perfil pode fazer, use o seletor <strong>“Atuar como”</strong> no cabeçalho do quadro.
       </p>
       <div className="ot-sr-only" role="status" aria-live="polite">{aviso}</div>
       {aviso && <p className="ot-aviso-ok" aria-hidden="true">{aviso}</p>}
@@ -85,7 +85,7 @@ export default function DialogoCompartilhar({ ctx, aoFechar }) {
               <li key={p.id} className="ot-pessoa">
                 <Avatar participante={p} tamanho={34} />
                 <span className="ot-pessoa-dados">
-                  <strong>{p.nome}{p.id === atorId && p.nome !== 'Você' ? ' (você)' : ''}</strong>
+                  <strong>{p.nome}{p.id === atorId && p.nome !== 'Você' ? ' (você)' : ''}{p.convite === 'pendente' && <span className="ot-chip ot-chip--convite">Convite pendente</span>}</strong>
                   <span className="ot-muted">{[p.email, p.usuario && `@${p.usuario}`].filter(Boolean).join(' · ') || 'Sem e-mail ou usuário'}</span>
                 </span>
                 {editavel ? (

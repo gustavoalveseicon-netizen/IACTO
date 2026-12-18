@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowRight, BarChart3, Bell, BookOpen, ChevronRight, CircleHelp,
-  ClipboardList, Clock3, FileText, Grid2X2, Layers3, Megaphone,
+  ArrowRight, BarChart3, Bell, ChevronRight, CircleHelp,
+  ClipboardList, Clock3, FileText, Grid2X2, Megaphone,
   Plus, Settings2, Star, X, Zap,
 } from 'lucide-react';
-import { categories } from '../../../app/navigation.js';
+import TarefasDaHome from '../components/TarefasDaHome.jsx';
+import NovidadesDialog from '../novidades/NovidadesDialog.jsx';
+import { VERSOES, formatarData } from '../novidades/versoes.js';
 import '../styles/home.css';
 
 const quickActions = [
@@ -24,7 +26,6 @@ const favoriteOptions = [
   { label: 'Operação', icon: Star },
   { label: 'Painel de Acompanhamento', icon: BarChart3 },
   { label: 'Documentos', icon: FileText },
-  { label: 'Referência', icon: BookOpen },
 ];
 
 function HeroIllustration() {
@@ -89,9 +90,9 @@ function FavoritesDialog({ options, favorites, onSave, onClose }) {
   );
 }
 
-export default function HomePage({ onNavigate, favorites, onSaveFavorites, podeAbrir = () => true }) {
+export default function HomePage({ onNavigate, favorites, onSaveFavorites, usuario, podeAbrir = () => true }) {
   const [managingFavorites, setManagingFavorites] = useState(false);
-  const categoriasVisiveis = categories.filter(({ label }) => podeAbrir(label));
+  const [novidadesAbertas, setNovidadesAbertas] = useState(false);
   const favoritosVisiveis = favoriteOptions.filter(({ label }) => podeAbrir(label));
 
   return (
@@ -127,16 +128,7 @@ export default function HomePage({ onNavigate, favorites, onSaveFavorites, podeA
       </section>
 
       <div className="dashboard-grid">
-        <section className="panel categories-panel">
-          <SectionTitle icon={Layers3}>Explore por categoria</SectionTitle>
-          <div className="category-grid">
-            {categoriasVisiveis.map(({ label, icon: Icon }) => (
-              <button key={label} className="category-shortcut" onClick={() => onNavigate(label)}>
-                <Icon size={16} /><span>{label}</span><ChevronRight size={16} />
-              </button>
-            ))}
-          </div>
-        </section>
+        <TarefasDaHome usuario={usuario} podeAbrirAba={podeAbrir('Organização de Tarefas')} aoAbrir={() => onNavigate('Organização de Tarefas')} />
 
         <section className="panel activity-panel">
           <SectionTitle icon={Clock3} action="Ver todas" onAction={() => onNavigate('Atividades recentes')}>Atividades recentes</SectionTitle>
@@ -156,12 +148,20 @@ export default function HomePage({ onNavigate, favorites, onSaveFavorites, podeA
         </section>
 
         <section className="panel news-panel">
-          <SectionTitle icon={Bell} action="Ver todas" onAction={() => onNavigate('Novidades e avisos')}>Novidades &amp; Avisos</SectionTitle>
-          <div className="news-empty"><span><Megaphone size={21} /></span><div><strong>Nenhuma novidade disponível</strong><p>As atualizações aparecerão aqui quando forem publicadas.</p></div></div>
+          <SectionTitle icon={Bell} action="Ver todas" onAction={() => setNovidadesAbertas(true)}>Novidades &amp; Avisos</SectionTitle>
+          <button type="button" className="news-empty news-aviso" onClick={() => setNovidadesAbertas(true)} aria-haspopup="dialog">
+            <span><Megaphone size={21} /></span>
+            <div className="news-aviso-texto">
+              <strong>Nova versão disponível!</strong>
+              <p>Confira as melhorias e correções da plataforma.</p>
+              <small>Publicado em {formatarData(VERSOES[0].publicadoEm)}</small>
+            </div>
+          </button>
         </section>
       </div>
       <footer className="home-footer"><span>IACTO <span className="footer-dot">•</span> Uma nova experiência para sua rotina</span><span><Settings2 size={13} /> Projeto independente · módulos em desenvolvimento</span></footer>
       {managingFavorites && <FavoritesDialog options={favoritosVisiveis} favorites={favorites} onSave={onSaveFavorites} onClose={() => setManagingFavorites(false)} />}
+      {novidadesAbertas && <NovidadesDialog aoFechar={() => setNovidadesAbertas(false)} />}
     </div>
   );
 }

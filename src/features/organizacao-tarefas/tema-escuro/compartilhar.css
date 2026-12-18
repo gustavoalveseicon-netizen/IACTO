@@ -1,0 +1,29 @@
+/* MODO ESCURO · Organização de Tarefas · compartilhamento: tipo do quadro, participantes, formulário de convite e permissões. */
+.app[data-tema="escuro"] .ot-bloco h3 { color: var(--t-texto); }
+
+/* Tipo do quadro */
+.app[data-tema="escuro"] .ot-tipo { border-color: var(--t-borda-forte); color: var(--t-texto); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-tipo:hover:not(:disabled) { border-color: var(--t-azul); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .ot-tipo:focus-within { outline-color: var(--t-ciano); }
+.app[data-tema="escuro"] .ot-tipo--ativo, .app[data-tema="escuro"] .ot-tipo--ativo:hover:not(:disabled) { border-color: var(--t-ciano); background: rgba(34, 200, 255, .1); box-shadow: 0 0 0 1px var(--t-ciano) inset; }
+.app[data-tema="escuro"] .ot-tipo-icone { color: var(--t-ciano); background: rgba(34, 200, 255, .12); }
+.app[data-tema="escuro"] .ot-tipo-texto { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .ot-tipo-texto strong { color: var(--t-texto); }
+
+/* Participantes */
+.app[data-tema="escuro"] .ot-pessoas { scrollbar-color: var(--t-borda-forte) transparent; }
+.app[data-tema="escuro"] .ot-pessoa { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-pessoa-dados { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-confirma { color: #ff9d92; }
+
+/* Formulário "Adicionar pessoa" */
+.app[data-tema="escuro"] .ot-form-pessoa, .app[data-tema="escuro"] .ot-vazio-compartilhar { border-color: var(--t-borda-forte); background: rgba(59, 140, 255, .07); }
+.app[data-tema="escuro"] .ot-sugestoes { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .ot-sugestao { border-color: var(--t-borda-forte); color: #9cc4ff; background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-sugestao:hover { border-color: var(--t-ciano); color: #fff; background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .ot-sugestao:focus-visible { outline: 2px solid var(--t-ciano); outline-offset: 2px; }
+
+/* Permissões */
+.app[data-tema="escuro"] .ot-permissao { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-permissao dt { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-permissao dd { color: var(--t-texto-3); }

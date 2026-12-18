@@ -1,5 +1,4 @@
 import {
-  BookOpen,
   FileStack,
   House,
   KanbanSquare,
@@ -20,5 +19,4 @@ export const categories = [
   { label: 'Qualidade & Configuração', icon: SlidersHorizontal },
   { label: monitoringCategory, icon: LineChart },
   { label: 'Automação & Documentos', icon: FileStack },
-  { label: 'Referência', icon: BookOpen },
 ];

@@ -64,7 +64,7 @@ export default function ListaQuadros({ estado, usuario, aoAbrirQuadro, aoCriarQu
   const compartilhados = meus.filter((quadro) => quadro.tipo === 'compartilhado');
   return (
     <section id="ot-meus-quadros" className="ot-painel" aria-labelledby="ot-meus-quadros-titulo">
-      <h2 id="ot-meus-quadros-titulo" className="ot-painel-titulo">Meus quadros</h2>
+      <h2 id="ot-meus-quadros-titulo" className="ot-painel-titulo">Quadros</h2>
       {meus.length === 0 ? (
         <div className="ot-vazio">
           <span className="ot-vazio-icone" aria-hidden="true"><SquareKanban size={28} /></span>

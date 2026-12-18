@@ -4,8 +4,8 @@ import { reduzir } from '../src/features/organizacao-tarefas/lib/reducer.js';
 import { estadoInicial, ETAPAS_PADRAO, USUARIO_LOCAL, dataValida } from '../src/features/organizacao-tarefas/lib/modelo.js';
 import { permissoes } from '../src/features/organizacao-tarefas/lib/permissoes.js';
 import {
-  FILTROS_VAZIOS, atividadesRecentes, filtrarTarefas, gradeDoMes, notificacoes, ordenarTarefas, progressoTarefa,
-  situacaoPrazo, somarDias, tarefasPendentes,
+  FILTROS_VAZIOS, atividadesRecentes, convitesDoUsuario, filtrarTarefas, gradeDoMes, notificacoes, ordenarTarefas, progressoTarefa,
+  quadrosDoUsuario, situacaoPrazo, somarDias, tarefasPendentes,
 } from '../src/features/organizacao-tarefas/lib/consultas.js';
 import { carregar, salvar, validar } from '../src/features/organizacao-tarefas/services/armazenamento.js';
 
@@ -46,7 +46,7 @@ test('participantes só entram em quadro compartilhado, sem duplicar, e o propri
 });
 
 test('usuário de teste adicionado por nome, e-mail ou usuário reaproveita o próprio id e vê o quadro', () => {
-  const gustavo = { autor: 'gustavo-berreto', autorNome: 'Gustavo Berreto', autorEmail: 'gustavo.berreto@teste.iacto', autorUsuario: 'gustavo.berreto' };
+  const gustavo = { autor: 'gustavo-berreto', autorNome: 'Gustavo Barreto', autorEmail: 'gustavo.berreto@teste.iacto', autorUsuario: 'gustavo.berreto' };
   let estado = reduzir(estadoInicial(), { ...gustavo, agora: agora(), tipo: 'QUADRO_CRIAR', dados: { nome: 'Equipe', tipo: 'compartilhado' } });
   const quadroId = estado.quadros[0].id;
   estado = reduzir(estado, { ...gustavo, agora: agora(), tipo: 'PARTICIPANTE_ADICIONAR', quadroId, dados: { nome: 'isis almeida', perfil: 'editor' } });
@@ -55,6 +55,29 @@ test('usuário de teste adicionado por nome, e-mail ou usuário reaproveita o pr
   assert.deepEqual([isis.id, isis.nome, isis.usuario, isis.perfil], ['isis-almeida', 'Isis Almeida', 'isis.almeida', 'editor']);
   assert.equal(reduzir(estado, { ...gustavo, agora: agora(), tipo: 'PARTICIPANTE_ADICIONAR', quadroId, dados: { email: 'ISIS.ALMEIDA@teste.iacto' } }), estado);
   assert.equal(permissoes(estado.quadros[0], 'isis-almeida').editarTarefas, true);
+});
+
+test('convite: usuário com conta só vê o quadro depois de aceitar; recusar o remove e avisa o dono', () => {
+  const gustavo = { autor: 'gustavo-berreto', autorNome: 'Gustavo Barreto', agora: agora() };
+  let estado = reduzir(estadoInicial(), { ...gustavo, tipo: 'QUADRO_CRIAR', dados: { nome: 'Equipe', tipo: 'compartilhado' } });
+  const quadroId = estado.quadros[0].id;
+  estado = reduzir(estado, { ...gustavo, agora: agora(), tipo: 'PARTICIPANTE_ADICIONAR', quadroId, dados: { nome: 'Isis Almeida', perfil: 'editor' } });
+  estado = reduzir(estado, { ...gustavo, agora: agora(), tipo: 'PARTICIPANTE_ADICIONAR', quadroId, dados: { nome: 'Pessoa Simulada', perfil: 'editor' } });
+  assert.equal(quadrosDoUsuario(estado, 'isis-almeida').length, 0);
+  const [convite] = convitesDoUsuario(estado, 'isis-almeida');
+  assert.deepEqual([convite.quadro.id, convite.convidadoPor, convite.perfil], [quadroId, 'Gustavo Barreto', 'editor']);
+  assert.equal(estado.quadros[0].participantes.find((p) => p.nome === 'Pessoa Simulada').convite, undefined);
+
+  const aceito = reduzir(estado, { autor: 'isis-almeida', autorNome: 'Isis Almeida', agora: agora(), tipo: 'CONVITE_ACEITAR', quadroId });
+  assert.equal(quadrosDoUsuario(aceito, 'isis-almeida').length, 1);
+  assert.equal(convitesDoUsuario(aceito, 'isis-almeida').length, 0);
+  assert.equal(notificacoes(aceito, 'gustavo-berreto')[0].texto, 'Isis Almeida aceitou o convite para o quadro.');
+
+  const recusado = reduzir(estado, { autor: 'isis-almeida', autorNome: 'Isis Almeida', agora: agora(), tipo: 'CONVITE_RECUSAR', quadroId });
+  assert.equal(recusado.quadros[0].participantes.some((p) => p.id === 'isis-almeida'), false);
+  assert.equal(notificacoes(recusado, 'gustavo-berreto')[0].texto, 'Isis Almeida recusou o convite para o quadro.');
+  // Ninguém aceita convite alheio, e quem não foi convidado não muda nada.
+  assert.equal(reduzir(estado, { autor: 'douglas', autorNome: 'Douglas', agora: agora(), tipo: 'CONVITE_ACEITAR', quadroId }), estado);
 });
 
 test('permissões por perfil: proprietário, editor e visualizador', () => {

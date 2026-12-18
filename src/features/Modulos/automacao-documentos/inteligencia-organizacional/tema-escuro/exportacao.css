@@ -1,0 +1,51 @@
+/* MODO ESCURO · Exportar estruturas organizacionais: escolha das estruturas, "Mapeando dados" e download. */
+
+.app[data-tema="escuro"] .io-exp { border-color: #1a3d6b; color: var(--t-texto); background: var(--t-superficie); box-shadow: 0 24px 70px rgba(0, 0, 0, .6); }
+.app[data-tema="escuro"] .io-exp::backdrop { background: rgba(2, 8, 18, .7); }
+.app[data-tema="escuro"] .io-exp-cab { border-bottom-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .io-exp-titulo svg { color: var(--t-ciano); }
+.app[data-tema="escuro"] .io-exp-fechar { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .io-exp-fechar:hover { border-color: var(--t-borda-forte); color: var(--t-texto); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .io-exp-intro,
+.app[data-tema="escuro"] .io-exp-vazio,
+.app[data-tema="escuro"] .io-exp-contagem,
+.app[data-tema="escuro"] .io-exp-dica,
+.app[data-tema="escuro"] .io-exp-atual,
+.app[data-tema="escuro"] .io-exp-percentual { color: var(--t-texto-3); }
+
+/* Avisos */
+.app[data-tema="escuro"] .io-exp-aviso { border-color: var(--io-aviso-borda); color: var(--io-aviso-texto); background: var(--io-aviso-fundo); }
+.app[data-tema="escuro"] .io-exp-aviso.erro { border-color: var(--io-erro-borda); color: var(--io-erro-texto); background: var(--io-erro-fundo); }
+.app[data-tema="escuro"] .io-exp-status { color: var(--io-erro-texto); }
+
+/* Seleção */
+.app[data-tema="escuro"] .io-exp-bloco { border-color: var(--t-borda); background: var(--t-fundo-pagina); }
+.app[data-tema="escuro"] .io-exp-bloco h3 { color: var(--t-texto); }
+.app[data-tema="escuro"] .io-exp-lista { border-color: var(--t-borda); background: var(--t-superficie); }
+.app[data-tema="escuro"] .io-exp-tabela th { border-bottom-color: var(--t-borda); color: var(--t-texto); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .io-exp-tabela td { border-bottom-color: var(--t-borda); color: var(--t-texto-2); }
+.app[data-tema="escuro"] .io-exp-tabela tbody tr:hover td { background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .io-exp-tabela tbody tr.marcada td { background: rgba(34, 200, 255, .12); }
+.app[data-tema="escuro"] .io-exp-tabela input { accent-color: var(--t-ciano); color-scheme: dark; }
+.app[data-tema="escuro"] .io-exp-nome { color: var(--t-texto); }
+.app[data-tema="escuro"] .io-exp-quantidade { color: var(--t-texto-4); }
+.app[data-tema="escuro"] .io-exp-campo { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .io-exp-campo select { border-color: var(--t-borda-forte); color: var(--t-texto); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .io-exp-campo select:focus { border-color: var(--t-ciano); box-shadow: 0 0 0 3px rgba(34, 200, 255, .16); }
+.app[data-tema="escuro"] .io-exp-resumo div { border-color: var(--t-borda); background: var(--t-superficie); }
+.app[data-tema="escuro"] .io-exp-resumo dt { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .io-exp-resumo dd { color: var(--t-texto); }
+
+/* Mapeando dados */
+.app[data-tema="escuro"] .io-exp-engrenagem { color: var(--t-ciano); background: rgba(34, 200, 255, .12); }
+.app[data-tema="escuro"] .io-exp-engrenagem.concluido { color: var(--io-ok-texto); background: rgba(47, 224, 139, .14); }
+.app[data-tema="escuro"] .io-exp-engrenagem.com-avisos { color: var(--io-aviso-texto); background: rgba(255, 178, 58, .15); }
+.app[data-tema="escuro"] .io-exp-engrenagem.com-erro { color: var(--io-erro-texto); background: var(--io-erro-fundo); }
+.app[data-tema="escuro"] .io-exp-carregando strong { color: var(--t-texto); }
+.app[data-tema="escuro"] .io-exp-barra { accent-color: var(--t-ciano); color-scheme: dark; }
+.app[data-tema="escuro"] .io-exp-registro li { border-color: var(--t-borda); color: var(--t-texto-2); background: var(--t-superficie); }
+.app[data-tema="escuro"] .io-exp-registro li::before { color: var(--t-verde); }
+.app[data-tema="escuro"] .io-exp-registro li.aviso { border-color: var(--io-aviso-borda); color: var(--io-aviso-texto); background: var(--io-aviso-fundo); }
+.app[data-tema="escuro"] .io-exp-registro li.aviso::before { color: var(--t-laranja); }
+.app[data-tema="escuro"] .io-exp-registro li.erro { border-color: var(--io-erro-borda); color: var(--io-erro-texto); background: var(--io-erro-fundo); }
+.app[data-tema="escuro"] .io-exp-registro li.erro::before { color: var(--io-erro-texto); }

@@ -1,0 +1,11 @@
+/* MODO ESCURO · Tutorial (importado por tema-escuro/escuro.css) */
+.app[data-tema="escuro"] .aud-tut-intro { color: var(--t-texto-2); background: rgba(59, 140, 255, .14); }
+.app[data-tema="escuro"] .aud-tut-passo { --cor: #6aa8ff; --fundo: rgba(59, 140, 255, .18); border-color: var(--t-borda); border-left-color: var(--cor); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-tut-passo--roxo { --cor: #c493ff; --fundo: rgba(180, 107, 255, .18); }
+.app[data-tema="escuro"] .aud-tut-passo--verde { --cor: #2fe08b; --fundo: rgba(47, 224, 139, .16); }
+.app[data-tema="escuro"] .aud-tut-passo--laranja { --cor: #ffb23a; --fundo: rgba(255, 178, 58, .17); }
+.app[data-tema="escuro"] .aud-tut-passo--rosa { --cor: #ff7aa9; --fundo: rgba(255, 92, 154, .17); }
+.app[data-tema="escuro"] .aud-tut-passo--ciano { --cor: #26d6c4; --fundo: rgba(38, 214, 196, .16); }
+.app[data-tema="escuro"] .aud-tut-numero { color: #04101f; }
+.app[data-tema="escuro"] .aud-tut-passo p { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .aud-tut-passo b { color: var(--t-texto); }

@@ -1,0 +1,14 @@
+/* MODO ESCURO · Organização de Tarefas. Toda regra começa com  .app[data-tema="escuro"].
+   Um arquivo escuro para cada arquivo claro de ../styles/ (veja o README.md desta pasta). */
+@import './base.css';
+@import './pagina.css';
+@import './inicio.css';
+@import './kanban.css';
+@import './tarefa.css';
+@import './lista.css';
+@import './calendario.css';
+@import './filtros.css';
+@import './notificacoes.css';
+@import './historico.css';
+@import './compartilhar.css';
+@import './isis.css';

@@ -1,0 +1,14 @@
+/* MODO ESCURO · Organização de Tarefas · sino de notificações e seu painel suspenso. */
+.app[data-tema="escuro"] .ot-sino-contador { border-color: var(--t-fundo-pagina); color: #fff; background: #e8402f; }
+.app[data-tema="escuro"] .ot-sino-painel { border-color: var(--t-borda-forte); color: var(--t-texto); background: var(--t-superficie-2); box-shadow: 0 18px 50px rgba(0, 0, 0, .65); color-scheme: dark; }
+.app[data-tema="escuro"] .ot-sino-cabeca h2 { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-sino-ajuda { border-bottom-color: var(--t-borda); }
+.app[data-tema="escuro"] .ot-sino-painel > .ot-sino-ajuda:last-child { border-top-color: var(--t-borda); }
+.app[data-tema="escuro"] .ot-sino-lista { scrollbar-color: var(--t-borda-forte) transparent; }
+.app[data-tema="escuro"] .ot-sino-item { border-bottom-color: var(--t-borda); color: var(--t-texto-2); }
+.app[data-tema="escuro"] .ot-sino-item--nova { background: rgba(59, 140, 255, .12); }
+.app[data-tema="escuro"] .ot-sino-item--nova::before { background: var(--t-ciano); box-shadow: 0 0 6px rgba(34, 200, 255, .8); }
+.app[data-tema="escuro"] .ot-sino-item--nova .ot-sino-texto { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-sino-meta { color: var(--t-texto-4); }
+.app[data-tema="escuro"] .ot-sino-vazio { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .ot-sino-vazio p { color: var(--t-texto-2); }

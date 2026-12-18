@@ -1,0 +1,133 @@
+/* MODO ESCURO · Acompanhamento de OSs (e Verificação de OS duplicada). Toda regra começa com  .app[data-tema="escuro"].
+   Estas classes  aos-*  também servem às telas Verificação de Cadastro e Inteligência Organizacional (caixas, login, botões, avisos). */
+
+/* ── Base da tela, "voltar" e cabeçalho ── */
+.app[data-tema="escuro"] .aos { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .aos h1,
+.app[data-tema="escuro"] .aos h2,
+.app[data-tema="escuro"] .aos h3 { color: var(--t-texto); }
+.app[data-tema="escuro"] .aos-back { color: var(--t-ciano); }
+.app[data-tema="escuro"] .aos-heading { border-color: var(--t-borda); background: linear-gradient(110deg, #0a1a30 5%, #0b2342 62%, #0d2f5c); }
+.app[data-tema="escuro"] .aos-heading-icon { color: var(--t-ciano); background: rgba(34, 200, 255, .12); }
+.app[data-tema="escuro"] .aos-heading h1 { color: var(--t-texto); }
+.app[data-tema="escuro"] .aos-heading p,
+.app[data-tema="escuro"] .aos-service p,
+.app[data-tema="escuro"] .aos-selection > p,
+.app[data-tema="escuro"] .aos-selection-heading p,
+.app[data-tema="escuro"] .aos-dashboard-title p,
+.app[data-tema="escuro"] .aos-login > p { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .aos-heading .eyebrow,
+.app[data-tema="escuro"] .aos-dashboard-title .eyebrow,
+.app[data-tema="escuro"] .aos-records .eyebrow { color: var(--t-ciano); }
+
+/* ── Caixas, texto de apoio e estados vazios ── */
+.app[data-tema="escuro"] .aos-box { border-color: var(--t-borda); background: var(--t-superficie); box-shadow: 0 8px 22px rgba(0, 0, 0, .35); }
+.app[data-tema="escuro"] .aos-muted,
+.app[data-tema="escuro"] .aos-count { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .aos-pending p { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .aos-box > p:not([class]),
+.app[data-tema="escuro"] .aos-selection > p[role="status"] { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .aos-chart-empty { color: var(--t-texto-4); }
+
+/* ── Login e campos de formulário ── */
+.app[data-tema="escuro"] .aos-login label { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .aos-login input,
+.app[data-tema="escuro"] .aos-login select,
+.app[data-tema="escuro"] .aos-search input { border-color: var(--t-borda-forte); color: var(--t-texto); background: var(--t-fundo-base); color-scheme: dark; }
+.app[data-tema="escuro"] .aos-login input::placeholder,
+.app[data-tema="escuro"] .aos-search input::placeholder { color: var(--t-texto-4); }
+.app[data-tema="escuro"] .aos-login input:focus,
+.app[data-tema="escuro"] .aos-login select:focus,
+.app[data-tema="escuro"] .aos-search input:focus { outline: 2px solid var(--t-ciano); outline-offset: 1px; }
+.app[data-tema="escuro"] .aos-login input:disabled,
+.app[data-tema="escuro"] .aos-login select:disabled,
+.app[data-tema="escuro"] .aos-search input:disabled { color: var(--t-texto-4); background: var(--t-superficie); }
+.app[data-tema="escuro"] .aos-search { border-color: var(--t-borda-forte); color: var(--t-texto-3); background: var(--t-fundo-base); }
+.app[data-tema="escuro"] .aos-search input { background: transparent; }
+.app[data-tema="escuro"] .aos-search:focus-within { border-color: var(--t-ciano); }
+.app[data-tema="escuro"] .aos-search:focus-within input { outline: 0; }
+
+/* ── Botões ── */
+.app[data-tema="escuro"] .aos-primary { border-color: #19a3ad; color: #fff; background: #0a6f78; }
+.app[data-tema="escuro"] .aos-primary:hover:not(:disabled) { border-color: var(--t-ciano); background: #0c8a95; }
+.app[data-tema="escuro"] .aos-secondary { border-color: var(--t-borda-forte); color: var(--t-texto-2); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aos-secondary:hover:not(:disabled) { border-color: var(--t-azul); color: var(--t-texto); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .aos button:disabled { opacity: .45; }
+.app[data-tema="escuro"] .aos-primary:focus-visible,
+.app[data-tema="escuro"] .aos-secondary:focus-visible,
+.app[data-tema="escuro"] .aos-back:focus-visible { outline: 2px solid var(--t-ciano); outline-offset: 2px; }
+
+/* ── Avisos: erro, aviso e informação ── */
+.app[data-tema="escuro"] .aos-error { border-color: rgba(255, 107, 107, .45); color: #ffb4b4; background: rgba(255, 82, 82, .12); }
+.app[data-tema="escuro"] .aos-warning { border-color: rgba(255, 178, 58, .45); color: #ffd089; background: rgba(255, 178, 58, .11); }
+.app[data-tema="escuro"] .aos-info { border-color: rgba(59, 140, 255, .4); color: var(--t-texto-2); background: rgba(59, 140, 255, .1); }
+.app[data-tema="escuro"] .aos-info svg { color: var(--t-ciano); }
+
+/* ── Escolha de cliente e de serviço (lista e caixas de marcar) ── */
+.app[data-tema="escuro"] .aos-service-actions p { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .aos-service-option,
+.app[data-tema="escuro"] .aos-list button { border-color: var(--t-borda); color: var(--t-ciano); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aos-service-option:hover,
+.app[data-tema="escuro"] .aos-list button:hover:not(:disabled) { border-color: var(--t-azul); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .aos-service-option:has(input:checked) { border-color: var(--t-ciano); background: rgba(34, 200, 255, .1); }
+.app[data-tema="escuro"] .aos-service-option input { accent-color: var(--t-ciano); color-scheme: dark; }
+.app[data-tema="escuro"] .aos-service-option strong,
+.app[data-tema="escuro"] .aos-list button strong { color: var(--t-texto); }
+.app[data-tema="escuro"] .aos-service-option small,
+.app[data-tema="escuro"] .aos-list button small { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .aos-list button:focus-visible,
+.app[data-tema="escuro"] .aos-service-option:focus-within { outline: 2px solid var(--t-ciano); outline-offset: 1px; }
+
+/* ── Abas do acompanhamento ── */
+.app[data-tema="escuro"] .aos-tabs { border-bottom-color: var(--t-borda); }
+.app[data-tema="escuro"] .aos-tabs button { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .aos-tabs button:hover { color: var(--t-texto); }
+.app[data-tema="escuro"] .aos-tabs button[aria-pressed="true"] { border-bottom-color: var(--t-ciano); color: var(--t-ciano); }
+
+/* ── Painel: título, "ao vivo" e indicadores ── */
+.app[data-tema="escuro"] .aos-dashboard-title > svg { color: var(--t-ciano); }
+.app[data-tema="escuro"] .aos-live { color: var(--t-verde); }
+.app[data-tema="escuro"] .aos-live button { color: var(--t-ciano); }
+.app[data-tema="escuro"] .aos-live button:hover { color: var(--t-texto); }
+.app[data-tema="escuro"] .aos-metric { border-color: var(--t-borda); background: var(--t-superficie); box-shadow: 0 8px 22px rgba(0, 0, 0, .3); }
+.app[data-tema="escuro"] .aos-metric span { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .aos-metric strong { color: var(--t-texto); }
+.app[data-tema="escuro"] .aos-metric small { color: var(--t-texto-4); }
+
+/* ── Filtros de etapa, gráfico e lista de etapas ── */
+.app[data-tema="escuro"] .aos-filters button { border-color: var(--t-borda-forte); color: var(--t-texto-2); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aos-filters button:hover { background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .aos-filters button[aria-pressed="true"] { border-color: var(--t-ciano); color: var(--t-ciano); background: rgba(34, 200, 255, .12); }
+.app[data-tema="escuro"] .aos-chart-legend span { color: var(--t-texto-2); }
+/* Grade e rótulos do gráfico têm cor própria no JSX (clara); aqui ficam legíveis no fundo escuro. */
+.app[data-tema="escuro"] .aos-chart line { stroke: var(--t-borda); }
+.app[data-tema="escuro"] .aos-chart text { fill: var(--t-texto-3); }
+.app[data-tema="escuro"] .aos-chart [stroke="#2476e8"] { stroke: #5aa3ff; }
+.app[data-tema="escuro"] .aos-chart circle[fill="#2476e8"] { fill: #5aa3ff; }
+.app[data-tema="escuro"] .aos-chart [stroke="#008f9d"] { stroke: var(--t-ciano); }
+.app[data-tema="escuro"] .aos-chart circle[fill="#008f9d"] { fill: var(--t-ciano); }
+.app[data-tema="escuro"] .aos-chart [stroke="#dd991b"] { stroke: var(--t-laranja); }
+.app[data-tema="escuro"] .aos-chart circle[fill="#dd991b"] { fill: var(--t-laranja); }
+.app[data-tema="escuro"] .aos-chart [stroke="#8a5bd1"] { stroke: var(--t-roxo); }
+.app[data-tema="escuro"] .aos-chart circle[fill="#8a5bd1"] { fill: var(--t-roxo); }
+.app[data-tema="escuro"] .aos-chart [stroke="#df6680"] { stroke: #ff7a99; }
+.app[data-tema="escuro"] .aos-chart circle[fill="#df6680"] { fill: #ff7a99; }
+/* As bolinhas da legenda têm a cor inline no JSX; o !important é o único jeito de combinar com as linhas acima (1ª = OSs abertas, 2ª a 5ª = etapas). */
+.app[data-tema="escuro"] .aos-chart-legend span:nth-child(1) i { background: #5aa3ff !important; }
+.app[data-tema="escuro"] .aos-chart-legend span:nth-child(2) i { background: var(--t-ciano) !important; }
+.app[data-tema="escuro"] .aos-chart-legend span:nth-child(3) i { background: var(--t-laranja) !important; }
+.app[data-tema="escuro"] .aos-chart-legend span:nth-child(4) i { background: var(--t-roxo) !important; }
+.app[data-tema="escuro"] .aos-chart-legend span:nth-child(5) i { background: #ff7a99 !important; }
+.app[data-tema="escuro"] .aos-stage-list li { border-bottom-color: var(--t-borda); color: var(--t-texto-2); }
+.app[data-tema="escuro"] .aos-stage-list strong { color: var(--t-ciano); }
+
+/* ── Tabela de OSs e paginação ── */
+.app[data-tema="escuro"] .aos-records-count { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .aos-records-table th,
+.app[data-tema="escuro"] .aos-records-table td { border-bottom-color: var(--t-borda); }
+.app[data-tema="escuro"] .aos-records-table th { color: var(--t-texto-3); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aos-records-table td { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .aos-records-table td:first-child { color: var(--t-ciano); }
+.app[data-tema="escuro"] .aos-records-table tbody tr:hover td { background: rgba(34, 200, 255, .05); }
+.app[data-tema="escuro"] .aos-pagination { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .aos-records-scroll { scrollbar-color: var(--t-borda-forte) transparent; }

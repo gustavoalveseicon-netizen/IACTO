@@ -1,0 +1,34 @@
+/* NOVIDADES & AVISOS · aviso de versão no painel da Home e popup "Novidades e atualizações".
+   O visual escuro fica em src/app/tema/estilos/novidades.css. */
+
+/* Aviso no painel (reaproveita .news-empty, então acompanha a compactação da Home em telas baixas) */
+.news-aviso { width: 100%; text-align: left; font: inherit; cursor: pointer; transition: filter .15s ease; }
+.news-aviso:hover { filter: brightness(.97); }
+.news-aviso-texto { display: grid; min-width: 0; gap: 1px; }
+.news-aviso small { color: #6c5a9a; font-size: 9px; font-weight: 600; }
+.news-aviso:focus-visible { outline: 3px solid #8328e6; outline-offset: 2px; }
+
+/* Popup */
+.novidades-dialogo { width: min(680px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 22px 24px 24px; border: 1px solid #e2ebf0; border-radius: 17px; color: #24394b; background: #fff; box-shadow: 0 24px 70px rgba(16, 36, 54, .22); overflow: auto; }
+.novidades-dialogo::backdrop { background: rgba(16, 36, 54, .48); }
+.novidades-cabeca { display: flex; justify-content: space-between; gap: 15px; }
+.novidades-cabeca h2 { margin: 0; font-size: 18px; }
+.novidades-cabeca p { margin: 6px 0 14px; color: #7a8b9b; font-size: 12px; }
+.novidades-corpo { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px; }
+.novidades-lista { display: grid; align-content: start; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.novidades-versao { display: grid; width: 100%; gap: 2px; padding: 10px 12px; border: 1px solid #e0e9f3; border-radius: 11px; color: #24394b; background: #f8fbfe; text-align: left; }
+.novidades-versao strong { color: #0b66e6; font-size: 15px; }
+.novidades-versao span { font-size: 12px; font-weight: 600; }
+.novidades-versao small { color: #7a8b9b; font-size: 11px; }
+.novidades-versao:hover { border-color: #9fc9ef; }
+.novidades-versao--ativa { border-color: #0b66e6; background: #eef5ff; box-shadow: 0 0 0 3px rgba(11, 102, 230, .12); }
+.novidades-detalhe { padding: 14px 16px; border: 1px solid #e0e9f3; border-radius: 13px; background: #fbfdff; }
+.novidades-selo { display: inline-block; padding: 3px 10px; border-radius: 999px; color: #fff; background: #0b66e6; font-size: 11px; font-weight: 800; }
+.novidades-detalhe h3 { margin: 8px 0 2px; font-size: 17px; }
+.novidades-detalhe p { margin: 6px 0; color: #4a6075; font-size: 13px; line-height: 1.55; }
+.novidades-detalhe .novidades-data { margin-top: 0; color: #7a8b9b; font-size: 11px; }
+.novidades-detalhe ul { margin: 8px 0; padding-left: 20px; color: #3a5066; font-size: 13px; line-height: 1.6; }
+.novidades-detalhe .novidades-nota { color: #8a99a8; font-size: 11px; font-style: italic; }
+@media (max-width: 560px) {
+  .novidades-corpo { grid-template-columns: 1fr; }
+}

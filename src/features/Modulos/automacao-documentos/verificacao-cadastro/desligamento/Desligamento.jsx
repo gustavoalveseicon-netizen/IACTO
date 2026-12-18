@@ -3,7 +3,7 @@ import { ArrowLeft, Ban, Search, ShieldAlert } from 'lucide-react';
 import { ambientes as AMBIENTES } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
 import ExecucaoVerificacao from '../components/ExecucaoVerificacao.jsx';
 import useConsultas from '../hooks/useConsultas.js';
-import { formatarCpf, mascararCpf, normalizarNome, validarCriterio } from '../lib/validacao.js';
+import { formatarCpf, normalizarNome, resumirCriterio, validarCriterio } from '../lib/validacao.js';
 import { bloqueadosDe } from '../lib/acessos.js';
 
 const rotuloDe = (chave) => AMBIENTES.find((item) => item.key === chave)?.label || chave;
@@ -34,7 +34,7 @@ export default function Desligamento({ session, credenciais, acessos, aoSair, on
   const terminou = pesquisados.length > 0 && pesquisados.every((chave) => consultas.estado[chave]?.fase === 'concluido');
   const pessoas = pesquisados.flatMap((chave) => resultados[chave]?.estado === 'encontrado' ? resultados[chave].correspondencias : []);
   const nomes = [...new Map(pessoas.map((pessoa) => [normalizarNome(pessoa.nome), pessoa.nome])).values()];
-  const resumo = `CPF · ${mascararCpf(cpfBusca)}`;
+  const resumo = resumirCriterio('cpf', cpfBusca);
 
   function pesquisar(event) {
     event.preventDefault();

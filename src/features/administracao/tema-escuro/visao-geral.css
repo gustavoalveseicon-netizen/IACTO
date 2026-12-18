@@ -1,0 +1,4 @@
+/* MODO ESCURO · Administração, seção Visão geral. */
+.app[data-tema="escuro"] .adm-atencao li { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .adm-uso-barra { background: #10284a; }
+.app[data-tema="escuro"] .adm-uso-barra span { background: linear-gradient(90deg, #0aa2ad, #3b8cff); }

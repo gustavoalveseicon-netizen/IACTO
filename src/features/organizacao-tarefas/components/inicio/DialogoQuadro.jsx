@@ -86,7 +86,7 @@ export default function DialogoQuadro({ aoFechar, aoCriar }) {
         {tipo === 'compartilhado' && (
           <fieldset className="ot-grupo-campos">
             <legend>Participantes (opcional)</legend>
-            <p className="ot-muted">Pessoas com conta de teste (Gustavo Berreto e Isis Almeida) veem o quadro ao entrar; outras são apenas nomes simulados. Você também pode adicioná-las depois, em “Compartilhar”.</p>
+            <p className="ot-muted">Pessoas com conta de teste (Gustavo Barreto e Isis Almeida) veem o quadro ao entrar; outras são apenas nomes simulados. Você também pode adicioná-las depois, em “Compartilhar”.</p>
             {participantes.length > 0 && (
               <ul className="ot-pessoas ot-pessoas--compacta">
                 {participantes.map((p) => (

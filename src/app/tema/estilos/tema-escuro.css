@@ -1,13 +1,34 @@
 /* ENTRADA DOS ESTILOS DO TEMA — importe só este arquivo (feito em src/main.jsx).
-   Cada arquivo abaixo cuida de uma parte da tela:
-     botao.css      → o botão "Modo escuro / Modo claro" (aparece nos dois temas)
-     variaveis.css  → a paleta de cores do modo escuro (todas as cores ficam aqui)
-     estrutura.css  → o que é comum a toda tela: menu lateral, barra superior, fundo e abas "!" e "?"
-     home.css       → o conteúdo da Home (boas-vindas, módulos, painéis)
-     dialogos.css   → janelas (favoritos e avisos das abas laterais)
+   Parte COMUM (nesta pasta):
+     botao.css          → o botão "Modo escuro / Modo claro" (aparece nos dois temas)
+     variaveis.css      → a paleta de cores do modo escuro (todas as cores ficam aqui)
+     estrutura.css      → o que é comum a toda tela: menu lateral, barra superior, fundo e abas "!" e "?"
+     home.css           → o conteúdo da Home (boas-vindas, módulos, painéis)
+     dialogos.css       → janelas (favoritos e avisos das abas laterais)
+     paginas-gerais.css → telas sem aba própria (ex.: "Serviço em desenvolvimento")
+   Parte de CADA ABA (fica na pasta da própria aba, em  <aba>/tema-escuro/ ):
+     cartões das categorias → features/Modulos/components/tema-escuro/
+     Solicitações, Qualidade & Configuração, Monitoração & Saúde, Automação & Documentos,
+     Organização de Tarefas e as telas dentro deles → veja os @import abaixo.
    Regra de ouro: TODA regra escura começa com  .app[data-tema="escuro"]  — assim o modo claro nunca muda. */
 @import './botao.css';
 @import './variaveis.css';
 @import './estrutura.css';
 @import './home.css';
 @import './dialogos.css';
+@import './paginas-gerais.css';
+@import './novidades.css';
+
+@import '../../../features/Modulos/components/tema-escuro/categoria.css';
+@import '../../../features/Modulos/solicitacoes/tema-escuro/escuro.css';
+@import '../../../features/Modulos/qualidade-configuracao/tema-escuro/escuro.css';
+@import '../../../features/Modulos/qualidade-configuracao/auditoria/tema-escuro/escuro.css';
+@import '../../../features/Modulos/monitoracao-saude-ambiente/tema-escuro/escuro.css';
+@import '../../../features/Modulos/monitoracao-saude-ambiente/acompanhamento-os/tema-escuro/escuro.css';
+@import '../../../features/Modulos/automacao-documentos/tema-escuro/escuro.css';
+@import '../../../features/Modulos/automacao-documentos/automacao/tema-escuro/escuro.css';
+@import '../../../features/Modulos/automacao-documentos/inteligencia-organizacional/tema-escuro/escuro.css';
+@import '../../../features/Modulos/automacao-documentos/verificacao-cadastro/tema-escuro/escuro.css';
+@import '../../../features/organizacao-tarefas/tema-escuro/escuro.css';
+@import '../../../features/administracao/tema-escuro/escuro.css';
+@import '../../../features/conta/tema-escuro/escuro.css';

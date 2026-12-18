@@ -1,0 +1,10 @@
+/* ADMINISTRAÇÃO · Visão geral: pendências e barras de uso dos módulos. */
+.adm-atencao { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.adm-atencao li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #e6eef7; border-radius: 12px; background: var(--adm-superficie-2); font-size: 13px; }
+.adm-atencao .adm-selo { flex: 0 0 auto; min-width: 66px; justify-content: center; }
+.adm-uso { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.adm-uso li { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) 36px; align-items: center; gap: 14px; font-size: 13px; }
+.adm-uso strong { text-align: right; }
+.adm-uso-barra { height: 10px; overflow: hidden; border-radius: 999px; background: #e6eef7; }
+.adm-uso-barra span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #0aa2ad, #1668f5); }
+@media (max-width: 700px) { .adm-uso li { grid-template-columns: 1fr 36px; } .adm-uso-barra { grid-column: 1 / -1; grid-row: 2; } }

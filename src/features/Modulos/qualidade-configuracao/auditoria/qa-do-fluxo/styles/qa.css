@@ -1,0 +1,49 @@
+.qa-fluxo { color: var(--t-texto, #172b4d); display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 20px; }
+.qa-barra, .qa-acoes, .qa-classificacoes { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.qa-fluxo button, .qa-importar { border: 1px solid var(--t-borda, #d6e2f0); background: var(--t-superficie, #fff); color: var(--t-texto, #172b4d); padding: 10px 14px; border-radius: 8px; cursor: pointer; font: inherit; display: inline-flex; gap: 8px; align-items: center; max-width: 100%; overflow-wrap: anywhere; }
+.qa-fluxo button:hover, .qa-fluxo button[aria-pressed="true"] { border-color: #3b82f6; }
+.qa-fluxo button:disabled { cursor: wait; opacity: .6; }
+.qa-hero, .qa-caixa { border: 1px solid var(--t-borda, #d6e2f0); background: var(--t-superficie, #fff); border-radius: 14px; padding: 24px; min-width: 0; max-width: 100%; }
+.qa-hero h1 { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: clamp(24px, 3vw, 36px); margin: 12px 0; }
+.qa-hero h1 span { color: #3b82f6; }
+.qa-caixa h2 { margin: 8px 0 14px; }
+.qa-caixa p, .qa-hero p { line-height: 1.6; }
+.qa-referencias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+.qa-referencias label { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 8px; }
+.qa-referencias textarea, .qa-referencias select, .qa-referencias input { border: 1px solid var(--t-borda, #d6e2f0); border-radius: 8px; padding: 10px; min-width: 0; width: 100%; background: var(--t-superficie, #fff); color: var(--t-texto, #172b4d); font: inherit; }
+.qa-referencias textarea { min-height: 140px; resize: vertical; }
+.qa-erro { color: var(--t-texto, #172b4d); background: #ef444414; border-left: 4px solid #ef4444; padding: 14px; overflow-wrap: anywhere; }
+.qa-progresso { display: flex; align-items: flex-start; gap: 14px; margin-top: 18px; padding: 16px; border: 1px solid #3b82f6; border-radius: 10px; background: var(--t-superficie-2, #f6f9fd); overflow-wrap: anywhere; }
+.qa-progresso strong { display: block; font-size: 1rem; }
+.qa-progresso p { margin: 4px 0; }
+.qa-progresso small { color: var(--t-texto-2, #42526e); }
+.qa-progresso .qa-progresso-aviso { color: var(--t-texto, #172b4d); font-size: .85rem; }
+.qa-progresso-icone { flex: 0 0 22px; width: 22px; height: 22px; border: 3px solid #3b82f655; border-top-color: #3b82f6; border-radius: 50%; animation: qa-girar 1s linear infinite; }
+@keyframes qa-girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .qa-progresso-icone { animation: none; } }
+.qa-codigo { display: grid; justify-items: start; gap: 12px; margin-top: 20px; }
+.qa-codigo strong { font-size: 30px; letter-spacing: 4px; }
+.qa-codigo a { color: #3b82f6; }
+.qa-diagnostico { margin-top: 24px; }
+.qa-achado { margin-top: 16px; padding: 20px; border: 1px solid var(--t-borda, #d6e2f0); border-left: 4px solid #64748b; border-radius: 8px; min-width: 0; }
+.qa-achado--defeito-confirmado { border-left-color: #ef4444; }
+.qa-achado--falso-positivo, .qa-achado--correto { border-left-color: #22c55e; }
+.qa-achado--investigar { border-left-color: #f59e0b; }
+.qa-achado dt { font-weight: 700; margin-top: 12px; }
+.qa-achado dd { margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.qa-achado pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; max-height: 360px; overflow: auto; }
+.qa-original { --bg: var(--t-fundo-pagina, #f3f7fb); --surface: var(--t-superficie, #fff); --surface-2: var(--t-superficie-2, #f6f9fd); --text: var(--t-texto, #172b4d); --text-2: var(--t-texto-2, #42526e); --text-3: var(--t-texto-3, #64748b); --border: var(--t-borda, #d6e2f0); color: var(--t-texto, #172b4d); min-width: 0; max-width: 100%; overflow-x: auto; }
+.qa-original #modalQA.on { position: relative; inset: auto; display: block; background: none; z-index: auto; margin-top: 20px; }
+.qa-original #modalQA .modal-card { width: 100%; max-width: none; height: auto; max-height: none; margin: 0; }
+.qa-original #modalQA .modal-body { overflow: visible; }
+.qa-original .modal-card, .qa-original select, .qa-original input { background: var(--t-superficie, #fff); color: var(--t-texto, #172b4d); }
+.qa-original .qa-table-wrap { max-width: 100%; overflow: auto; }
+.qa-original[aria-busy="true"] { pointer-events: none; opacity: .7; }
+@media (max-width: 800px) { .qa-referencias { grid-template-columns: 1fr; } .qa-caixa, .qa-hero { padding: 16px; } }
+@media print {
+  body * { visibility: hidden; }
+  .qa-diagnostico, .qa-diagnostico * { visibility: visible; }
+  .qa-diagnostico { position: absolute; inset: 0 auto auto 0; width: 100%; background: white; color: black; }
+  .qa-classificacoes { display: none; }
+  .qa-achado { break-inside: avoid; }
+}

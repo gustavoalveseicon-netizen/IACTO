@@ -36,13 +36,21 @@ const server = createServer(async (req, res) => {
     res.writeHead(400).end('Endereço inválido.');
     return;
   }
-  const arquivo = path.resolve(dist, `.${nome === '/' ? '/index.html' : nome}`);
+  let arquivo = path.resolve(dist, `.${nome === '/' ? '/index.html' : nome}`);
   if (!arquivo.startsWith(`${dist}${path.sep}`)) {
     res.writeHead(403).end('Acesso negado.');
     return;
   }
   try {
-    if (!(await stat(arquivo)).isFile()) throw new Error('Arquivo não encontrado.');
+    let info;
+    try {
+      info = await stat(arquivo);
+    } catch (error) {
+      if (error.code !== 'ENOENT' || path.extname(nome)) throw error;
+      arquivo = path.join(dist, 'index.html');
+      info = await stat(arquivo);
+    }
+    if (!info.isFile()) throw new Error('Arquivo não encontrado.');
     res.writeHead(200, { 'Content-Type': tipos[path.extname(arquivo).toLowerCase()] || 'application/octet-stream', 'X-Content-Type-Options': 'nosniff' });
     if (req.method === 'HEAD') res.end();
     else createReadStream(arquivo).on('error', (error) => { console.error('Erro ao ler arquivo:', error); res.destroy(error); }).pipe(res);
@@ -51,4 +59,5 @@ const server = createServer(async (req, res) => {
     res.writeHead(404).end('Arquivo não encontrado. Execute npm run build.');
   }
 });
+server.once('close', api.fechar);
 server.listen(port, '127.0.0.1', () => console.log(`Servidor ACTO React disponível em 127.0.0.1:${port}`));

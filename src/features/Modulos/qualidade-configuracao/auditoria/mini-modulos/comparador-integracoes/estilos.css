@@ -1,0 +1,47 @@
+/* Comparador de integrações entre formulários (prefixo aud-cmp-) */
+.aud-cmp { display: grid; gap: 16px; }
+.aud-cmp-texto { margin: 0; padding: 14px 18px; border: 1px solid #f1dcb6; border-radius: 14px; color: var(--aud-texto-2); background: linear-gradient(100deg, #fff7ea, #fffcf6); font-size: 13.5px; line-height: 1.65; }
+.aud-cmp-resumo { margin-bottom: 16px; }
+.aud-cmp-resumo.aud-grade--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.aud-cmp-tabela-caixa { border: 1px solid var(--aud-borda); border-radius: 14px; overflow-x: auto; }
+.aud-cmp-tabela { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 13px; }
+.aud-cmp-tabela th, .aud-cmp-tabela td { padding: 11px 14px; border-bottom: 1px solid var(--aud-borda); text-align: left; vertical-align: middle; }
+.aud-cmp-tabela thead th { color: var(--aud-texto-2); background: var(--aud-superficie-2); font-size: 12px; font-weight: 800; }
+.aud-cmp-tabela tbody th { color: var(--aud-texto); font-weight: 700; }
+.aud-cmp-tabela tbody tr:last-child th, .aud-cmp-tabela tbody tr:last-child td { border-bottom: 0; }
+.aud-cmp-tabela tbody tr:hover { background: var(--aud-superficie-2); }
+.aud-cmp-celula { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.aud-cmp-celula--tem { color: #0b7a50; background: #def6ec; }
+.aud-cmp-celula--falta { color: #a5362b; background: #fde7e4; }
+.aud-cmp-celula--diverge { color: #8a5a00; background: #fff0c9; }
+
+.aud-cmp-diverg { margin-top: 16px; padding: 14px 16px; border: 1px solid #f1dcb6; border-radius: 14px; background: #fffaf0; }
+.aud-cmp-diverg h4 { display: flex; align-items: center; gap: 7px; margin: 0 0 10px; color: #8a5a00; font-size: 13px; }
+.aud-cmp-diverg ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.aud-cmp-diverg li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 9px 12px; border-radius: 10px; color: var(--aud-texto-2); background: #fff; font-size: 12.5px; }
+.aud-cmp-diverg code { padding: 2px 7px; border-radius: 7px; color: var(--aud-texto); background: #f1f5f9; font-size: 12px; }
+.aud-cmp-valores { display: inline-flex; align-items: center; gap: 6px; }
+.aud-cmp-valores > span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Janela */
+.aud-cmp-busca { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; padding: 0 12px; border: 1px solid #d3e0ee; border-radius: 12px; color: var(--aud-texto-3); background: #f8fbfe; }
+.aud-cmp-busca:focus-within { border-color: var(--aud-azul); outline: 3px solid rgba(11, 102, 230, .14); background: #fff; }
+.aud-cmp-busca input { flex: 1; min-width: 0; min-height: 42px; border: 0; color: var(--aud-texto); background: transparent; font: inherit; font-size: 13.5px; outline: none; }
+.aud-cmp-lista { display: grid; gap: 8px; max-height: 340px; margin: 0; padding: 2px; list-style: none; overflow-y: auto; }
+.aud-cmp-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--aud-borda); border-radius: 12px; background: var(--aud-superficie); cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.aud-cmp-item:hover { border-color: #a9c9f2; background: #f5faff; }
+.aud-cmp-item--marcado { border-color: var(--aud-laranja); background: #fff7ea; }
+.aud-cmp-item input { width: 17px; height: 17px; flex: 0 0 auto; accent-color: var(--aud-laranja); }
+.aud-cmp-item-texto { display: grid; flex: 1; min-width: 0; gap: 1px; }
+.aud-cmp-item-texto strong { font-size: 13.5px; }
+.aud-cmp-item-texto small { color: var(--aud-texto-3); font-size: 11.5px; }
+.aud-cmp-item-qtd { padding: 2px 9px; border-radius: 999px; color: var(--aud-texto-2); background: #edf1f4; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.aud-cmp-contador { margin-right: auto; align-self: center; color: var(--aud-texto-3); font-size: 12.5px; font-weight: 600; }
+.aud-cmp-contador--ativo { color: #b06a00; font-weight: 800; }
+
+@media (max-width: 1000px) { .aud-cmp-resumo.aud-grade--3 { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .aud-cmp-item-qtd { display: none; }
+  .aud-cmp-contador { flex-basis: 100%; }
+}

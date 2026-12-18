@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { ArrowLeft, CalendarDays, History, KanbanSquare, List, Share2 } from 'lucide-react';
+import { ArrowLeft, CalendarDays, History, KanbanSquare, List, Share2, Sparkles } from 'lucide-react';
 import { PilhaAvatares } from '../Avatar.jsx';
 import { rotuloPerfil } from '../../lib/modelo.js';
 import SinoNotificacoes from './SinoNotificacoes.jsx';
 
 export const VISOES = [
+  { id: 'isis', rotulo: 'Ísis', icone: Sparkles },
   { id: 'kanban', rotulo: 'Kanban', icone: KanbanSquare },
   { id: 'lista', rotulo: 'Lista', icone: List },
   { id: 'calendario', rotulo: 'Calendário', icone: CalendarDays },

@@ -1,0 +1,7 @@
+/* MODO ESCURO · Inteligência Organizacional. Toda regra começa com  .app[data-tema="escuro"]. */
+@import './base.css';
+@import './estruturas.css';
+@import './detalhes.css';
+@import './exportacao.css';
+@import './isis.css';
+@import './reportar-problema.css';

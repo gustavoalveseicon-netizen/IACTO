@@ -19,6 +19,8 @@ test('Douglas vê só Home e Automação & Documentos; os demais usuários veem 
   assert.equal(podeAbrir(douglas, 'Solicitações'), false);
   assert.equal(podeAbrir(douglas, 'Automação & Documentos'), true);
   assert.equal(podeAbrir(douglas, 'Verificação de Cadastro'), true);
-  assert.equal(abasDoUsuario(usuarioPorId('gustavo-berreto')).length, 7);
+  assert.equal(abasDoUsuario(usuarioPorId('gustavo-berreto')).length, 6);
   assert.equal(podeAbrir(usuarioPorId('isis-almeida'), 'Organização de Tarefas'), true);
+  assert.equal(podeAbrir(usuarioPorId('gustavo-berreto'), 'Administração'), true);
+  assert.equal(podeAbrir(douglas, 'Administração'), false);
 });

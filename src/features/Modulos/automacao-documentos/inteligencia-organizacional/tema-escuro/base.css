@@ -1,0 +1,22 @@
+/* MODO ESCURO · Inteligência Organizacional · cores de estado comuns a todo o módulo.
+   Usadas pelos outros arquivos desta pasta (avisos, status, chips). A paleta geral vem de app/tema/estilos/variaveis.css. */
+.app[data-tema="escuro"] {
+  --io-aviso-fundo: rgba(255, 178, 58, .1);   --io-aviso-borda: rgba(255, 178, 58, .38);   --io-aviso-texto: #ffd089;
+  --io-erro-fundo: rgba(255, 92, 106, .1);    --io-erro-borda: rgba(255, 92, 106, .42);    --io-erro-texto: #ff9ea7;
+  --io-ok-fundo: rgba(47, 224, 139, .1);      --io-ok-borda: rgba(47, 224, 139, .36);      --io-ok-texto: #8cf0bf;
+  --io-info-fundo: rgba(59, 140, 255, .12);   --io-info-borda: rgba(59, 140, 255, .42);    --io-info-texto: #9cc4ff;
+  --io-foco: var(--t-ciano);
+}
+
+/* Campos de formulário do módulo: sempre escuros (inclusive a lista aberta dos selects). */
+.app[data-tema="escuro"] .io input,
+.app[data-tema="escuro"] .io select,
+.app[data-tema="escuro"] .io textarea,
+.app[data-tema="escuro"] .io-isis select,
+.app[data-tema="escuro"] .io-isis textarea,
+.app[data-tema="escuro"] .io-rel input,
+.app[data-tema="escuro"] .io-rel textarea,
+.app[data-tema="escuro"] .io-exp select,
+.app[data-tema="escuro"] .io-detalhes-dialogo input { color-scheme: dark; }
+
+.app[data-tema="escuro"] .io-cliente { border-color: var(--t-borda-forte); color: var(--t-ciano); background: rgba(34, 200, 255, .1); }

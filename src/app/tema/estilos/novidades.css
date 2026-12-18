@@ -1,0 +1,18 @@
+/* MODO ESCURO · Novidades & Avisos (aviso no painel da Home e popup). Código em src/features/home/novidades/. */
+.app[data-tema="escuro"] .news-aviso small { color: #b6a6e6; }
+.app[data-tema="escuro"] .news-aviso:focus-visible { outline-color: #b46bff; }
+
+.app[data-tema="escuro"] .novidades-dialogo { border-color: #1a3d6b; color: var(--t-texto); background: var(--t-superficie); box-shadow: 0 24px 70px rgba(0, 0, 0, .6); }
+.app[data-tema="escuro"] .novidades-dialogo::backdrop { background: rgba(2, 8, 18, .7); }
+.app[data-tema="escuro"] .novidades-cabeca p { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .novidades-versao { border-color: var(--t-borda); color: var(--t-texto); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .novidades-versao strong { color: var(--t-ciano); }
+.app[data-tema="escuro"] .novidades-versao small { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .novidades-versao:hover { border-color: var(--t-borda-forte); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .novidades-versao--ativa { border-color: var(--t-azul); background: rgba(59, 140, 255, .16); box-shadow: 0 0 0 3px rgba(59, 140, 255, .18); }
+.app[data-tema="escuro"] .novidades-detalhe { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .novidades-selo { background: #1668f5; }
+.app[data-tema="escuro"] .novidades-detalhe p { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .novidades-detalhe .novidades-data { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .novidades-detalhe ul { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .novidades-detalhe .novidades-nota { color: var(--t-texto-4); }

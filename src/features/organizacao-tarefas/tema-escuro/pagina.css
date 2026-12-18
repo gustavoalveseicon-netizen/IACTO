@@ -1,0 +1,17 @@
+/* MODO ESCURO · Organização de Tarefas · layout das telas e cabeçalho do quadro.
+   A cor do quadro (--ot-cor-quadro) vem do JSX e continua valendo na faixa de cima do cabeçalho. */
+.app[data-tema="escuro"] .ot-quadro-cabeca { border-color: var(--t-borda); border-top-color: var(--ot-cor-quadro, #2b6fe0); background: linear-gradient(110deg, var(--t-superficie) 5%, #0b2342 100%); box-shadow: 0 8px 22px rgba(0, 0, 0, .3); }
+.app[data-tema="escuro"] .ot-quadro-nome h1 { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-quadro-descricao { color: var(--t-texto-3); }
+
+/* Abas Kanban / Lista / Calendário */
+.app[data-tema="escuro"] .ot-visoes { border-color: var(--t-borda); background: var(--t-fundo-base); }
+.app[data-tema="escuro"] .ot-visao { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .ot-visao:hover { color: var(--t-texto); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-visao--ativa, .app[data-tema="escuro"] .ot-visao--ativa:hover { color: #fff; background: linear-gradient(110deg, #0a8fe0, #1668f5); box-shadow: 0 4px 12px rgba(20, 110, 240, .35); }
+.app[data-tema="escuro"] .ot-visao:focus-visible { outline: 2px solid var(--t-ciano); outline-offset: 1px; }
+
+/* "Atuar como" */
+.app[data-tema="escuro"] .ot-atuar { border-color: var(--t-borda-forte); color: var(--t-texto-2); background: rgba(59, 140, 255, .08); }
+.app[data-tema="escuro"] .ot-atuar select { border-color: var(--t-borda-forte); color: var(--t-texto); background: var(--t-fundo-base); color-scheme: dark; }
+.app[data-tema="escuro"] .ot-atuar select:focus { border-color: var(--t-ciano); outline: 2px solid rgba(34, 200, 255, .45); outline-offset: 0; }

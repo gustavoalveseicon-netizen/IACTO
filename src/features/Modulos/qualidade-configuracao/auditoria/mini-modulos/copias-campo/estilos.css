@@ -1,0 +1,36 @@
+/* Auditoria de cópias de campo entre serviços (prefixo aud-cop-) */
+.aud-cop { display: grid; gap: 16px; }
+.aud-cop-texto { margin: 0; padding: 14px 18px; border: 1px solid #ddd0f5; border-radius: 14px; color: var(--aud-texto-2); background: linear-gradient(100deg, #f6f1ff, #fcfaff); font-size: 13.5px; line-height: 1.65; }
+
+.aud-cop-cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.aud-cop-cartao { --cor: #14a06a; --fundo: #def6ec; display: grid; align-content: start; gap: 12px; padding: 16px; border: 1px solid var(--aud-borda); border-top: 4px solid var(--cor); border-radius: 16px; background: var(--aud-superficie); }
+.aud-cop-cartao--aviso { --cor: #e0a31a; --fundo: #fff0c9; }
+.aud-cop-cartao--erro { --cor: #d04a3d; --fundo: #fde7e4; }
+.aud-cop-cartao--info { --cor: #0b66e6; --fundo: #e4efff; }
+.aud-cop-cartao header { display: flex; align-items: center; gap: 12px; }
+.aud-cop-cartao-icone { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 13px; color: var(--cor); background: var(--fundo); }
+.aud-cop-cartao header div { display: grid; }
+.aud-cop-cartao header span:not(.aud-cop-cartao-icone) { color: var(--aud-texto-3); font-size: 11.5px; font-weight: 700; }
+.aud-cop-cartao header strong { font-size: 26px; line-height: 1.1; letter-spacing: -.03em; }
+.aud-cop-cartao ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.aud-cop-cartao li { padding: 7px 10px; border-radius: 9px; color: var(--aud-texto-2); background: var(--aud-superficie-2); font-size: 12px; line-height: 1.4; }
+
+/* Janela */
+.aud-cop-form { display: grid; gap: 16px; }
+.aud-cop-destinos { display: grid; gap: 6px; }
+.aud-cop-destinos > small { color: var(--aud-texto-3); font-size: 11px; }
+.aud-cop-destinos-topo { display: flex; align-items: center; justify-content: space-between; }
+.aud-cop-rotulo { color: var(--aud-texto-2); font-size: 12px; font-weight: 700; }
+.aud-cop-destinos-topo .aud-cop-limpar { font-size: 12px; font-weight: 700; }
+.aud-cop-destinos-topo .aud-cop-limpar:disabled { color: var(--aud-texto-3); text-decoration: none; opacity: .6; }
+.aud-cop-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 230px; margin: 4px 0 0; padding: 2px; list-style: none; overflow-y: auto; }
+.aud-cop-item { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 8px 12px; border: 1px solid var(--aud-borda); border-radius: 12px; background: var(--aud-superficie); font-size: 13px; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.aud-cop-item:hover { border-color: #a9c9f2; background: #f5faff; }
+.aud-cop-item--marcado { border-color: var(--aud-roxo); background: #f6f1ff; }
+.aud-cop-item--bloqueado { opacity: .55; cursor: not-allowed; }
+.aud-cop-item input { width: 17px; height: 17px; flex: 0 0 auto; accent-color: var(--aud-roxo); }
+.aud-cop-item span { flex: 1; min-width: 0; }
+.aud-cop-item em { color: var(--aud-texto-3); font-size: 11px; font-weight: 700; }
+.aud-cop-acao { margin: 16px 0; }
+
+@media (max-width: 700px) { .aud-cop-lista { grid-template-columns: 1fr; } }

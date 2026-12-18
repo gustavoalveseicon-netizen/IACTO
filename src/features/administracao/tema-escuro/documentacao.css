@@ -1,0 +1,11 @@
+/* MODO ESCURO · Administração, seção Documentação da API. */
+.app[data-tema="escuro"] .adm-doc { --fundo: rgba(59, 140, 255, .14); background: linear-gradient(180deg, var(--fundo) 0, var(--t-superficie) 90px); }
+.app[data-tema="escuro"] .adm-doc--roxo { --fundo: rgba(180, 107, 255, .15); }
+.app[data-tema="escuro"] .adm-doc--verde { --fundo: rgba(47, 224, 139, .13); }
+.app[data-tema="escuro"] .adm-api-grupo { border-color: var(--t-borda); background: var(--t-superficie); }
+.app[data-tema="escuro"] .adm-api-cabeca { background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .adm-api-cabeca:hover { background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .adm-api-icone { color: var(--t-ciano); background: rgba(34, 200, 255, .12); }
+.app[data-tema="escuro"] .adm-api-rotas li { border-bottom-color: #10284a; }
+.app[data-tema="escuro"] .adm-api-rotas code { color: #cfe4ff; }
+.app[data-tema="escuro"] .adm-armadilhas li { border-left-color: var(--t-laranja); background: var(--t-superficie-2); }

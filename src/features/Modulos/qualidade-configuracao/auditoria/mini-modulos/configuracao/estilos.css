@@ -1,0 +1,25 @@
+/* Configuração · prefixo aud-cfg- */
+.aud-cfg { display: grid; gap: 14px; }
+.aud-cfg-duplo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.aud-cfg-bloco { --cor: #0b66e6; --fundo: #e4efff; display: grid; align-content: start; gap: 14px; padding: 16px 18px; border: 1px solid var(--aud-borda); border-left: 4px solid var(--cor); border-radius: 15px; background: var(--aud-superficie-2); }
+.aud-cfg-bloco--roxo { --cor: #7c4de0; --fundo: #ede6ff; }
+.aud-cfg-bloco--verde { --cor: #14a06a; --fundo: #def6ec; }
+.aud-cfg-bloco--laranja { --cor: #e08a1a; --fundo: #fff0dc; }
+.aud-cfg-cabeca { display: flex; align-items: flex-start; gap: 12px; }
+.aud-cfg-icone { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border-radius: 11px; color: var(--cor); background: var(--fundo); }
+.aud-cfg-cabeca h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 15px; letter-spacing: -.01em; }
+.aud-cfg-cabeca p { margin: 3px 0 0; color: var(--aud-texto-3); font-size: 12.5px; line-height: 1.5; }
+.aud-cfg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.aud-cfg-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border: 1px solid transparent; border-radius: 999px; color: var(--cor); background: var(--fundo); font: inherit; font-size: 13px; font-weight: 800; }
+.aud-cfg-chip--novo { border-style: dashed; border-color: var(--cor); background: transparent; cursor: pointer; }
+.aud-cfg-chip--novo:hover { background: var(--fundo); }
+.aud-cfg-contador { display: flex; align-items: baseline; gap: 10px; }
+.aud-cfg-contador strong { color: var(--cor); font-size: 38px; line-height: 1; letter-spacing: -.04em; }
+.aud-cfg-contador span { color: var(--aud-texto-3); font-size: 12.5px; font-weight: 700; }
+.aud-cfg-nota { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border-radius: 12px; color: #6b4a00; background: #fff4d9; }
+.aud-cfg-nota svg { flex: 0 0 auto; margin-top: 2px; color: #d38a00; }
+.aud-cfg-nota p { margin: 0; font-size: 12.5px; line-height: 1.5; }
+.aud-cfg-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.aud-cfg-botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 640px) { .aud-cfg-duplo, .aud-cfg-campos { grid-template-columns: 1fr; } }

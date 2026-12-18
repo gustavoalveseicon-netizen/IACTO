@@ -1,0 +1,7 @@
+/* MODO ESCURO · Configuração (importado por tema-escuro/escuro.css) */
+.app[data-tema="escuro"] .aud-cfg-bloco { --cor: #6aa8ff; --fundo: rgba(59, 140, 255, .16); border-color: var(--t-borda); border-left-color: var(--cor); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-cfg-bloco--roxo { --cor: #c493ff; --fundo: rgba(180, 107, 255, .16); }
+.app[data-tema="escuro"] .aud-cfg-bloco--verde { --cor: #2fe08b; --fundo: rgba(47, 224, 139, .14); }
+.app[data-tema="escuro"] .aud-cfg-bloco--laranja { --cor: #ffb23a; --fundo: rgba(255, 178, 58, .15); }
+.app[data-tema="escuro"] .aud-cfg-nota { color: #ffe2a0; background: rgba(255, 178, 58, .13); }
+.app[data-tema="escuro"] .aud-cfg-nota svg { color: var(--t-laranja); }

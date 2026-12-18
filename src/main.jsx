@@ -5,6 +5,7 @@ import { AutenticacaoProvider } from './app/autenticacao/AutenticacaoProvider.js
 import { TemaProvider } from './app/tema/TemaProvider.jsx';
 import './styles/global.css';
 import './app/tema/estilos/tema-escuro.css';
+import './app/tema/estilos/basico.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

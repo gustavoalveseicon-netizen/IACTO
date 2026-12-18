@@ -1,0 +1,5 @@
+/* MODO ESCURO · Verificação de Cadastro. Toda regra começa com  .app[data-tema="escuro"]. */
+@import './formulario.css';
+@import './execucao.css';
+@import './resultado.css';
+@import './desligamento.css';

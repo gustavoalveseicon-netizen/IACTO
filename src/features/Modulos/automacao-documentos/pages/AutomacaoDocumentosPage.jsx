@@ -1,4 +1,4 @@
-import { Bot, Database, FileStack, Info, Layers3, ListChecks, Network, Settings2, UserRoundCheck } from 'lucide-react';
+import { Database, FileStack, Info, Layers3, Network, Settings2, UserRoundCheck } from 'lucide-react';
 import CategoriaModulos from '../../components/CategoriaModulos.jsx';
 import '../styles/automacao-documentos.css';
 
@@ -30,8 +30,6 @@ function IlustracaoAutomacao() {
 
 const modules = [
   { name: 'Automação', description: 'Rotinas para automatizar atividades de configuração do ACTO.', icon: Settings2, color: 'blue' },
-  { name: 'Tarefas', description: 'Organização e direcionamento de tarefas com assistência de IA.', icon: ListChecks, color: 'green' },
-  { name: 'Chatbot ACTO', description: 'Consulta à base de conhecimento e aos manuais do ACTO.', icon: Bot, color: 'orange' },
   { name: 'Coleta de Dados', description: 'Consulta e exportação de dados estatísticos do ACTO.', icon: Database, color: 'purple' },
   { name: 'Inteligência Organizacional', description: 'Pesquisa e análise da estrutura organizacional do ACTO.', icon: Network, color: 'pink' },
   { name: 'Verificação de Cadastro', description: 'Consulta de cadastros nos ambientes ACTO.', icon: UserRoundCheck, color: 'teal' },

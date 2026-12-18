@@ -3,10 +3,11 @@
 //   { id, nome, usuario, email, papel }
 // O `id` é a identidade usada nos dados (por exemplo, participante de um quadro de tarefas).
 export const USUARIOS_TESTE = [
-  { id: 'gustavo-berreto', nome: 'Gustavo Berreto', usuario: 'gustavo.berreto', email: 'gustavo.berreto@teste.iacto', papel: 'Usuário de teste' },
-  { id: 'isis-almeida', nome: 'Isis Almeida', usuario: 'isis.almeida', email: 'isis.almeida@teste.iacto', papel: 'Usuário de teste' },
+  // `admin: true` mostra o botão e a aba Administração.
+  { id: 'gustavo-berreto', nome: 'Gustavo Barreto', usuario: 'gustavo.berreto', email: 'gustavo.berreto@teste.iacto', papel: 'Usuário de teste · administrador', admin: true },
+  { id: 'isis-almeida', nome: 'Isis Almeida', usuario: 'isis.almeida', email: 'isis.almeida@teste.iacto', papel: 'Usuário de teste · administradora', admin: true },
   // `abas` limita o menu lateral (ver acessoAbas.js); sem `abas` o usuário vê todas as abas.
-  { id: 'douglas', nome: 'Douglas', usuario: 'douglas', email: 'douglas@teste.iacto', papel: 'Acesso: Home e Automação & Documentos', abas: ['Home', 'Automação & Documentos'], temaInicial: 'escuro' },
+  { id: 'douglas', nome: 'Douglas', usuario: 'douglas', email: 'douglas@teste.iacto', papel: 'Acesso: Home e Automação & Documentos', abas: ['Home', 'Automação & Documentos'] },
 ];
 
 export const usuarioPorId = (id) => USUARIOS_TESTE.find((usuario) => usuario.id === id) || null;

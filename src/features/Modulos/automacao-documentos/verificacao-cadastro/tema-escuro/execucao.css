@@ -1,0 +1,69 @@
+/* MODO ESCURO · Verificação de Cadastro · execução: indicadores, cartões de ambiente, tabela por cliente,
+   detalhes de pessoa/estruturas, badges e credencial alternativa. */
+
+/* Indicadores */
+.app[data-tema="escuro"] .vc-indicador { border-color: var(--t-borda); border-left-color: var(--t-borda-forte); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .vc-indicador dt { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .vc-indicador dd { color: var(--t-texto); }
+.app[data-tema="escuro"] .vc-indicador--ok,
+.app[data-tema="escuro"] .vc-cartao--ok { border-left-color: var(--t-verde); }
+.app[data-tema="escuro"] .vc-indicador--neutro,
+.app[data-tema="escuro"] .vc-cartao--neutro { border-left-color: var(--t-texto-4); }
+.app[data-tema="escuro"] .vc-indicador--aviso,
+.app[data-tema="escuro"] .vc-cartao--aviso { border-left-color: var(--t-laranja); }
+.app[data-tema="escuro"] .vc-indicador--erro,
+.app[data-tema="escuro"] .vc-cartao--erro { border-left-color: #ff6b61; }
+.app[data-tema="escuro"] .vc-indicador--carregando,
+.app[data-tema="escuro"] .vc-cartao--carregando { border-left-color: var(--t-azul); }
+
+/* Cartões de ambiente */
+.app[data-tema="escuro"] .vc-cartao { border-color: var(--t-borda); border-left-color: var(--t-borda-forte); background: var(--t-superficie); box-shadow: 0 8px 22px rgba(0, 0, 0, .28); }
+.app[data-tema="escuro"] .vc-cartao--aviso { background: linear-gradient(90deg, rgba(255, 178, 58, .07), transparent 45%), var(--t-superficie); }
+.app[data-tema="escuro"] .vc-cartao-topo { color: var(--t-texto); }
+.app[data-tema="escuro"] .vc-cartao-topo:focus-visible,
+.app[data-tema="escuro"] .vc-recolher:focus-visible { outline-color: var(--t-ciano); }
+.app[data-tema="escuro"] .vc-cartao-seta { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .vc-cartao-topo:hover .vc-cartao-seta { color: var(--t-ciano); }
+.app[data-tema="escuro"] .vc-cartao-icone { color: var(--t-ciano); background: rgba(34, 200, 255, .12); }
+.app[data-tema="escuro"] .vc-cartao-titulo strong { color: var(--t-texto); }
+.app[data-tema="escuro"] .vc-cartao-titulo small { color: var(--t-texto-3); }
+
+/* Badges de estado e selos: fundo translúcido + texto claro da mesma cor */
+.app[data-tema="escuro"] .vc-estado--ok,
+.app[data-tema="escuro"] .vc-selo--ok { color: #7ff0bd; background: rgba(47, 224, 139, .14); }
+.app[data-tema="escuro"] .vc-estado--neutro { color: var(--t-texto-2); background: rgba(159, 180, 208, .14); }
+.app[data-tema="escuro"] .vc-estado--aviso,
+.app[data-tema="escuro"] .vc-selo--aviso { color: #ffd089; background: rgba(255, 178, 58, .15); }
+.app[data-tema="escuro"] .vc-estado--erro { color: #ff9a94; background: rgba(255, 92, 82, .15); }
+.app[data-tema="escuro"] .vc-estado--carregando { color: #9cc4ff; background: rgba(59, 140, 255, .18); }
+.app[data-tema="escuro"] :is(.vc-estado, .vc-selo) { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent); }
+
+/* Barra de progresso */
+.app[data-tema="escuro"] .vc-barra { color-scheme: dark; accent-color: var(--t-azul); }
+
+/* Pessoas e estruturas */
+.app[data-tema="escuro"] .vc-pessoa { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .vc-pessoa-topo strong { color: var(--t-texto); }
+.app[data-tema="escuro"] .vc-pessoa-meta { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .vc-estruturas h4 { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .vc-estruturas li { color: var(--t-texto-2); background: var(--t-fundo-base); box-shadow: inset 0 0 0 1px var(--t-borda); }
+.app[data-tema="escuro"] .vc-estruturas small { color: var(--t-texto-4); }
+.app[data-tema="escuro"] .vc-grupos { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .vc-grupos strong { color: var(--t-texto-2); }
+
+/* Tabela por cliente */
+.app[data-tema="escuro"] .vc-tabela { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .vc-tabela th,
+.app[data-tema="escuro"] .vc-tabela td { border-bottom-color: var(--t-borda); }
+.app[data-tema="escuro"] .vc-tabela th { color: var(--t-texto-3); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .vc-tabela td strong { color: var(--t-texto); }
+.app[data-tema="escuro"] .vc-celula-motivo { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .vc-linha-detalhe td { background: var(--t-fundo-base); }
+.app[data-tema="escuro"] .vc-rodape-tabela { color: var(--t-texto-4); }
+.app[data-tema="escuro"] .vc-mini { border-color: var(--t-borda-forte); color: #9cc4ff; background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .vc-mini:hover { border-color: var(--t-ciano); color: var(--t-texto); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .vc-tabela-rolagem { color-scheme: dark; scrollbar-color: var(--t-borda-forte) transparent; }
+
+/* Credencial alternativa (acesso necessário) */
+.app[data-tema="escuro"] .vc-acesso { border-color: rgba(255, 107, 97, .5); background: linear-gradient(90deg, rgba(255, 92, 82, .08), transparent 60%), var(--t-superficie-2); }
+.app[data-tema="escuro"] .vc-acesso h4 { color: #ff9a94; }

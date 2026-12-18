@@ -9,6 +9,7 @@ export default defineConfig({
       name: 'acto-react-api',
       configureServer(server) {
         const api = criarApp();
+        server.httpServer?.once('close', api.fechar);
         server.middlewares.use((req, res, next) => {
           if (req.url === '/api' || req.url.startsWith('/api/')) return api(req, res);
           return next();

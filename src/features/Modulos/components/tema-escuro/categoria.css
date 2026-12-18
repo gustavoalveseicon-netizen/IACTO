@@ -1,0 +1,50 @@
+/* MODO ESCURO · cartões de categoria (usado por Solicitações, Qualidade & Configuração, Monitoração & Saúde,
+   Automação & Documentos e Referência — tudo que usa CategoriaModulos.jsx). Cores vêm de app/tema/estilos/variaveis.css.
+   Cada aba pode sobrescrever o que for só dela na sua própria pasta  <aba>/tema-escuro/escuro.css. */
+
+/* Cabeçalho da categoria */
+.app[data-tema="escuro"] .monitoring-heading,
+.app[data-tema="escuro"] .categoria-destaque .monitoring-heading { border-color: var(--t-borda); background: linear-gradient(110deg, #0a1a30 5%, #0b2342 62%, #0d2f5c); }
+.app[data-tema="escuro"] .monitoring-heading-icon,
+.app[data-tema="escuro"] .categoria-destaque .monitoring-heading-icon { color: var(--t-ciano); background: rgba(34, 200, 255, .12); }
+.app[data-tema="escuro"] .monitoring-heading h1,
+.app[data-tema="escuro"] .categoria-destaque .monitoring-heading h1 { color: var(--t-texto); }
+.app[data-tema="escuro"] .monitoring-heading p,
+.app[data-tema="escuro"] .categoria-destaque .monitoring-heading p { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .categoria-destaque .monitoring-heading .eyebrow { color: var(--t-ciano); }
+/* A ilustração do cabeçalho é clara; no escuro ela fica mais discreta para não "estourar" o fundo. */
+.app[data-tema="escuro"] .categoria-heading-art { opacity: .8; filter: saturate(.85) brightness(.72); }
+
+/* Título da seção "Módulos da categoria" */
+.app[data-tema="escuro"] .monitoring-section-heading h2,
+.app[data-tema="escuro"] .categoria-destaque .monitoring-section-heading h2 { color: var(--t-texto); }
+.app[data-tema="escuro"] .monitoring-section-heading p,
+.app[data-tema="escuro"] .categoria-destaque .monitoring-section-heading p { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .categoria-destaque .monitoring-section-intro { border-left-color: var(--t-azul); }
+.app[data-tema="escuro"] .categoria-destaque .monitoring-section-icon { color: var(--t-azul); fill: var(--t-azul); stroke: var(--t-fundo-pagina); }
+.app[data-tema="escuro"] .monitoring-count,
+.app[data-tema="escuro"] .categoria-destaque .monitoring-count { border-color: var(--t-borda); color: var(--t-texto-2); background: var(--t-superficie); }
+
+/* Cartões dos módulos: o fundo escuro leva só um brilho suave da cor do módulo (--icon-bg é a cor clara do tema claro). */
+.app[data-tema="escuro"] .monitoring-card {
+  --icon-bg: rgba(59, 140, 255, .16); --button-text: #9cc4ff;
+  border-color: var(--t-borda); background: var(--t-superficie); box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
+}
+.app[data-tema="escuro"] .monitoring-card--blue { --accent: #3b8cff; --icon-bg: rgba(59, 140, 255, .16); --button-text: #9cc4ff; }
+.app[data-tema="escuro"] .monitoring-card--green { --accent: #2fe08b; --icon-bg: rgba(47, 224, 139, .14); --button-text: #8cf0bf; }
+.app[data-tema="escuro"] .monitoring-card--orange { --accent: #ffb23a; --icon-bg: rgba(255, 178, 58, .15); --button-text: #ffd089; }
+.app[data-tema="escuro"] .monitoring-card--purple { --accent: #b46bff; --icon-bg: rgba(180, 107, 255, .16); --button-text: #d6b0ff; }
+.app[data-tema="escuro"] .monitoring-card--pink { --accent: #ff5c9a; --icon-bg: rgba(255, 92, 154, .15); --button-text: #ffa6c8; }
+.app[data-tema="escuro"] .monitoring-card--teal { --accent: #26d6c4; --icon-bg: rgba(38, 214, 196, .14); --button-text: #8ceee2; }
+.app[data-tema="escuro"] .categoria-colorida .monitoring-card { background: radial-gradient(ellipse at 90% 0%, var(--icon-bg), transparent 55%), var(--t-superficie); }
+.app[data-tema="escuro"] .monitoring-card h3,
+.app[data-tema="escuro"] .categoria-destaque .monitoring-card h3 { color: var(--t-texto); }
+.app[data-tema="escuro"] .monitoring-card p,
+.app[data-tema="escuro"] .categoria-destaque .monitoring-card p { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .monitoring-card-icon { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.app[data-tema="escuro"] .monitoring-card button:hover { filter: brightness(1.2); }
+
+/* Aviso "Módulos em desenvolvimento" */
+.app[data-tema="escuro"] .monitoring-note,
+.app[data-tema="escuro"] .categoria-destaque .monitoring-note { border-color: var(--t-borda); color: var(--t-texto-3); background: var(--t-superficie); }
+.app[data-tema="escuro"] .categoria-destaque .monitoring-note svg { color: var(--t-azul); }

@@ -2,7 +2,7 @@
 
 Aba do menu lateral com um quadro Kanban no estilo Trello: quadros pessoais ou compartilhados, etapas, tarefas, prazos, prioridades, responsáveis, comentários, anexos, histórico e notificações.
 
-> **Demonstração**: o login é de teste (`src/app/autenticacao`: Gustavo Berreto e Isis Almeida) e não há servidor. Os dados ficam no `localStorage` do navegador, então os dois usuários, em abas diferentes, compartilham quadros: ao adicionar "Isis Almeida" (por nome, e-mail ou usuário) o quadro aparece na conta dela. Outras pessoas continuam sendo nomes simulados; o seletor **"Atuar como (teste)"**, no cabeçalho do quadro, troca quem está agindo para testar permissões e notificações. Abas abertas do mesmo navegador se atualizam entre si.
+> **Demonstração**: o login é de teste (`src/app/autenticacao`: Gustavo Barreto e Isis Almeida) e não há servidor. Os dados ficam no `localStorage` do navegador, então os dois usuários, em abas diferentes, compartilham quadros: ao adicionar "Isis Almeida" (por nome, e-mail ou usuário) o quadro aparece na conta dela. Outras pessoas continuam sendo nomes simulados; o seletor **"Atuar como (teste)"**, no cabeçalho do quadro, troca quem está agindo para testar permissões e notificações. Abas abertas do mesmo navegador se atualizam entre si.
 
 ## Onde está cada coisa
 
@@ -32,6 +32,11 @@ Testes: `tests/organizacao-tarefas*.test.js` (lógica pura).
 - Quadro **pessoal** é só do criador; **compartilhado** aceita outros participantes (por nome, e-mail ou usuário). Um quadro só volta a ser pessoal sem outros participantes.
 - Anexos: até 5 por tarefa e 400 KB cada, guardados no próprio navegador.
 - Notificações: o que **outras** pessoas fizeram e diz respeito a quem agiu (atribuições, mudanças de acesso, alterações nas tarefas dele).
+- **Convites**: ao adicionar uma pessoa que tem conta no IACTO (Gustavo Barreto, Isis Almeida), ela recebe um convite em "Convites para quadros" (tela inicial) e só vê o quadro depois de **Aceitar**; **Recusar** a remove do quadro. O dono é avisado nos dois casos. Pessoas simuladas (sem conta) entram direto. Código: `components/inicio/ConvitesQuadros.jsx`, ações `CONVITE_ACEITAR`/`CONVITE_RECUSAR` em `lib/reducer.js`, `convitesDoUsuario` em `lib/consultas.js`.
+- Tela inicial: título, **Criar Quadro**, **Quadros** e o card **Tarefas atribuídas a mim**; em **Saber mais** (logo abaixo) ficam os **Convites** e a lista completa de **Tarefas atribuídas a mim**. (As *Atividades recentes* agora ficam na aba Administração.)
+- **Quadros** (botão da tela inicial) abre outra tela: o **chat da Ísis** em cima e a lista de todos os quadros embaixo. A seta volta para o início; ao voltar de um quadro aberto, você cai de novo nessa tela.
+- **Quadro em tela cheia**: ao abrir um quadro, o menu lateral e a barra superior somem (modo de foco, controlado por `aoMudarFoco` → `app--foco`); a seta de voltar devolve a tela normal. A primeira visão do quadro é a **Ísis** (chat sobre aquele quadro + resumo), seguida de Kanban, Lista e Calendário.
+- **Ísis** (`lib/isis.js`, `components/isis/`): demonstração sem IA real. Entende perguntas como "quais são minhas demandas?", "o que está atrasado?", "o que vence hoje?", prioridades, convites, resumo e carga por pessoa, e responde só com os dados do navegador. Para ligar uma IA de verdade, troque a função `responder` passada ao `ChatIsis`.
 
 ## Para virar produto
 

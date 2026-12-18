@@ -1,0 +1,13 @@
+/* Tutorial · prefixo aud-tut- */
+.aud-tut-intro { margin: 0 0 16px; padding: 12px 16px; border-radius: 13px; color: #0b3b7a; background: linear-gradient(100deg, #e6f1ff, #f2f8ff); font-size: 13.5px; line-height: 1.55; }
+.aud-tut-passos { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.aud-tut-passo { --cor: #0b66e6; --fundo: #e4efff; display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; border: 1px solid var(--aud-borda); border-left: 4px solid var(--cor); border-radius: 14px; background: var(--aud-superficie); }
+.aud-tut-passo--roxo { --cor: #7c4de0; --fundo: #ede6ff; }
+.aud-tut-passo--verde { --cor: #14a06a; --fundo: #def6ec; }
+.aud-tut-passo--laranja { --cor: #e08a1a; --fundo: #fff0dc; }
+.aud-tut-passo--rosa { --cor: #d6406a; --fundo: #ffe4ec; }
+.aud-tut-passo--ciano { --cor: #0a9aa8; --fundo: #dcf6f8; }
+.aud-tut-numero { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: #fff; background: var(--cor); font-size: 14px; font-weight: 800; box-shadow: 0 6px 14px color-mix(in srgb, var(--cor) 35%, transparent); }
+.aud-tut-passo h3 { display: flex; align-items: center; gap: 7px; margin: 3px 0 4px; color: var(--cor); font-size: 14.5px; letter-spacing: -.01em; }
+.aud-tut-passo p { margin: 0; color: var(--aud-texto-2); font-size: 13px; line-height: 1.6; }
+.aud-tut-passo b { padding: 1px 7px; border-radius: 7px; color: var(--aud-texto); background: var(--fundo); font-weight: 700; }

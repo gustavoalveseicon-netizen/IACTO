@@ -32,18 +32,17 @@ export function formatarCpf(valor) {
   return texto;
 }
 
-// Só os dois últimos dígitos aparecem; o restante nunca sai do servidor.
-export function mascararCpf(valor) {
+export function exibirCpf(valor) {
   const d = somenteDigitos(valor);
-  return d.length === 11 ? `•••.•••.•••-${d.slice(9)}` : '—';
+  return d.length === 11 ? formatarCpf(d) : '—';
 }
 
 export const emailValido = (valor) => /^[^\s@]{1,64}@[^\s@.]+(?:\.[^\s@.]+)+$/.test(String(valor ?? '').trim()) && String(valor).trim().length <= 254;
 
-export function mascararEmail(valor) {
+export function exibirEmail(valor) {
   const texto = String(valor ?? '').trim();
   const arroba = texto.lastIndexOf('@');
-  return arroba > 0 ? `${texto[0]}•••${texto.slice(arroba)}` : '—';
+  return arroba > 0 ? texto : '—';
 }
 
 export function normalizarNome(valor) {
@@ -67,10 +66,10 @@ export function validarCriterio({ tipo, valor }) {
   return { ok: false, erro: 'Escolha o tipo de busca.' };
 }
 
-// Texto seguro para lembrar na tela o que foi pesquisado (nunca o valor completo de CPF/e-mail).
+// Resumo exibido somente na tela, sem acrescentar dados pessoais à URL.
 export function resumirCriterio(tipo, valor) {
-  if (tipo === 'cpf') return `CPF · ${mascararCpf(valor)}`;
-  if (tipo === 'email') return `E-mail · ${mascararEmail(valor)}`;
+  if (tipo === 'cpf') return `CPF · ${exibirCpf(valor)}`;
+  if (tipo === 'email') return `E-mail · ${exibirEmail(valor)}`;
   return `Nome · ${String(valor ?? '').trim()}`;
 }
 

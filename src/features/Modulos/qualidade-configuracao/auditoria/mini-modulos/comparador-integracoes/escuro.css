@@ -1,0 +1,22 @@
+/* MODO ESCURO · Comparador de integrações entre formulários */
+.app[data-tema="escuro"] .aud-cmp-texto { border-color: rgba(255, 178, 58, .28); background: linear-gradient(100deg, rgba(255, 178, 58, .1), var(--t-superficie)); }
+.app[data-tema="escuro"] .aud-cmp-tabela-caixa { border-color: var(--t-borda); }
+.app[data-tema="escuro"] .aud-cmp-tabela th, .app[data-tema="escuro"] .aud-cmp-tabela td { border-bottom-color: var(--t-borda); }
+.app[data-tema="escuro"] .aud-cmp-tabela thead th { color: var(--t-texto-2); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-cmp-tabela tbody th { color: var(--t-texto); }
+.app[data-tema="escuro"] .aud-cmp-tabela tbody tr:hover { background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-cmp-celula--tem { color: #6df0b2; background: rgba(47, 224, 139, .15); }
+.app[data-tema="escuro"] .aud-cmp-celula--falta { color: #ff9b91; background: rgba(255, 92, 80, .17); }
+.app[data-tema="escuro"] .aud-cmp-celula--diverge { color: #ffcf7a; background: rgba(255, 178, 58, .16); }
+.app[data-tema="escuro"] .aud-cmp-diverg { border-color: rgba(255, 178, 58, .28); background: rgba(255, 178, 58, .07); }
+.app[data-tema="escuro"] .aud-cmp-diverg h4 { color: var(--t-laranja); }
+.app[data-tema="escuro"] .aud-cmp-diverg li { color: var(--t-texto-2); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-cmp-diverg code { color: var(--t-texto); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .aud-cmp-busca { border-color: var(--t-borda-forte); color: var(--t-texto-3); background: #050d1b; }
+.app[data-tema="escuro"] .aud-cmp-busca:focus-within { border-color: var(--t-azul); background: #071225; outline-color: rgba(59, 140, 255, .3); }
+.app[data-tema="escuro"] .aud-cmp-busca input { color: var(--t-texto); color-scheme: dark; }
+.app[data-tema="escuro"] .aud-cmp-item { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-cmp-item:hover { border-color: #2f6db5; background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .aud-cmp-item--marcado { border-color: var(--t-laranja); background: rgba(255, 178, 58, .1); }
+.app[data-tema="escuro"] .aud-cmp-item-qtd { color: var(--t-texto-2); background: rgba(150, 175, 205, .14); }
+.app[data-tema="escuro"] .aud-cmp-contador--ativo { color: var(--t-laranja); }

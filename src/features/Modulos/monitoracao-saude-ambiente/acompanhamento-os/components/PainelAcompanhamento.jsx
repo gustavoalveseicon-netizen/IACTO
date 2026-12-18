@@ -76,9 +76,11 @@ export default function PainelAcompanhamento({ session, servico, onExpired }) {
     let timer;
     let emCurso = false;
     let falhas = 0;
+    let primeiraLeitura = true;
 
     async function consultar() {
-      if (controller.signal.aborted || document.hidden || emCurso) return;
+      if (controller.signal.aborted || (document.hidden && !primeiraLeitura) || emCurso) return;
+      primeiraLeitura = false;
       emCurso = true;
       const inicio = Date.now();
       try {

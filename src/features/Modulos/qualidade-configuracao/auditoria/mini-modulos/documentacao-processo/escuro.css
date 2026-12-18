@@ -1,0 +1,24 @@
+/* Modo escuro · Documentação e Processo */
+.app[data-tema="escuro"] .aud-doc-modo { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-doc-segmentos { border-color: var(--t-borda-forte); background: #050d1b; }
+.app[data-tema="escuro"] .aud-doc-segmento:hover { color: #ffcf7a; background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .aud-doc-segmento--ativo, .app[data-tema="escuro"] .aud-doc-segmento--ativo:hover { color: #1a1204; background: linear-gradient(110deg, #f0b024, #ee8a2a); box-shadow: 0 4px 10px rgba(0, 0, 0, .4); }
+.app[data-tema="escuro"] .aud-doc-segmento--ativo small { color: rgba(26, 18, 4, .75); }
+.app[data-tema="escuro"] .aud-doc .aud-doc-busca { border-color: var(--t-borda-forte); background: #050d1b; }
+.app[data-tema="escuro"] .aud-doc .aud-doc-busca:focus-within { border-color: var(--t-azul); outline-color: rgba(59, 140, 255, .3); }
+.app[data-tema="escuro"] .aud-doc .aud-doc-busca input { color: var(--t-texto); background: transparent; color-scheme: dark; }
+.app[data-tema="escuro"] .aud-doc-lista-cartao { border-color: var(--t-borda); background: var(--t-superficie); }
+.app[data-tema="escuro"] .aud-doc-lista-topo { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-doc-todos input, .app[data-tema="escuro"] .aud-doc-item input { accent-color: #f0b024; }
+.app[data-tema="escuro"] .aud-doc-contador strong { color: #f0b024; }
+.app[data-tema="escuro"] .aud-doc-grupo h4 small { background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-doc-item { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-doc-item:hover { border-color: rgba(240, 176, 36, .5); }
+.app[data-tema="escuro"] .aud-doc-item--marcado { border-color: #f0b024; background: rgba(240, 176, 36, .1); box-shadow: inset 3px 0 0 #f0b024; }
+.app[data-tema="escuro"] .aud-doc-lista-cartao .aud-vazio { background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-doc-selecao { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-doc-selecao li { background: var(--t-superficie); }
+.app[data-tema="escuro"] .aud-doc-selecao li button:hover { color: #ff9b91; background: rgba(255, 92, 80, .17); }
+.app[data-tema="escuro"] .aud-doc-gerar { --cor: #f0b024; --fundo: rgba(240, 176, 36, .15); border-color: var(--t-borda); background: var(--t-superficie-2); box-shadow: none; }
+.app[data-tema="escuro"] .aud-doc-gerar--bpmn { --cor: #c493ff; --fundo: rgba(180, 107, 255, .16); }
+.app[data-tema="escuro"] .aud-doc-nota { border-left-color: #f0b024; background: var(--t-superficie-2); }

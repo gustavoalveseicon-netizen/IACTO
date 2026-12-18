@@ -10,7 +10,7 @@ function textoAcesso(acesso, padrao) {
   return `${padrao} · ${acesso.clientes.length} cliente(s): ${acesso.clientes.map((cliente) => cliente.nome).join(', ') || 'nenhum'}`;
 }
 
-// Tela 03 · Seleção de ambientes. `resumo` é o texto seguro do critério (CPF/e-mail mascarados).
+// Tela 03 · Seleção de ambientes.
 export default function SelecaoAmbientes({ resumo, rotuloAcao = 'Iniciar verificação ao vivo', inicial, acessos = {}, aoVoltar, aoIniciar, titulo = 'Selecione os ambientes' }) {
   const [selecionados, setSelecionados] = useState(() => new Set(inicial?.length ? inicial : AMBIENTES.map((item) => item.key)));
   const todos = selecionados.size === AMBIENTES.length;

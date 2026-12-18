@@ -1,0 +1,35 @@
+/* MODO ESCURO · Ísis (chat no painel lateral). */
+
+.app[data-tema="escuro"] .io-isis { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .io-isis-conexao { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .io-isis-conexao p,
+.app[data-tema="escuro"] .io-isis-status { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .io-isis-conexao .io-isis-codigo { border-color: var(--t-borda-forte); color: var(--t-ciano); background: var(--t-fundo-pagina); }
+.app[data-tema="escuro"] .io-isis-link { border-color: var(--t-borda-forte); color: var(--t-texto-2); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .io-isis-link:hover { color: var(--t-texto); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .io-isis-erro-conexao { border-color: var(--io-erro-borda); color: var(--io-erro-texto); background: var(--io-erro-fundo); }
+
+/* Conversa */
+.app[data-tema="escuro"] .io-isis-msgs { border-color: var(--t-borda); background: var(--t-fundo-pagina); }
+.app[data-tema="escuro"] .io-isis-quem,
+.app[data-tema="escuro"] .io-isis-vazio { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .io-isis-bolha { border-color: var(--t-borda-forte); color: var(--t-texto); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .io-isis-msg--user .io-isis-bolha { border-color: rgba(59, 140, 255, .55); color: var(--t-texto); background: rgba(59, 140, 255, .24); }
+.app[data-tema="escuro"] .io-isis-msg--nota .io-isis-bolha { border-color: var(--io-aviso-borda); color: var(--io-aviso-texto); background: var(--io-aviso-fundo); }
+.app[data-tema="escuro"] .io-isis-msg--erro .io-isis-bolha { border-color: var(--io-erro-borda); color: var(--io-erro-texto); background: var(--io-erro-fundo); }
+
+/* Rodapé: conta, modelo e caixa de texto */
+.app[data-tema="escuro"] .io-isis-conta,
+.app[data-tema="escuro"] .io-isis-modelo,
+.app[data-tema="escuro"] .io-isis-sair { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .io-isis-conta strong,
+.app[data-tema="escuro"] .io-isis-sair:hover { color: var(--t-texto); }
+.app[data-tema="escuro"] .io-isis-modelo select { border-color: var(--t-borda-forte); color: var(--t-texto); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .io-isis-caixa { border-color: var(--t-borda-forte); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .io-isis-caixa:focus-within { border-color: var(--t-ciano); box-shadow: 0 0 0 2px rgba(34, 200, 255, .2); }
+.app[data-tema="escuro"] .io-isis-caixa textarea { color: var(--t-texto); }
+.app[data-tema="escuro"] .io-isis-caixa textarea::placeholder { color: var(--t-texto-4); }
+.app[data-tema="escuro"] .io-isis-dica { color: var(--t-texto-4); }
+.app[data-tema="escuro"] .io-isis button:focus-visible,
+.app[data-tema="escuro"] .io-isis-link:focus-visible,
+.app[data-tema="escuro"] .io-isis select:focus-visible { outline-color: var(--io-foco); }

@@ -1,0 +1,11 @@
+/* MODO ESCURO · Organização de Tarefas · barra de filtros do quadro. */
+.app[data-tema="escuro"] .ot-filtros { border-color: var(--t-borda); background: var(--t-superficie); }
+.app[data-tema="escuro"] .ot-filtros-busca { border-color: var(--t-borda-forte); color: var(--t-texto-3); background: var(--t-fundo-base); }
+.app[data-tema="escuro"] .ot-filtros-busca:hover { border-color: #2a62a3; }
+.app[data-tema="escuro"] .ot-filtros-busca:focus-within { border-color: var(--t-ciano); outline: 2px solid rgba(34, 200, 255, .45); outline-offset: 0; }
+.app[data-tema="escuro"] .ot-filtros-busca input { color: var(--t-texto); background: transparent; }
+/* O contorno de foco já aparece na caixa inteira (:focus-within); o campo interno não precisa de outro. */
+.app[data-tema="escuro"] .ot-filtros-busca input:focus-visible { outline: 0; }
+.app[data-tema="escuro"] .ot-filtros-busca input::placeholder { color: var(--t-texto-4); opacity: 1; }
+.app[data-tema="escuro"] .ot-filtros-contagem { color: #fff; background: #1668f5; }
+.app[data-tema="escuro"] .ot-filtros-resumo { color: var(--t-texto-3); }

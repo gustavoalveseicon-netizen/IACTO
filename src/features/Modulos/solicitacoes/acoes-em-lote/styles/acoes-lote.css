@@ -1,0 +1,49 @@
+.lote { --lote-texto: var(--t-texto, #263c4e); --lote-apoio: var(--t-texto-2, #65798c); --lote-fundo: var(--t-superficie, #fff); --lote-suave: var(--t-superficie-2, #f7fafc); --lote-borda: var(--t-borda, #dce6ef); max-width: 1500px; margin: 0 auto; color: var(--lote-texto); font-size: 13px; }
+.lote button, .lote-dialogo button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 8px 12px; border: 1px solid var(--lote-borda); border-radius: 9px; background: var(--lote-fundo); color: var(--lote-texto); font: inherit; font-weight: 600; cursor: pointer; }
+.lote button:disabled, .lote-dialogo button:disabled { cursor: not-allowed; opacity: .55; }
+.lote .lote-back { padding-left: 0; border: 0; background: transparent; color: var(--t-ciano, #008b9d); }
+.lote-heading { display: flex; align-items: center; gap: 16px; padding: 22px; border: 1px solid var(--lote-borda); border-radius: 16px; background: var(--lote-suave); }
+.lote-heading > svg { flex: 0 0 auto; color: var(--t-laranja, #d77d22); }
+.lote-heading h1 { margin: 5px 0; font-size: clamp(23px, 3vw, 30px); }
+.lote-heading p { margin: 0; color: var(--lote-apoio); }
+.lote-heading > button { margin-left: auto; }
+.lote-box { min-width: 0; margin-top: 18px; padding: 22px; border: 1px solid var(--lote-borda); border-radius: 15px; background: var(--lote-fundo); }
+.lote h2, .lote-dialogo h2 { margin: 0 0 12px; font-size: 20px; }
+.lote h3 { font-size: 15px; }
+.lote p, .lote-dialogo p { line-height: 1.6; overflow-wrap: anywhere; }
+.lote-muted { color: var(--lote-apoio); font-size: 12px; }
+.lote label, .lote-dialogo label { display: grid; gap: 6px; font-weight: 600; }
+.lote input:not([type="checkbox"]), .lote select, .lote textarea, .lote-dialogo input:not([type="checkbox"]), .lote-dialogo select, .lote-dialogo textarea { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--lote-borda); border-radius: 8px; background: var(--lote-fundo); color: var(--lote-texto); font: inherit; }
+.lote input:focus-visible, .lote select:focus-visible, .lote button:focus-visible, .lote-dialogo :focus-visible { outline: 2px solid var(--t-ciano, #008b9d); outline-offset: 2px; }
+.lote input[type="checkbox"], .lote-dialogo input[type="checkbox"] { width: 17px; height: 17px; accent-color: #008b9d; }
+.lote-form { display: grid; gap: 15px; }
+.lote-acesso { max-width: 540px; margin: 24px auto; }
+.lote-clientes { display: grid; gap: 10px; margin: 16px 0; }
+.lote-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.lote-fieldset { margin: 0 0 15px; padding: 14px; border: 1px solid var(--lote-borda); border-radius: 10px; }
+.lote-fieldset legend { padding: 0 6px; font-weight: 700; }
+.lote-servicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; max-height: 230px; overflow: auto; padding: 12px 0; }
+.lote .lote-check, .lote-dialogo .lote-check { display: flex; align-items: center; gap: 9px; padding: 9px; font-weight: 500; background: var(--lote-suave); border-radius: 8px; }
+.lote-check small { margin-left: auto; color: var(--lote-apoio); }
+.lote-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+.lote-actions h2 { margin: 0; margin-right: auto; }
+.lote .lote-primary, .lote-dialogo .lote-primary { border-color: #008b9d; background: #008b9d; color: #fff; }
+.lote .lote-danger { border-color: #ca5252; color: var(--t-texto, #aa3333); }
+.lote-error, .lote-warning, .lote-info { padding: 12px 14px; border: 1px solid var(--lote-borda); border-left: 4px solid #dc5656; border-radius: 9px; background: var(--lote-suave); color: var(--lote-texto); }
+.lote-warning { border-left-color: #dca03e; }
+.lote-info { border-left-color: #008b9d; }
+.lote-table-scroll { width: 100%; overflow-x: auto; }
+.lote table { width: 100%; border-collapse: collapse; text-align: left; }
+.lote th, .lote td { padding: 11px; border-bottom: 1px solid var(--lote-borda); vertical-align: top; }
+.lote th { white-space: nowrap; background: var(--lote-suave); color: var(--lote-apoio); }
+.lote-trabalho { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--lote-borda); }
+.lote-trabalho > div { flex: 1; min-width: 160px; }
+.lote-trabalho p { margin: 5px 0; }
+.lote-trabalho progress { width: 120px; max-width: 100%; accent-color: #008b9d; }
+.lote-detalhe, .lote-rotina, .lote-pendente { padding: 15px; margin-top: 12px; border: 1px solid var(--lote-borda); border-radius: 10px; background: var(--lote-suave); }
+.lote details { margin: 12px 0; }
+.lote summary { cursor: pointer; font-weight: 600; }
+.lote-dialogo { width: min(840px, calc(100vw - 28px)); max-height: calc(100vh - 40px); margin: auto; padding: 22px; border: 1px solid var(--lote-borda); border-radius: 15px; background: var(--lote-fundo); color: var(--lote-texto); font-size: 13px; }
+.lote-dialogo::backdrop { background: #06142699; }
+@media (max-width: 800px) { .lote-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lote-heading { flex-wrap: wrap; } }
+@media (max-width: 540px) { .lote-fields, .lote-servicos { grid-template-columns: 1fr; } .lote-box, .lote-dialogo { padding: 15px; } .lote-heading > button { margin-left: 0; } }

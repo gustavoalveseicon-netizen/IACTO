@@ -1,0 +1,8 @@
+/* TELAS GERAIS ESCURAS · o que não pertence a uma aba específica: a tela "Serviço em desenvolvimento"
+   (App.jsx) usada por qualquer item ainda não construído. Estilos claros em src/styles/global.css. */
+.app[data-tema="escuro"] .development-icon { color: var(--t-ciano); background: rgba(34, 200, 255, .12); }
+.app[data-tema="escuro"] .development h1 { color: var(--t-texto); }
+.app[data-tema="escuro"] .development p { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .development p strong { color: var(--t-texto); }
+.app[data-tema="escuro"] .back-button { background: #0a6f78; }
+.app[data-tema="escuro"] .back-button:hover { background: #0d8a94; }

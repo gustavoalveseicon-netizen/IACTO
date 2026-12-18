@@ -50,8 +50,24 @@ const nomes = (quadro, ids) => ids.map((id) => nomeDe(quadro, id)).join(', ');
 function participanteConhecido(dados) {
   const conhecido = localizarUsuario(dados);
   return conhecido
-    ? { id: conhecido.id, nome: conhecido.nome, email: conhecido.email, usuario: conhecido.usuario, perfil: dados.perfil }
+    ? { id: conhecido.id, nome: conhecido.nome, email: conhecido.email, usuario: conhecido.usuario, perfil: dados.perfil, convite: 'pendente' }
     : dados;
+}
+
+// Convite aceito ou recusado pela própria pessoa convidada (não exige permissão de proprietário).
+function responderConvite(estado, acao, aceitar) {
+  const indice = estado.quadros.findIndex((q) => q.id === acao.quadroId);
+  const quadro = estado.quadros[indice];
+  const eu = quadro && participanteDe(quadro, acao.autor);
+  if (!eu || eu.convite !== 'pendente') return estado;
+  const dono = quadro.criadoPor;
+  const texto = aceitar ? `${eu.nome} aceitou o convite para o quadro.` : `${eu.nome} recusou o convite para o quadro.`;
+  const aviso = { id: novoId('h'), em: acao.agora, autorId: eu.id, autorNome: eu.nome, tipo: 'acesso', texto, alvos: [dono] };
+  const participantes = aceitar
+    ? quadro.participantes.map((p) => (p.id === eu.id ? (({ convite, ...resto }) => resto)(p) : p))
+    : quadro.participantes.filter((p) => p.id !== eu.id);
+  const novo = { ...quadro, participantes, atualizadoEm: acao.agora, historico: [aviso, ...quadro.historico].slice(0, LIMITES.historicoPorQuadro) };
+  return { ...estado, quadros: estado.quadros.map((q, i) => (i === indice ? novo : q)) };
 }
 
 export function reduzir(estado, acao) {
@@ -64,6 +80,8 @@ export function reduzir(estado, acao) {
       quadro.historico = [{ id: novoId('h'), em: acao.agora, autorId: acao.autor, autorNome: criador.nome, tipo: 'quadro', texto: `${criador.nome} criou o quadro “${quadro.nome}”.` }];
       return { ...estado, quadros: [quadro, ...estado.quadros] };
     }
+    case 'CONVITE_ACEITAR': return responderConvite(estado, acao, true);
+    case 'CONVITE_RECUSAR': return responderConvite(estado, acao, false);
     case 'QUADRO_EXCLUIR': {
       const quadro = estado.quadros.find((q) => q.id === acao.quadroId);
       if (!quadro || !acaoPermitida(acao.tipo, quadro, acao.autor, acao.perfilForcado)) return estado;

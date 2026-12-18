@@ -1,0 +1,10 @@
+/* MODO ESCURO · Auditoria de cópias de campo entre serviços */
+.app[data-tema="escuro"] .aud-cop-texto { border-color: rgba(180, 107, 255, .3); background: linear-gradient(100deg, rgba(180, 107, 255, .1), var(--t-superficie)); }
+.app[data-tema="escuro"] .aud-cop-cartao { --fundo: rgba(47, 224, 139, .14); --cor: #2fe08b; border-color: var(--t-borda); border-top-color: var(--cor); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-cop-cartao--aviso { --cor: #ffb23a; --fundo: rgba(255, 178, 58, .15); }
+.app[data-tema="escuro"] .aud-cop-cartao--erro { --cor: #ff6a5e; --fundo: rgba(255, 92, 80, .17); }
+.app[data-tema="escuro"] .aud-cop-cartao--info { --cor: #3b8cff; --fundo: rgba(59, 140, 255, .18); }
+.app[data-tema="escuro"] .aud-cop-cartao li { color: var(--t-texto-2); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .aud-cop-item { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-cop-item:hover { border-color: #2f6db5; background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .aud-cop-item--marcado { border-color: var(--t-roxo); background: rgba(180, 107, 255, .12); }

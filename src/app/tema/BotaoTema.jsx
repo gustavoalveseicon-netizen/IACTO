@@ -7,7 +7,7 @@ export default function BotaoTema() {
   const { tema, alternar } = useTema();
   const escuro = tema === TEMA_ESCURO;
   const Icone = escuro ? Sun : Moon;
-  const rotulo = escuro ? 'Voltar ao modo claro' : 'Ativar o modo escuro (disponível apenas na Home por enquanto)';
+  const rotulo = escuro ? 'Voltar ao modo claro' : 'Ativar o modo escuro';
 
   return (
     <button type="button" className="botao-tema" onClick={alternar} aria-pressed={escuro} aria-label="Modo escuro" title={rotulo}>

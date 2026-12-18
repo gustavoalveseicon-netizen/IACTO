@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { ArrowLeft, Construction } from 'lucide-react';
 import Sidebar from './layout/Sidebar.jsx';
 import Header from './layout/Header.jsx';
@@ -8,41 +8,67 @@ import HomePage from '../features/home/pages/HomePage.jsx';
 import MonitoracaoSaudePage from '../features/Modulos/monitoracao-saude-ambiente/pages/MonitoracaoSaudePage.jsx';
 import AcompanhamentoOsPage from '../features/Modulos/monitoracao-saude-ambiente/acompanhamento-os/pages/AcompanhamentoOsPage.jsx';
 import SolicitacoesPage from '../features/Modulos/solicitacoes/pages/SolicitacoesPage.jsx';
+import AcoesLotePage from '../features/Modulos/solicitacoes/acoes-em-lote/pages/AcoesLotePage.jsx';
+import PainelAcompanhamentoPage from '../features/Modulos/solicitacoes/painel-acompanhamento/pages/PainelAcompanhamentoPage.jsx';
 import QualidadeConfiguracaoPage from '../features/Modulos/qualidade-configuracao/pages/QualidadeConfiguracaoPage.jsx';
 import AutomacaoDocumentosPage from '../features/Modulos/automacao-documentos/pages/AutomacaoDocumentosPage.jsx';
 import AutomacaoPage from '../features/Modulos/automacao-documentos/automacao/pages/AutomacaoPage.jsx';
 import InteligenciaOrganizacionalPage from '../features/Modulos/automacao-documentos/inteligencia-organizacional/pages/InteligenciaOrganizacionalPage.jsx';
 import VerificacaoCadastroPage from '../features/Modulos/automacao-documentos/verificacao-cadastro/pages/VerificacaoCadastroPage.jsx';
 import OrganizacaoTarefasPage from '../features/organizacao-tarefas/pages/OrganizacaoTarefasPage.jsx';
-import ReferenciaPage from '../features/Modulos/referencia/pages/ReferenciaPage.jsx';
+import AdministracaoPage from '../features/administracao/pages/AdministracaoPage.jsx';
+import ContaPage from '../features/conta/pages/ContaPage.jsx';
+import AuditoriaPage from '../features/Modulos/qualidade-configuracao/auditoria/pages/AuditoriaPage.jsx';
 import { AbasModuloProvider } from './layout/abasModulo.jsx';
 import { useTema } from './tema/TemaProvider.jsx';
 import { paginaTemTema, temaAplicadoNaPagina } from './tema/paginasComTema.js';
+import { VISUAL_BASICO, VISUAL_ESCURO_CLASSICO } from './tema/visuais.js';
 import { useAutenticacao } from './autenticacao/AutenticacaoProvider.jsx';
 import TelaLogin from './autenticacao/TelaLogin.jsx';
 import { abasDoUsuario, podeAbrir } from './autenticacao/acessoAbas.js';
+import { adicionarNavegacaoAoHistorico, inicializarHistorico, lerNavegacaoDoHistorico, obterNavegacaoInicial } from './navigationHistory.js';
 
 const categoryPages = {
   'Solicitações': SolicitacoesPage,
   'Qualidade & Configuração': QualidadeConfiguracaoPage,
   [monitoringCategory]: MonitoracaoSaudePage,
   'Automação & Documentos': AutomacaoDocumentosPage,
-  'Referência': ReferenciaPage,
 };
+const QaFluxoPage = lazy(() => import('../features/Modulos/qualidade-configuracao/auditoria/qa-do-fluxo/pages/QaFluxoPage.jsx'));
 const automationCategory = 'Automação & Documentos';
+const paginasComFundoInicial = new Set(['Home', 'Qualidade & Configuração', automationCategory]);
 
 export default function App() {
-  const [current, setCurrent] = useState('Home');
+  const [navegacaoInicial] = useState(() => obterNavegacaoInicial(window.history, window.location.href));
+  const [current, setCurrent] = useState(navegacaoInicial.current);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [favorites, setFavorites] = useState([]);
-  const [parentCategory, setParentCategory] = useState(null);
+  const [parentCategory, setParentCategory] = useState(navegacaoInicial.parentCategory);
+  const [foco, setFoco] = useState(false); // quadro aberto em tela cheia: esconde menu lateral e barra superior
   const CategoryPage = categoryPages[current];
-  const { tema } = useTema();
+  const { tema, visual } = useTema();
+  const basico = visual === VISUAL_BASICO || visual === VISUAL_ESCURO_CLASSICO;
   const { usuario, sair } = useAutenticacao();
+
+  useEffect(() => {
+    inicializarHistorico(window.history, { current, parentCategory }, window.location.href);
+    const aoVoltarNoHistorico = (evento) => {
+      const navigation = lerNavegacaoDoHistorico(evento.state);
+      if (!navigation) return;
+      setCurrent(navigation.current);
+      setParentCategory(navigation.parentCategory);
+      setMobileOpen(false);
+      window.scrollTo({ top: 0 });
+    };
+
+    window.addEventListener('popstate', aoVoltarNoHistorico);
+    return () => window.removeEventListener('popstate', aoVoltarNoHistorico);
+  }, []);
 
   function navigate(label, parent = null) {
     if (!podeAbrir(usuario, label)) return;
+    adicionarNavegacaoAoHistorico(window.history, { current: label, parentCategory: parent }, window.location.href);
     setCurrent(label);
     setParentCategory(parent);
     setMobileOpen(false);
@@ -60,24 +86,39 @@ export default function App() {
 
   if (!usuario) return <TelaLogin />;
 
+  const cabecalho = <Header onMenu={() => setMobileOpen(true)} onNavigate={navigate} onSair={sairDaConta} usuario={usuario} mostrarTema={!basico && paginaTemTema(current)} mostrarLogo={!basico} />;
+
   return (
     <AbasModuloProvider>
-    <div className={`app${collapsed ? ' app--collapsed' : ''}`} data-tema={temaAplicadoNaPagina(tema, current)}>
+    <div className={`app${basico ? ' app--basico' : ''}${collapsed ? ' app--collapsed' : ''}${foco && current === 'Organização de Tarefas' ? ' app--foco' : ''}${paginasComFundoInicial.has(current) ? ' app--fundo-inicial' : ' app--fundo-paginas'}`} data-tema={temaAplicadoNaPagina(tema, current)}>
       <AbasLaterais />
-      <Sidebar abas={abasDoUsuario(usuario)} current={current === 'Automação' || parentCategory === 'Automação' ? automationCategory : parentCategory || current} onNavigate={navigate} collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
+      {!basico && cabecalho}
+      <Sidebar basico={basico} abas={abasDoUsuario(usuario)} current={parentCategory === 'Auditoria' ? 'Qualidade & Configuração' : current === 'Automação' || parentCategory === 'Automação' ? automationCategory : parentCategory || current} onNavigate={navigate} collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
       <div className="workspace">
-        <Header onMenu={() => setMobileOpen(true)} onNavigate={navigate} onSair={sairDaConta} usuario={usuario} mostrarTema={paginaTemTema(current)} />
+        {basico && cabecalho}
         <main className={`main-content${current === 'Home' ? ' main-content--home' : ''}`}>
-          {current === 'Home' ? <HomePage onNavigate={navigate} favorites={favorites} onSaveFavorites={setFavorites} podeAbrir={(label) => podeAbrir(usuario, label)} /> : CategoryPage ? (
+          {current === 'Home' ? <HomePage onNavigate={navigate} favorites={favorites} onSaveFavorites={setFavorites} usuario={usuario} podeAbrir={(label) => podeAbrir(usuario, label)} /> : CategoryPage ? (
             <CategoryPage onOpenModule={(label) => navigate(label, current)} />
+          ) : current === 'Ações em Lote' ? (
+            <AcoesLotePage onBack={() => navigate('Solicitações')} />
+          ) : current === 'Painel de Acompanhamento' ? (
+            <PainelAcompanhamentoPage onBack={() => navigate('Solicitações')} />
           ) : current === 'Acompanhamento de OSs' ? (
             <AcompanhamentoOsPage onBack={() => navigate(monitoringCategory)} />
           ) : current === 'Automação' ? (
             <AutomacaoPage onBack={() => navigate(automationCategory)} onOpenTool={(label) => navigate(label, 'Automação')} />
           ) : current === 'Verificação de OS duplicada' ? (
             <AcompanhamentoOsPage modoDuplicadas onBack={() => navigate('Automação', automationCategory)} />
+          ) : current === 'Auditoria' ? (
+            <AuditoriaPage onBack={() => navigate('Qualidade & Configuração')} onAbrirQa={() => navigate('QA do fluxo', 'Auditoria')} />
+          ) : current === 'QA do fluxo' ? (
+            <Suspense fallback={<p role="status">Carregando QA do fluxo…</p>}><QaFluxoPage onBack={() => navigate('Auditoria', 'Qualidade & Configuração')} /></Suspense>
           ) : current === 'Organização de Tarefas' ? (
-            <OrganizacaoTarefasPage usuario={usuario} />
+            <OrganizacaoTarefasPage usuario={usuario} aoMudarFoco={setFoco} />
+          ) : current === 'Administração' ? (
+            <AdministracaoPage />
+          ) : current === 'Configuração da conta' ? (
+            <ContaPage usuario={usuario} onSair={sairDaConta} />
           ) : current === 'Verificação de Cadastro' ? (
             <VerificacaoCadastroPage onBack={() => navigate(automationCategory)} />
           ) : current === 'Inteligência Organizacional' ? (

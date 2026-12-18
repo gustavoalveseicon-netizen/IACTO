@@ -1,0 +1,47 @@
+/* MODO ESCURO · Administração, seções Assistente de IA, Skills e agentes da Ísis e Problemas reportados. */
+
+/* Assistente de IA */
+.app[data-tema="escuro"] .adm-provedor { border-color: var(--t-borda); color: var(--t-texto); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .adm-provedor:hover { border-color: color-mix(in srgb, var(--prov) 60%, #000); }
+.app[data-tema="escuro"] .adm-provedor-check { border-color: var(--t-borda-forte); }
+.app[data-tema="escuro"] .adm-provedor--ativo { border-color: var(--prov); background: color-mix(in srgb, var(--prov) 16%, var(--t-superficie-2)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--prov) 24%, transparent), 0 8px 18px rgba(0, 0, 0, .35); }
+.app[data-tema="escuro"] .adm-provedor--ativo .adm-provedor-check { border-color: var(--prov); }
+.app[data-tema="escuro"] .adm-ia-github { border-color: rgba(180, 107, 255, .35); background: linear-gradient(110deg, rgba(180, 107, 255, .14), rgba(59, 140, 255, .1)); }
+.app[data-tema="escuro"] .adm-ia-github-icone { background: #0b1220; box-shadow: inset 0 0 0 1px var(--t-borda-forte); }
+.app[data-tema="escuro"] .adm-chave-olho:hover { color: var(--t-ciano); background: rgba(34, 200, 255, .1); }
+.app[data-tema="escuro"] .adm-ia-status { border-color: rgba(47, 224, 139, .32); background: linear-gradient(135deg, rgba(47, 224, 139, .13) 0%, rgba(34, 200, 255, .09) 100%), var(--t-superficie); }
+.app[data-tema="escuro"] .adm-ia-status code { color: var(--t-texto); background: rgba(255, 255, 255, .08); }
+.app[data-tema="escuro"] .adm-ia-fatos { border-top-color: var(--t-borda); }
+.app[data-tema="escuro"] .adm-ia-usos li > span { color: #c493ff; background: rgba(180, 107, 255, .16); }
+.app[data-tema="escuro"] .adm-ia-nota { color: var(--t-texto-2); background: var(--t-superficie-2); }
+
+/* Skills e agentes */
+.app[data-tema="escuro"] .adm-propostas { border-color: rgba(255, 178, 58, .38); background: linear-gradient(110deg, rgba(255, 178, 58, .13) 0%, rgba(255, 140, 40, .07) 100%), var(--t-superficie); box-shadow: 0 10px 28px rgba(0, 0, 0, .38); }
+.app[data-tema="escuro"] .adm-propostas-topo p { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .adm-propostas-lista li { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .adm-propostas .adm-btn--aprovar, .app[data-tema="escuro"] .adm-propostas .adm-btn--aprovar:hover { border-color: transparent; color: #04170d; background: linear-gradient(110deg, #2fe08b, #22c8b0); box-shadow: 0 6px 14px rgba(47, 224, 139, .22); }
+.app[data-tema="escuro"] .adm-proposta-texto code { color: #ffcf7a; }
+.app[data-tema="escuro"] .adm-proposta-texto small b { color: var(--t-texto); }
+.app[data-tema="escuro"] .adm-vazio-elegante > span { color: #2fe08b; background: rgba(47, 224, 139, .14); }
+.app[data-tema="escuro"] .adm-aba span { color: var(--t-texto-2); background: rgba(150, 175, 205, .14); }
+.app[data-tema="escuro"] .adm-aba:hover { color: var(--t-ciano); }
+.app[data-tema="escuro"] .adm-aba--ativa, .app[data-tema="escuro"] .adm-aba--ativa:hover { border-bottom-color: var(--t-ciano); color: var(--t-ciano); }
+.app[data-tema="escuro"] .adm-aba--ativa span { color: var(--t-ciano); background: rgba(34, 200, 255, .14); }
+.app[data-tema="escuro"] .adm-cartao-item { border-color: var(--t-borda); color: var(--t-texto); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .adm-cartao-item:hover { border-color: #2f6db5; }
+.app[data-tema="escuro"] .adm-cartao-item--ativo { border-color: var(--t-azul); background: var(--t-superficie-3); box-shadow: 0 0 0 3px rgba(59, 140, 255, .2); }
+.app[data-tema="escuro"] .adm-cartao-icone { color: var(--t-ciano); background: rgba(34, 200, 255, .12); }
+.app[data-tema="escuro"] .adm-editor { border-color: var(--t-borda-forte); background: #050d1b; }
+.app[data-tema="escuro"] .adm-editor-barra { border-bottom-color: var(--t-borda); background: #030a15; }
+
+/* Problemas */
+.app[data-tema="escuro"] .adm-prob { border-color: var(--t-borda); border-left-color: var(--faixa); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .adm-prob:hover { box-shadow: 0 6px 16px rgba(0, 0, 0, .35); }
+.app[data-tema="escuro"] .adm-prob--urgente { --faixa: #ff6b5e; }
+.app[data-tema="escuro"] .adm-prob--alta { --faixa: #ffb23a; }
+.app[data-tema="escuro"] .adm-prob--media { --faixa: #3b8cff; }
+.app[data-tema="escuro"] .adm-prob--ativo { border-color: #2f6db5; border-left-color: var(--faixa); background: var(--t-superficie-3); box-shadow: 0 0 0 3px rgba(59, 140, 255, .18); }
+.app[data-tema="escuro"] .adm-prob-id { color: var(--t-texto); background: rgba(150, 175, 205, .16); }
+.app[data-tema="escuro"] .adm-detalhe-texto { border-left-color: var(--t-ciano); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .adm-print { border-color: var(--t-borda-forte); color: var(--t-texto-3); background: repeating-linear-gradient(135deg, #0a1628 0 10px, #0c1b30 10px 20px); }
+

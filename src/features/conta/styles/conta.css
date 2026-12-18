@@ -1,0 +1,63 @@
+/* CONFIGURAÇÃO DA CONTA · página aberta ao clicar no nome, na barra superior. Escuro em ../tema-escuro/escuro.css. */
+.conta { max-width: 1100px; margin: 0 auto; color: #14263d; }
+.conta-cabeca { position: relative; display: flex; align-items: center; gap: 18px; overflow: hidden; padding: 22px 26px; border: 1px solid #d6e6fa; border-radius: 20px; background: linear-gradient(110deg, #fff 4%, #e7f3ff 58%, #d4e6ff 100%); box-shadow: 0 8px 24px rgba(28, 70, 130, .08); }
+.conta-cabeca::after { position: absolute; right: -40px; top: -60px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(11, 102, 230, .18), transparent 68%); content: ""; pointer-events: none; }
+.conta-avatar { display: grid; width: 68px; height: 68px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #0aa2ad, #1668f5); box-shadow: 0 10px 22px rgba(22, 104, 245, .32); font-size: 24px; font-weight: 800; }
+.conta-cabeca .eyebrow { color: #0b66e6; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+.conta-cabeca h1 { margin: 3px 0; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.03em; }
+.conta-cabeca p { margin: 0; color: #4a6075; font-size: 13px; }
+.conta-selos { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.conta-selo { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.conta-selo--roxo { color: #5b30b8; background: #ede6ff; }
+.conta-selo--azul { color: #0b55b8; background: #e4efff; }
+.conta-selo--verde { color: #0b7a50; background: #def6ec; }
+.conta-selo--aviso { color: #8a5a00; background: #fff0c9; }
+
+.conta-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.conta-cartao { min-width: 0; padding: 20px 22px; border: 1px solid #dde8f4; border-radius: 18px; background: #fff; box-shadow: 0 8px 24px rgba(28, 70, 130, .08); }
+.conta-cartao--largo { grid-column: 1 / -1; }
+.conta-cartao h2 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 15px; letter-spacing: -.01em; }
+.conta-cartao h2 svg { color: #0b66e6; }
+.conta-sub { margin: 4px 0 14px; color: #7a8b9b; font-size: 12px; }
+
+.conta-infos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.conta-info { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 11px 13px; border: 1px solid #e6eef7; border-radius: 13px; background: #f6faff; }
+.conta-info-icone { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 10px; color: #0b66e6; background: #e4efff; }
+.conta-info div { display: grid; min-width: 0; }
+.conta-info span:not(.conta-info-icone) { color: #7a8b9b; font-size: 11px; font-weight: 700; }
+.conta-info strong { overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+
+.conta-microsoft { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid #e6eef7; border-radius: 14px; background: linear-gradient(110deg, #fff, #f3f8ff); }
+.conta-microsoft strong { display: block; font-size: 14px; }
+.conta-microsoft p { margin: 3px 0 0; color: #5a6f84; font-size: 12px; line-height: 1.5; }
+.conta-microsoft .conta-selo { margin-left: auto; align-self: flex-start; }
+.conta-ms-logo { display: grid; width: 38px; height: 38px; flex: 0 0 auto; grid-template-columns: 1fr 1fr; gap: 3px; padding: 6px; border: 1px solid #e0e9f3; border-radius: 10px; background: #fff; }
+.conta-ms-logo i { display: block; }
+.conta-ms-logo i:nth-child(1) { background: #f25022; }
+.conta-ms-logo i:nth-child(2) { background: #7fba00; }
+.conta-ms-logo i:nth-child(3) { background: #00a4ef; }
+.conta-ms-logo i:nth-child(4) { background: #ffb900; }
+.conta-nota { margin: 12px 0 0; color: #7a8b9b; font-size: 12px; line-height: 1.5; }
+
+.conta-abas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.conta-abas li { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; color: #2a5fa5; background: #eaf2fd; font-size: 12px; font-weight: 700; }
+.conta-abas .conta-abas--admin { color: #5b30b8; background: #ede6ff; }
+
+.conta-tema { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid #dde8f4; border-radius: 13px; background: #f4f8fc; }
+.conta-tema button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; border: 0; border-radius: 10px; color: #4a6075; background: transparent; font-size: 13px; font-weight: 700; }
+.conta-tema .conta-tema--ativo { color: #0b66e6; background: #fff; box-shadow: 0 2px 8px rgba(28, 70, 130, .14); }
+.conta-visuais { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 8px; }
+.conta-visuais button { min-width: 0; align-items: flex-start; padding: 14px; text-align: left; }
+.conta-visuais button > svg { flex: 0 0 auto; }
+.conta-visuais button span { display: grid; gap: 6px; }
+.conta-visuais button small { color: inherit; font-size: 11px; font-weight: 400; line-height: 1.5; }
+.conta-sair { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid #f0b4ad; border-radius: 12px; color: #b3372d; background: #fff4f2; font-size: 13px; font-weight: 700; }
+.conta-sair:hover { background: #ffe9e6; }
+
+@media (max-width: 800px) {
+  .conta-visuais { grid-template-columns: 1fr; }
+  .conta-grade, .conta-infos { grid-template-columns: 1fr; }
+  .conta-cabeca { flex-wrap: wrap; padding: 18px; }
+  .conta-selos { margin-left: 0; }
+  .conta-microsoft { flex-wrap: wrap; }
+}

@@ -84,7 +84,23 @@ export function progressoTarefa(tarefa) {
   return { total: itens.length, feitos: itens.filter(Boolean).length };
 }
 
-export const quadrosDoUsuario = (estado, usuarioId) => estado.quadros.filter((q) => participanteDe(q, usuarioId));
+export const conviteDe = (quadro, usuarioId) => participanteDe(quadro, usuarioId)?.convite === 'pendente';
+
+// Quadros em que o usuário já participa (convites ainda não aceitos ficam de fora).
+export const quadrosDoUsuario = (estado, usuarioId) => estado.quadros.filter((q) => participanteDe(q, usuarioId) && !conviteDe(q, usuarioId));
+
+// Convites pendentes: quadros compartilhados em que alguém adicionou o usuário e ele ainda não aceitou nem recusou.
+export function convitesDoUsuario(estado, usuarioId) {
+  return estado.quadros.filter((q) => conviteDe(q, usuarioId)).map((quadro) => {
+    const aviso = quadro.historico.find((item) => item.alvoId === usuarioId && item.tipo === 'acesso');
+    return {
+      quadro,
+      perfil: participanteDe(quadro, usuarioId).perfil,
+      convidadoPor: aviso?.autorNome || participanteDe(quadro, quadro.criadoPor)?.nome || 'Alguém',
+      em: aviso?.em || quadro.criadoEm,
+    };
+  }).sort((a, b) => (a.em < b.em ? 1 : -1));
+}
 
 // Tarefas ainda abertas atribuídas ao usuário, nos quadros em que ele participa. Atrasadas primeiro, depois por prazo.
 export function tarefasPendentes(estado, usuarioId, hoje = hojeISO()) {

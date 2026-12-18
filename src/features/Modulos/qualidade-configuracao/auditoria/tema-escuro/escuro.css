@@ -1,0 +1,11 @@
+/* MODO ESCURO · Auditoria (entrada): base + um arquivo escuro por mini-módulo (cada um na própria pasta). */
+@import './base.css';
+@import '../mini-modulos/servicos-monitorados/escuro.css';
+@import '../mini-modulos/qa-fluxo/escuro.css';
+@import '../mini-modulos/comparador-integracoes/escuro.css';
+@import '../mini-modulos/copias-campo/escuro.css';
+@import '../mini-modulos/os-pai-filha/escuro.css';
+@import '../mini-modulos/auditoria-catalogo/escuro.css';
+@import '../mini-modulos/documentacao-processo/escuro.css';
+@import '../mini-modulos/configuracao/escuro.css';
+@import '../mini-modulos/tutorial/escuro.css';

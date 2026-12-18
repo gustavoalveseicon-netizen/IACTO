@@ -1,0 +1,12 @@
+/* MODO ESCURO · Verificação de Cadastro · Desligamento de colaborador (4 passos).
+   Reaproveita os campos, badges e botões de formulario.css e execucao.css; aqui só o que é exclusivo. */
+
+.app[data-tema="escuro"] .vc-nome-localizado { color: var(--t-texto-2); background: var(--t-superficie-2); box-shadow: inset 0 0 0 1px var(--t-borda); }
+.app[data-tema="escuro"] .vc-nome-localizado strong { color: var(--t-texto); }
+
+.app[data-tema="escuro"] .vc-revisao-item { border-color: var(--t-borda); border-left-color: var(--t-borda-forte); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .vc-revisao-item strong { color: var(--t-texto); }
+.app[data-tema="escuro"] .vc-revisao-item small { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .vc-revisao-item--neutro { border-left-color: var(--t-texto-4); }
+.app[data-tema="escuro"] .vc-revisao-item--aviso { border-left-color: var(--t-laranja); }
+.app[data-tema="escuro"] .vc-revisao-item--erro { border-left-color: #ff6b61; }

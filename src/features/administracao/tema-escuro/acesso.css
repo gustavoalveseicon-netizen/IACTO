@@ -1,0 +1,36 @@
+/* MODO ESCURO · Administração, seções Usuários, Grupos de acesso e Catálogo de módulos. */
+.app[data-tema="escuro"] .adm-tom--azul { --tom: #5aa2ff; --tom-2: #22c8ff; --tom-fundo: rgba(59, 140, 255, .16); --tom-borda: #2c5c9a; }
+.app[data-tema="escuro"] .adm-tom--roxo { --tom: #b98cff; --tom-2: #8d6bff; --tom-fundo: rgba(180, 107, 255, .16); --tom-borda: #5e3f98; }
+.app[data-tema="escuro"] .adm-tom--verde { --tom: #2fe08b; --tom-2: #22c8a0; --tom-fundo: rgba(47, 224, 139, .14); --tom-borda: #1f7a58; }
+.app[data-tema="escuro"] .adm-tom--laranja { --tom: #ffb23a; --tom-2: #ff8a3a; --tom-fundo: rgba(255, 178, 58, .15); --tom-borda: #8a6420; }
+.app[data-tema="escuro"] .adm-tom--rosa { --tom: #ff7aa9; --tom-2: #ff5c8a; --tom-fundo: rgba(255, 92, 154, .15); --tom-borda: #8f3a5c; }
+
+.app[data-tema="escuro"] .adm-filtro--ativo .adm-filtro-contagem { color: #fff; background: rgba(255, 255, 255, .22); }
+.app[data-tema="escuro"] .adm-chip--todos { color: #d2adff; background: rgba(180, 107, 255, .18); }
+.app[data-tema="escuro"] .adm-vazio-bonito > span { color: var(--t-ciano); background: rgba(34, 200, 255, .12); }
+.app[data-tema="escuro"] .adm-nota-seguranca svg { color: var(--t-ciano); }
+
+.app[data-tema="escuro"] .adm-usu-linha:hover { border-color: #2f6db5; box-shadow: 0 10px 24px rgba(0, 0, 0, .4); }
+.app[data-tema="escuro"] .adm-usu-eu { color: #6df0b2; background: rgba(47, 224, 139, .15); }
+.app[data-tema="escuro"] .adm-usu-ativo { border-color: var(--t-borda-forte); background: #050d1b; }
+.app[data-tema="escuro"] .adm-usu-form-painel { background: linear-gradient(180deg, #0c1d38, var(--t-superficie) 140px); }
+.app[data-tema="escuro"] .adm-usu-form-modulos { background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .adm-mod-opcao { background: #07142a; }
+.app[data-tema="escuro"] .adm-mod-opcao:hover { border-color: #2f6db5; }
+.app[data-tema="escuro"] .adm-mod-opcao--marcado { border-color: #2c5c9a; color: #bcd9ff; background: rgba(59, 140, 255, .18); }
+.app[data-tema="escuro"] .adm-mod-opcao--marcado svg { color: var(--t-ciano); }
+.app[data-tema="escuro"] .adm-mod-opcao:has(input:focus-visible) { outline-color: rgba(34, 200, 255, .4); }
+
+.app[data-tema="escuro"] .adm-grupo { background: linear-gradient(180deg, var(--tom-fundo) -40%, var(--t-superficie) 46%); }
+.app[data-tema="escuro"] .adm-grupo:hover { box-shadow: 0 16px 32px rgba(0, 0, 0, .45); }
+.app[data-tema="escuro"] .adm-grupo .adm-chip { color: var(--tom); background: var(--tom-fundo); }
+.app[data-tema="escuro"] .adm-chip--mais, .app[data-tema="escuro"] .adm-grupo .adm-chip--mais { color: var(--t-texto-2); background: rgba(150, 175, 205, .16); }
+.app[data-tema="escuro"] .adm-grupo-icone, .app[data-tema="escuro"] .adm-modulo-icone { color: #04101f; }
+.app[data-tema="escuro"] .adm-grupo-pessoas { background: rgba(8, 24, 48, .7); }
+.app[data-tema="escuro"] .adm-grupo-novo { border-color: var(--t-borda-forte); }
+.app[data-tema="escuro"] .adm-grupo-novo span { color: var(--t-ciano); background: rgba(34, 200, 255, .12); }
+.app[data-tema="escuro"] .adm-grupo-novo:hover { border-color: var(--t-ciano); background: rgba(34, 200, 255, .06); }
+
+.app[data-tema="escuro"] .adm-modulo { background: #07142a; }
+.app[data-tema="escuro"] .adm-modulo-ativo .adm-interruptor--ligado, .app[data-tema="escuro"] .adm-usu-ativo .adm-interruptor--ligado { background: linear-gradient(110deg, #0a8fe0, #1668f5); }
+.app[data-tema="escuro"] .adm-modulo:hover { box-shadow: 0 12px 26px rgba(0, 0, 0, .45); }

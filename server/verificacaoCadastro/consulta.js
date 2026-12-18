@@ -1,6 +1,6 @@
 import { ErroActo } from '../acto.js';
 import { agregarClientes } from '../../src/features/Modulos/automacao-documentos/verificacao-cadastro/lib/agregacao.js';
-import { correspondencia, formatarCpf, mascararCpf, mascararEmail } from '../../src/features/Modulos/automacao-documentos/verificacao-cadastro/lib/validacao.js';
+import { correspondencia, exibirCpf, exibirEmail, formatarCpf } from '../../src/features/Modulos/automacao-documentos/verificacao-cadastro/lib/validacao.js';
 import { extrairArray, normalizarLista } from '../../src/features/Modulos/automacao-documentos/inteligencia-organizacional/lib/estruturas.js';
 import { montarCaminhos } from '../../src/features/Modulos/automacao-documentos/inteligencia-organizacional/lib/vinculos.js';
 
@@ -12,6 +12,7 @@ import { montarCaminhos } from '../../src/features/Modulos/automacao-documentos/
 const PARALELO_ESTRUTURAS = 5;
 const PARALELO_CLIENTES = 2;
 const FALHAS_PARA_DESISTIR = 5;
+const PRAZO_ESTRUTURA_MS = 20000;
 const MAX_ESTRUTURAS_POR_PESSOA = 200;
 const LISTA_TODAS = '/api/Estrutura/Pesquisar?estrutura=';
 const INTEGRANTES = (codigo) => `/api/Estrutura/PesquisarUsuariosPorEstrutura?codEstrutura=${encodeURIComponent(codigo)}`;
@@ -31,6 +32,11 @@ async function emParalelo(tarefas, limite, deveParar = () => false) {
     while (proxima < tarefas.length && !deveParar()) await tarefas[proxima++]();
   };
   await Promise.all(Array.from({ length: Math.min(limite, tarefas.length) }, trabalhador));
+}
+
+function sinalComPrazo(signal, timeoutMs) {
+  const prazo = AbortSignal.timeout(timeoutMs);
+  return signal ? AbortSignal.any([signal, prazo]) : prazo;
 }
 
 function clientesDaSessao(sessao) {
@@ -67,10 +73,11 @@ export async function listarAcessos({ acto, ambiente, usuario, senha, signal }) 
 
 function registrar(pessoas, usuario, tipo, estrutura, caminhos, incluirEstruturas) {
   const chave = String(usuario.codUsuario ?? usuario.cpf ?? usuario.email ?? `${usuario.nome}|${usuario.sobrenome}`);
+  const email = exibirEmail(usuario.email);
   const pessoa = pessoas.get(chave) || {
     nome: [usuario.nome, usuario.sobrenome].filter((valor) => typeof valor === 'string' && valor.trim()).join(' ').replace(/\s+/g, ' ').trim() || 'Nome não informado',
-    cpf: mascararCpf(usuario.cpf),
-    email: mascararEmail(usuario.email),
+    cpf: exibirCpf(usuario.cpf),
+    email: email === '—' ? exibirEmail(usuario.emailConcatenado) : email,
     exata: tipo === 'exata',
     estruturas: [],
   };
@@ -89,7 +96,7 @@ function termosDeBusca(criterio) {
 }
 
 // Consulta UM cliente com a sessão já autenticada no ambiente (cada cliente usa uma cópia da sessão).
-async function consultarCliente({ acto, sessaoBase, cliente, criterio, incluirEstruturas, signal, aoProgresso }) {
+async function consultarCliente({ acto, sessaoBase, cliente, criterio, incluirEstruturas, signal, aoProgresso, timeoutEstruturaMs }) {
   const id = idDoCliente(cliente);
   const nome = nomeDoCliente(cliente);
   const base = { id, nome };
@@ -128,7 +135,8 @@ async function consultarCliente({ acto, sessaoBase, cliente, criterio, incluirEs
     const tarefas = lista.map((estrutura) => async () => {
       if (parar) return;
       try {
-        const integrantes = extrairArray(await acto.consultar(sessao, INTEGRANTES(estrutura.codigo), 'GET', undefined, signal));
+        const signalEstrutura = sinalComPrazo(signal, timeoutEstruturaMs);
+        const integrantes = extrairArray(await acto.consultar(sessao, INTEGRANTES(estrutura.codigo), 'GET', undefined, signalEstrutura));
         ok++;
         for (const usuario of integrantes) {
           const tipo = correspondencia(criterio, usuario);
@@ -166,7 +174,7 @@ async function consultarCliente({ acto, sessaoBase, cliente, criterio, incluirEs
 // Eventos: aoClientes(lista de clientes), aoProgresso({clienteId, feitas, total}), aoCliente(resultado do cliente).
 export async function consultarAmbiente({
   acto, ambiente, usuario, senha, criterio, incluirEstruturas = false, incluirGrupos = false, clienteId = null,
-  signal, aoClientes = () => {}, aoProgresso = () => {}, aoCliente = () => {},
+  signal, aoClientes = () => {}, aoProgresso = () => {}, aoCliente = () => {}, timeoutEstruturaMs = PRAZO_ESTRUTURA_MS,
 }) {
   const base = { ambiente, grupos: incluirGrupos ? GRUPOS_INDISPONIVEIS : undefined };
   aoProgresso({ fase: 'login' });
@@ -181,7 +189,7 @@ export async function consultarAmbiente({
   const resultados = [];
   const tarefas = clientes.map((cliente) => async () => {
     if (signal?.aborted) throw new ErroActo('Consulta cancelada.', 499);
-    const resultado = await consultarCliente({ acto, sessaoBase: sessao, cliente, criterio, incluirEstruturas, signal, aoProgresso });
+    const resultado = await consultarCliente({ acto, sessaoBase: sessao, cliente, criterio, incluirEstruturas, signal, aoProgresso, timeoutEstruturaMs });
     resultados.push(resultado);
     aoCliente(resultado);
   });

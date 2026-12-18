@@ -1,0 +1,38 @@
+/* MODO ESCURO · Organização de Tarefas · janela da tarefa: título, painel lateral, subtarefas, checklists, anexos, comentários e histórico. */
+.app[data-tema="escuro"] .ot-tarefa-titulo { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-tarefa-titulo:not([readonly]):hover { border-color: var(--t-borda-forte); }
+.app[data-tema="escuro"] .ot-tarefa-titulo:focus { border-color: var(--t-ciano); outline: 2px solid rgba(34, 200, 255, .45); outline-offset: 0; background: var(--t-fundo-base); }
+.app[data-tema="escuro"] .ot-tarefa-lateral { border-color: var(--t-borda); background: var(--t-fundo-pagina); }
+.app[data-tema="escuro"] .ot-tarefa-responsaveis legend { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .ot-tarefa-secao-titulo { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-tarefa-texto { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .ot-tarefa-historico > summary { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .ot-tarefa-confirmacao { color: #ff9d92; }
+
+/* Subtarefas e itens de checklist */
+.app[data-tema="escuro"] .ot-tarefa-item:hover { background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-tarefa-item-texto--feito span { color: var(--t-texto-4); }
+.app[data-tema="escuro"] .ot-tarefa-pessoa input, .app[data-tema="escuro"] .ot-tarefa-item-texto input { accent-color: var(--t-azul); color-scheme: dark; }
+
+/* Progresso */
+.app[data-tema="escuro"] .ot-progresso-trilho { background: var(--t-fundo-base); box-shadow: inset 0 0 0 1px var(--t-borda); }
+.app[data-tema="escuro"] .ot-progresso-barra { background: linear-gradient(90deg, #1668f5, var(--t-ciano)); }
+.app[data-tema="escuro"] .ot-progresso-barra--completa { background: linear-gradient(90deg, #1fb86f, var(--t-verde)); }
+.app[data-tema="escuro"] .ot-progresso-texto { color: var(--t-texto-2); }
+
+/* Checklists */
+.app[data-tema="escuro"] .ot-checklist { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-checklist-titulo { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-checklist-confirmar { color: #ff9d92; }
+
+/* Anexos */
+.app[data-tema="escuro"] .ot-anexo { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-anexo-miniatura, .app[data-tema="escuro"] .ot-anexo-icone { color: var(--t-texto-3); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .ot-anexo-nome { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-anexo-enviar:focus-within { outline-color: var(--t-ciano); }
+
+/* Comentários e histórico da tarefa */
+.app[data-tema="escuro"] .ot-comentario-corpo { border: 1px solid var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-comentario-meta { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .ot-comentario-meta strong { color: var(--t-texto); }
+.app[data-tema="escuro"] .ot-historico-lista li { border-bottom-color: var(--t-borda); color: var(--t-texto-2); }

@@ -1,0 +1,24 @@
+/* Modo escuro · OS pai e filha */
+.app[data-tema="escuro"] .aud-osf-passo-icone { color: #ff7aa9; background: rgba(255, 92, 154, .15); }
+.app[data-tema="escuro"] .aud-osf-passo-icone i { border-color: var(--t-superficie-2); background: #e0457c; }
+.app[data-tema="escuro"] .aud-osf-kpi { border-color: var(--t-borda); background: linear-gradient(180deg, var(--t-superficie-2), var(--t-superficie)); }
+.app[data-tema="escuro"] .aud-osf-anel { box-shadow: 0 10px 24px rgba(0, 0, 0, .4); }
+.app[data-tema="escuro"] .aud-osf-anel > div { background: var(--t-superficie); }
+.app[data-tema="escuro"] .aud-osf-ponto--ok { background: var(--t-verde); }
+.app[data-tema="escuro"] .aud-osf-tabela-rolagem, .app[data-tema="escuro"] .aud-osf-tabela th, .app[data-tema="escuro"] .aud-osf-tabela td { border-color: var(--t-borda); }
+.app[data-tema="escuro"] .aud-osf-tabela th { color: var(--t-texto-3); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-osf-campos li { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-osf-campos li small b { color: #ff9b91; }
+.app[data-tema="escuro"] .aud-osf-campo--ok .aud-osf-campo-marca { color: #6df0b2; background: rgba(47, 224, 139, .16); }
+.app[data-tema="escuro"] .aud-osf-campo--erro { border-color: rgba(255, 92, 80, .5) !important; background: rgba(255, 92, 80, .1) !important; }
+.app[data-tema="escuro"] .aud-osf-campo--erro .aud-osf-campo-marca { background: #e5483b; }
+.app[data-tema="escuro"] .aud-osf-bloco { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-osf-bloco-topo p strong { color: #ff7aa9; }
+.app[data-tema="escuro"] .aud-osf-busca { border-color: var(--t-borda-forte); background: #050d1b; }
+.app[data-tema="escuro"] .aud-osf-busca:focus-within { border-color: var(--t-azul); outline-color: rgba(59, 140, 255, .3); }
+.app[data-tema="escuro"] .aud-osf-busca input { color: var(--t-texto); color-scheme: dark; }
+.app[data-tema="escuro"] .aud-osf-item { border-color: var(--t-borda); background: var(--t-superficie); }
+.app[data-tema="escuro"] .aud-osf-item:hover { border-color: #8a3a5a; }
+.app[data-tema="escuro"] .aud-osf-item--marcado { border-color: #e0457c; background: rgba(255, 92, 154, .12); box-shadow: inset 3px 0 0 #e0457c; }
+.app[data-tema="escuro"] .aud-osf-periodo .aud-campo input { background: #050d1b; }
+.app[data-tema="escuro"] .aud-osf-resultado .aud-vazio { background: var(--t-superficie); }

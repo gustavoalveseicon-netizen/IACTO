@@ -1,0 +1,43 @@
+<div class="modal" id="modalQAAvulso">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="panel-title">QA do fluxo &mdash; sem eleger para auditoria</span>
+        <button class="x-btn" onclick="fechar('modalQAAvulso')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint" style="margin:0 0 12px">Roda o QA direto no ACTO, sem adicionar este serviço à lista de auditoria contínua.
+          Marque um ou mais serviços para empilhar — os relatórios são gerados um de cada vez, em sequência (nunca em paralelo).</p>
+        <input class="text-input" id="buscaServicoQA" placeholder="Buscar serviço por nome ou código..."
+          oninput="renderServicosQA()" style="margin-bottom:12px">
+        <div id="listaServicosQA"><div class="empty"><span class="mini-spin"></span> Carregando serviços...</div></div>
+        <div class="err-box" id="qaAvulsoErr"></div>
+      </div>
+      <div class="modal-foot">
+        <span class="hint" id="qaAvulsoContagem" style="margin-right:auto">Nenhum selecionado.</span>
+        <button class="btn-s" onclick="fechar('modalQAAvulso')">Cancelar</button>
+        <button class="btn-s" id="btnRodarQAAvulso" onclick="rodarQAAvulso()" disabled
+          style="border-color:var(--blue);color:var(--blue)">Rodar QA</button>
+      </div>
+    </div>
+  </div>
+<div class="modal modal-full" id="modalQA">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="panel-title">QA do fluxo &mdash; <span id="qaSvcNome"></span></span>
+        <button class="x-btn" onclick="fechar('modalQA')">&times;</button>
+      </div>
+      <div id="qaNavPilha" style="display:none;align-items:center;gap:8px;padding:8px 20px;border-bottom:1px solid var(--border);background:var(--surface-2)">
+        <button class="btn-s" id="qaNavPrev" onclick="qaNavAnterior()" style="padding:4px 10px">&lsaquo;</button>
+        <span class="hint" id="qaNavLabel" style="font-weight:600"></span>
+        <button class="btn-s" id="qaNavNext" onclick="qaNavProximo()" style="padding:4px 10px">&rsaquo;</button>
+        <select onchange="qaNavIrPara(this)" id="qaNavSelect" style="flex:1;max-width:420px;padding:5px 8px;font-size:.8rem;border:1px solid var(--border);border-radius:6px"></select>
+      </div>
+      <div class="modal-body" id="qaBody"></div>
+      <div class="modal-foot">
+        <button class="btn-s" onclick="qaReauditar()" style="margin-right:auto;border-color:var(--blue);color:var(--blue)">Reauditar</button>
+        <button class="btn-s" onclick="qaSalvarJson()">Salvar JSON</button>
+        <button class="btn-s" onclick="baixarRelatorios()" style="border-color:var(--success);color:var(--success)">Baixar relatório(s)</button>
+        <button class="btn-s" onclick="fechar('modalQA')">Fechar</button>
+      </div>
+    </div>
+  </div>

@@ -2,6 +2,9 @@ import { randomBytes } from 'node:crypto';
 import { criarActo, ErroActo } from './acto.js';
 import { tratarInteligencia } from './inteligencia/rotas.js';
 import { tratarVerificacao } from './verificacaoCadastro/rotas.js';
+import { criarAcoesLote } from './acoesLote/rotas.js';
+import { criarPainel } from './painel/rotas.js';
+import { criarQaFluxo } from './qaFluxo/rotas.js';
 import { corpoConsulta } from '../src/features/Modulos/monitoracao-saude-ambiente/acompanhamento-os/utils/consulta.js';
 import { statusOs } from '../src/features/Modulos/automacao-documentos/automacao/verificacao-os-duplicada/statusOs.js';
 
@@ -9,14 +12,14 @@ const DURACAO_SESSAO = 8 * 60 * 60 * 1000;
 const LIMITE_TENTATIVAS = 10;
 const JANELA_TENTATIVAS = 15 * 60 * 1000;
 
-async function lerJson(req) {
+async function lerJson(req, limite = 32768) {
   if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || '')) {
     throw new ErroActo('A requisição deve conter JSON.', 415);
   }
   let texto = '';
   for await (const parte of req) {
     texto += parte;
-    if (Buffer.byteLength(texto) > 32768) throw new ErroActo('Requisição muito grande.', 413);
+    if (Buffer.byteLength(texto) > limite) throw new ErroActo('Requisição muito grande.', 413);
   }
   try {
     const dados = JSON.parse(texto);
@@ -49,11 +52,14 @@ function resumirSolicitacao(item) {
   };
 }
 
-export function criarApp({ acto = criarActo() } = {}) {
+export function criarApp({ acto = criarActo(), acoesLote: opcoesLote = {}, painel: opcoesPainel = {}, qaFluxo: opcoesQa = {} } = {}) {
   const sessoes = new Map();
   const tentativas = new Map();
+  const acoesLote = criarAcoesLote({ ...opcoesLote, acto, obterSessao: token => sessoes.get(token) });
+  const painel = criarPainel({ ...opcoesPainel, acto });
+  const qaFluxo = criarQaFluxo({ ...opcoesQa, acto });
 
-  return async (req, res) => {
+  const handler = async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');
       const agora = Date.now();
@@ -73,7 +79,7 @@ export function criarApp({ acto = criarActo() } = {}) {
         const sessao = await acto.entrar(dados.username.trim(), dados.password, dados.destino);
         tentativas.delete(ip);
         const token = randomBytes(32).toString('hex');
-        sessoes.set(token, { ...sessao, expira: agora + DURACAO_SESSAO });
+        sessoes.set(token, { ...sessao, username: dados.username.trim(), ambiente: dados.destino, expira: agora + DURACAO_SESSAO });
         return enviar(res, 200, { token, username: dados.username.trim(), envKey: dados.destino, clientes: sessao.clientes, preScoped: sessao.preScoped });
       }
 
@@ -81,6 +87,10 @@ export function criarApp({ acto = criarActo() } = {}) {
       const sessao = token && sessoes.get(token);
       if (!sessao) throw new ErroActo('Sessão ACTO inválida ou expirada.', 401);
 
+      if (req.method === 'GET' && url.pathname === '/api/auth/status') {
+        return enviar(res, 200, { username: sessao.username, envKey: sessao.ambiente, clientes: sessao.clientes,
+          preScoped: sessao.preScoped, clientId: sessao.clientId });
+      }
       if (req.method === 'POST' && url.pathname === '/api/auth/logout') {
         sessoes.delete(token);
         return enviar(res, 200, { ok: true });
@@ -97,6 +107,15 @@ export function criarApp({ acto = criarActo() } = {}) {
       }
       if (url.pathname.startsWith('/api/verificacao-cadastro/')) {
         if (await tratarVerificacao({ req, res, url, token, sessao, acto, lerJson, enviar })) return;
+      }
+      if (url.pathname.startsWith('/api/acoes-lote/')) {
+        return await acoesLote.tratar({ req, res, url, token, sessao, lerJson, enviar });
+      }
+      if (url.pathname.startsWith('/api/painel/')) {
+        return await painel.tratar({ req, res, url, sessao, lerJson, enviar });
+      }
+      if (url.pathname.startsWith('/api/qa-fluxo/')) {
+        return await qaFluxo.tratar({ req, res, url, sessao, lerJson, enviar });
       }
       if (url.pathname.startsWith('/api/inteligencia/')) {
         if (await tratarInteligencia({ req, res, url, token, sessao, acto, lerJson, enviar })) return;
@@ -180,4 +199,6 @@ export function criarApp({ acto = criarActo() } = {}) {
       if (!res.headersSent) enviar(res, error instanceof ErroActo ? error.status : 500, { error: error instanceof ErroActo ? error.message : 'Erro interno no servidor.' });
     }
   };
+  handler.fechar = () => { acoesLote.fechar(); painel.fechar(); };
+  return handler;
 }

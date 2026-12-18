@@ -1,0 +1,8 @@
+/* MODO ESCURO · Administração (entrada). Importa um arquivo por grupo de seções. */
+@import './base.css';
+@import './visao-geral.css';
+@import './acesso.css';
+@import './inteligencia.css';
+@import './operacao.css';
+@import './documentacao.css';
+@import './atividades.css';

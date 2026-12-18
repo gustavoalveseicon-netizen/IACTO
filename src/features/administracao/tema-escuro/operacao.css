@@ -1,0 +1,45 @@
+/* MODO ESCURO · Administração, seções Aviso prévio de atualização, Conexão com o ACTO e Envio de logs. */
+.app[data-tema="escuro"] .adm-formulario-acoes--rodape { border-color: var(--t-borda); }
+.app[data-tema="escuro"] .adm-btn--contato, .app[data-tema="escuro"] .adm-btn--contato:hover { color: #fff; background: linear-gradient(110deg, #6f72c4, #4f58d0); box-shadow: 0 6px 14px rgba(79, 88, 208, .38); }
+
+/* Aviso prévio */
+.app[data-tema="escuro"] .adm-contagem { background: linear-gradient(135deg, #0a2a66 0%, #1457d6 62%, #0a8a96 120%); box-shadow: 0 14px 30px rgba(0, 0, 0, .45); }
+.app[data-tema="escuro"] .adm-contagem--pausada { background: linear-gradient(135deg, #5c3805 0%, #b9770e 100%); }
+.app[data-tema="escuro"] .adm-contagem--inativa { background: linear-gradient(135deg, #1b2b42 0%, #3a5272 100%); }
+.app[data-tema="escuro"] .adm-aviso-controles { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .adm-aviso-nota svg { color: var(--t-laranja); }
+.app[data-tema="escuro"] .adm-janela { border-color: var(--t-borda-forte); background: #07111f; box-shadow: 0 10px 26px rgba(0, 0, 0, .45); }
+.app[data-tema="escuro"] .adm-janela-barra { background: #0d1c31; }
+.app[data-tema="escuro"] .adm-janela-barra span { color: var(--t-texto-3); background: #050d1b; }
+.app[data-tema="escuro"] .adm-janela-topo { border-color: var(--t-borda); color: var(--t-texto-2); background: var(--t-superficie); }
+.app[data-tema="escuro"] .adm-janela-topo strong { color: var(--t-ciano); }
+.app[data-tema="escuro"] .adm-janela-topo em { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .adm-faixa-aviso { border-color: #6b4f12; color: #ffe2a0; background: linear-gradient(90deg, #3a2a09, #4a3409); }
+.app[data-tema="escuro"] .adm-faixa-aviso > svg:first-child { color: var(--t-laranja); }
+.app[data-tema="escuro"] .adm-faixa-aviso--pausada { border-color: #7a4320; color: #ffd0a8; background: linear-gradient(90deg, #3d1f0b, #522a0e); }
+.app[data-tema="escuro"] .adm-faixa-contato { background: linear-gradient(110deg, #6f72c4, #4f58d0); }
+.app[data-tema="escuro"] .adm-janela-tela span { background: #12263f; }
+.app[data-tema="escuro"] .adm-previa-botao { border-color: var(--t-borda-forte); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .adm-previa-regras li { color: #6df0b2; background: rgba(47, 224, 139, .13); }
+
+/* Conexão com o ACTO */
+.app[data-tema="escuro"] .adm-ambiente { border-color: var(--t-borda); color: var(--t-texto); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .adm-ambiente:hover { border-color: #2f6db5; box-shadow: 0 8px 20px rgba(0, 0, 0, .4); }
+.app[data-tema="escuro"] .adm-ambiente--ativo, .app[data-tema="escuro"] .adm-ambiente--ativo:hover { border-color: var(--t-azul); background: var(--t-superficie-3); box-shadow: 0 0 0 3px rgba(59, 140, 255, .22); }
+.app[data-tema="escuro"] .adm-ambiente-icone { color: var(--t-ciano); background: rgba(34, 200, 255, .13); }
+.app[data-tema="escuro"] .adm-ambiente--aviso .adm-ambiente-icone { color: #ffcf7a; background: rgba(255, 178, 58, .16); }
+.app[data-tema="escuro"] .adm-ambiente-rodape { border-color: var(--t-borda); }
+.app[data-tema="escuro"] .adm-chip-escolha { border-color: var(--t-borda-forte); color: var(--t-texto-2); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .adm-chip-escolha:hover { border-color: #2f6db5; color: #fff; }
+.app[data-tema="escuro"] .adm-chip-escolha--ativo, .app[data-tema="escuro"] .adm-chip-escolha--ativo:hover { color: #fff; background: linear-gradient(110deg, #0a8fe0, #1668f5); }
+.app[data-tema="escuro"] .adm-cargas li, .app[data-tema="escuro"] .adm-falha { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .adm-carga-barra { background: #14294a; }
+.app[data-tema="escuro"] .adm-carga-barra--ok { background: linear-gradient(90deg, #22c8ff, #2fe08b); }
+.app[data-tema="escuro"] .adm-carga-barra--aviso { background: linear-gradient(90deg, #ffcf7a, #ffb23a); }
+.app[data-tema="escuro"] .adm-carga-total strong { color: var(--t-texto); }
+
+/* Logs de falhas */
+.app[data-tema="escuro"] .adm-falha-ponto { background: #ff7a6e; box-shadow: 0 0 0 4px rgba(255, 92, 80, .2); }
+.app[data-tema="escuro"] .adm-falha--aviso .adm-falha-ponto { background: var(--t-laranja); box-shadow: 0 0 0 4px rgba(255, 178, 58, .2); }
+
+.app[data-tema="escuro"] .adm-campo input[aria-invalid="true"] { border-color: #ff6a5c; }

@@ -41,7 +41,7 @@ export default function useOrganizacaoTarefas(usuario) {
     const quadro = estado.quadros.find((q) => q.id === quadroId);
     if (!quadro) return null;
     const proprio = participanteDe(quadro, usuario.id);
-    if (!proprio) return null;
+    if (!proprio || proprio.convite === 'pendente') return null;
     const ator = participanteDe(quadro, atores[quadroId]) || proprio;
     return {
       quadro, ator, atorId: ator.id,

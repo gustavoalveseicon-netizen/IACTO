@@ -1,0 +1,28 @@
+/* MODO ESCURO · Verificação de Cadastro · "Resultado final" e popup "Resultado da verificação". */
+
+.app[data-tema="escuro"] .vc-final-secao { border-top-color: var(--t-borda); }
+.app[data-tema="escuro"] .vc-final-secao h3 { color: var(--t-texto); }
+
+.app[data-tema="escuro"] .vc-final-ambiente { border-color: var(--t-borda); border-left-color: var(--t-borda-forte); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .vc-final-ambiente--ok { border-left-color: var(--t-verde); }
+.app[data-tema="escuro"] .vc-final-ambiente--neutro { border-left-color: var(--t-texto-4); }
+.app[data-tema="escuro"] .vc-final-ambiente--aviso { border-left-color: var(--t-laranja); }
+.app[data-tema="escuro"] .vc-final-ambiente--erro { border-left-color: #ff6b61; }
+.app[data-tema="escuro"] .vc-final-topo strong { color: var(--t-texto); }
+.app[data-tema="escuro"] .vc-final-motivo { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .vc-final-clientes > li { background: var(--t-fundo-base); box-shadow: inset 0 0 0 1px var(--t-borda); }
+.app[data-tema="escuro"] .vc-final-cliente { color: var(--t-texto); }
+.app[data-tema="escuro"] .vc-final-pessoa { color: var(--t-texto-3); }
+
+/* Popup: o <dialog> fica na camada superior do navegador, por isso recebe as cores direto */
+.app[data-tema="escuro"] .vc-popup { color: var(--t-texto-2); background: var(--t-superficie); box-shadow: 0 0 0 1px var(--t-borda-forte), 0 28px 70px rgba(0, 0, 0, .65); color-scheme: dark; }
+.app[data-tema="escuro"] .vc-popup::backdrop { background: rgba(2, 8, 18, .72); }
+.app[data-tema="escuro"] .vc-popup-cabeca { border-bottom-color: var(--t-borda); background: linear-gradient(110deg, #0a1a30 5%, #0b2342 62%, #0d2f5c); }
+.app[data-tema="escuro"] .vc-popup-cabeca h2 { color: var(--t-texto); }
+.app[data-tema="escuro"] .vc-popup .eyebrow { color: var(--t-ciano); }
+.app[data-tema="escuro"] .vc-popup-x { color: var(--t-texto-2); background: var(--t-superficie-2); box-shadow: inset 0 0 0 1px var(--t-borda); }
+.app[data-tema="escuro"] .vc-popup-x:hover { color: var(--t-texto); background: var(--t-superficie-3); box-shadow: inset 0 0 0 1px var(--t-borda-forte); }
+.app[data-tema="escuro"] .vc-popup-x:focus-visible { outline: 2px solid var(--t-ciano); outline-offset: 2px; }
+.app[data-tema="escuro"] .vc-popup-corpo { scrollbar-color: var(--t-borda-forte) transparent; }
+.app[data-tema="escuro"] .vc-popup-rodape { border-top-color: var(--t-borda); background: var(--t-superficie); }
+.app[data-tema="escuro"] .vc-popup .aos-muted { color: var(--t-texto-3); }

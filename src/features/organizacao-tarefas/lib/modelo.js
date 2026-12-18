@@ -49,8 +49,10 @@ export function novoId(prefixo = 'id') {
 export const limpar = (texto, max) => String(texto ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 export const limparLongo = (texto, max) => String(texto ?? '').replace(/\r\n/g, '\n').trim().slice(0, max);
 
-export function criarParticipante({ id = novoId('p'), nome, email = '', usuario = '', perfil = 'editor' }) {
-  return { id, nome: limpar(nome, 80) || 'Sem nome', email: limpar(email, 120), usuario: limpar(usuario, 60), perfil };
+export function criarParticipante({ id = novoId('p'), nome, email = '', usuario = '', perfil = 'editor', convite }) {
+  const participante = { id, nome: limpar(nome, 80) || 'Sem nome', email: limpar(email, 120), usuario: limpar(usuario, 60), perfil };
+  // Quem tem conta no IACTO só entra no quadro depois de aceitar o convite (`convite: 'pendente'`).
+  return convite === 'pendente' ? { ...participante, convite } : participante;
 }
 
 export function criarEtapa(nome, id = novoId('e')) {

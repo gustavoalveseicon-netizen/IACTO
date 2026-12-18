@@ -1,0 +1,25 @@
+/* MODO ESCURO · Organização de Tarefas · chat da Ísis. Toda regra começa com  .app[data-tema="escuro"]. */
+.app[data-tema="escuro"] .ot-isis { border-color: var(--t-borda); background: var(--t-superficie); box-shadow: 0 10px 28px rgba(0, 0, 0, .4); }
+.app[data-tema="escuro"] .ot-isis-topo { border-bottom-color: var(--t-borda); background: linear-gradient(110deg, #0b1d38, #0d2a52); }
+.app[data-tema="escuro"] .ot-isis-selo { color: #d2adff; background: rgba(180, 107, 255, .2); }
+.app[data-tema="escuro"] .ot-isis-mensagens { background: var(--t-fundo-pagina); }
+.app[data-tema="escuro"] .ot-isis-balao { border-color: var(--t-borda); color: var(--t-texto); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-isis-msg--eu .ot-isis-balao { border-color: transparent; color: #fff; background: linear-gradient(135deg, #1a78f2, #0750b8); }
+.app[data-tema="escuro"] .ot-isis-item { border-color: var(--t-borda); border-left-color: #4f6f94; background: var(--t-superficie); }
+.app[data-tema="escuro"] button.ot-isis-item:hover { border-color: var(--t-azul); background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .ot-isis-item span { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .ot-isis-item--erro { border-left-color: #ff6a5c; }
+.app[data-tema="escuro"] .ot-isis-item--aviso { border-left-color: var(--t-laranja); }
+.app[data-tema="escuro"] .ot-isis-item--info { border-left-color: var(--t-azul); }
+.app[data-tema="escuro"] .ot-isis-digitando i { background: var(--t-texto-3); }
+.app[data-tema="escuro"] .ot-isis-base { border-top-color: var(--t-borda); background: var(--t-superficie); }
+.app[data-tema="escuro"] .ot-isis-sugestoes button { border-color: var(--t-borda-forte); color: #9cc4ff; background: rgba(59, 140, 255, .1); }
+.app[data-tema="escuro"] .ot-isis-sugestoes button:hover:not(:disabled) { border-color: var(--t-azul); color: #fff; background: rgba(59, 140, 255, .24); }
+.app[data-tema="escuro"] .ot-isis-form input { border-color: var(--t-borda-forte); color: var(--t-texto); background: #050d1b; color-scheme: dark; }
+.app[data-tema="escuro"] .ot-isis-form input:focus { border-color: var(--t-azul); background: #071225; outline-color: rgba(59, 140, 255, .3); }
+.app[data-tema="escuro"] .ot-isis-cartao { border-color: var(--t-borda); background: var(--t-superficie); box-shadow: 0 8px 22px rgba(0, 0, 0, .35); }
+.app[data-tema="escuro"] .ot-quadros-topo { border-color: var(--t-borda); background: var(--t-superficie); }
+.app[data-tema="escuro"] .ot-isis-numeros > div, .app[data-tema="escuro"] .ot-isis-etapas li { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .ot-isis-alerta { color: #ff7a6e; }
+.app[data-tema="escuro"] .ot-saber-mais button { border-color: var(--t-borda-forte); color: var(--t-texto-2); background: var(--t-superficie-2); box-shadow: none; }
+.app[data-tema="escuro"] .ot-saber-mais button:hover { border-color: var(--t-azul); color: #fff; background: var(--t-superficie-3); }

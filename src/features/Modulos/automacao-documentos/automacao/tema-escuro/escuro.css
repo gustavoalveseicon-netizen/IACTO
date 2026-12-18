@@ -1,0 +1,37 @@
+/* MODO ESCURO · Automação (lista de ferramentas e Verificação de OS duplicada). Toda regra começa com  .app[data-tema="escuro"].
+   O cabeçalho e os cartões da lista vêm de ../../../components/tema-escuro/categoria.css; a tela da Verificação de OS duplicada
+   reaproveita as classes aos-* de ../../../monitoracao-saude-ambiente/acompanhamento-os/tema-escuro/escuro.css. */
+
+/* ── Lista de ferramentas ── */
+.app[data-tema="escuro"] .automacao-voltar { color: var(--t-ciano); }
+.app[data-tema="escuro"] .automacao-voltar:focus-visible { outline: 2px solid var(--t-ciano); outline-offset: 2px; }
+
+/* ── Verificação de OS duplicada: formulário (status, período, campos) ── */
+.app[data-tema="escuro"] .duplicadas-status,
+.app[data-tema="escuro"] .duplicadas-periodo label { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .duplicadas-status select,
+.app[data-tema="escuro"] .duplicadas-periodo input { border-color: var(--t-borda-forte); color: var(--t-texto); background: var(--t-fundo-base); color-scheme: dark; }
+.app[data-tema="escuro"] .duplicadas-status select:focus,
+.app[data-tema="escuro"] .duplicadas-periodo input:focus { outline: 2px solid var(--t-ciano); outline-offset: 1px; }
+.app[data-tema="escuro"] .duplicadas-status select:disabled,
+.app[data-tema="escuro"] .duplicadas-periodo input:disabled { color: var(--t-texto-4); background: var(--t-superficie); }
+.app[data-tema="escuro"] .duplicadas-status select option { color: var(--t-texto); background: var(--t-superficie); }
+.app[data-tema="escuro"] .duplicadas-campos { border-color: var(--t-borda); background: var(--t-fundo-base); }
+.app[data-tema="escuro"] .duplicadas-campos legend { color: var(--t-texto-3); }
+.app[data-tema="escuro"] .duplicadas-campos label { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .duplicadas-campos label:hover { border-radius: 8px; background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .duplicadas-campos input { accent-color: var(--t-ciano); color-scheme: dark; }
+
+/* ── Verificação de OS duplicada: indicadores do resultado ── */
+.app[data-tema="escuro"] .duplicadas-indicador { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .02); }
+.app[data-tema="escuro"] .duplicadas-indicador--duplicadas { --indicador-cor: #ff7a9d; --indicador-fundo: rgba(255, 92, 154, .1); --indicador-borda: rgba(255, 92, 154, .32); --indicador-icone: rgba(255, 92, 154, .18); }
+.app[data-tema="escuro"] .duplicadas-indicador--grupos { --indicador-cor: var(--t-roxo); --indicador-fundo: rgba(180, 107, 255, .1); --indicador-borda: rgba(180, 107, 255, .32); --indicador-icone: rgba(180, 107, 255, .18); }
+.app[data-tema="escuro"] .duplicadas-indicador--comparadas { --indicador-cor: #26d6c4; --indicador-fundo: rgba(38, 214, 196, .09); --indicador-borda: rgba(38, 214, 196, .3); --indicador-icone: rgba(38, 214, 196, .16); }
+.app[data-tema="escuro"] .duplicadas-indicador--ignoradas { --indicador-cor: var(--t-laranja); --indicador-fundo: rgba(255, 178, 58, .09); --indicador-borda: rgba(255, 178, 58, .3); --indicador-icone: rgba(255, 178, 58, .16); }
+.app[data-tema="escuro"] .duplicadas-indicador dt { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .duplicadas-indicador small { color: var(--t-texto-3); }
+
+/* ── Verificação de OS duplicada: grupos de OSs repetidas e selo de status ── */
+.app[data-tema="escuro"] .duplicadas-grupo { border-color: var(--t-borda); background: var(--t-fundo-base); }
+.app[data-tema="escuro"] .duplicadas-grupo h3 { color: var(--t-ciano); }
+.app[data-tema="escuro"] .duplicadas-status-badge { border-color: rgba(34, 200, 255, .4); color: var(--t-ciano); background: rgba(34, 200, 255, .12); }

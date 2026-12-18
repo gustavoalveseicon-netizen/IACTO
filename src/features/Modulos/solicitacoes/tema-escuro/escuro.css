@@ -1,0 +1,5 @@
+/* MODO ESCURO · Solicitações (categoria). Os cartões da categoria vêm de ../../components/tema-escuro/categoria.css;
+   aqui ficam só os ajustes que são desta aba. Toda regra começa com  .app[data-tema="escuro"]. */
+
+/* O ícone da seção nesta aba é só contorno (no claro: fill none + stroke azul); sem isto ele vira um quadrado cheio. */
+.app[data-tema="escuro"] .solicitacoes-categoria .monitoring-section-icon { fill: none; stroke: var(--t-ciano); }

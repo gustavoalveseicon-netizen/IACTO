@@ -1,4 +1,36 @@
 const APP_ID = '86BF9FC6-78AD-4A65-89E8-8C91F8EAC43D';
+const renovacoes = new WeakMap();
+
+export async function lerNoActo(acto, sessao, caminho, method, corpo, signal) {
+  const contexto = { ...sessao };
+  try { return await acto.consultar(contexto, caminho, method, corpo, signal); }
+  catch (e) {
+    const recusouBearer = e instanceof ErroActo && (e.status === 401 ||
+      (e.status === 422 && /Authorization has been denied/i.test(e.message)));
+    if (!recusouBearer || !contexto.refreshToken || !contexto.clientId || signal?.aborted) throw e;
+    const mesmoCliente = () => sessao.ambiente === contexto.ambiente && String(sessao.clientId) === String(contexto.clientId);
+    const tokenAnterior = contexto.bearerToken;
+    if (mesmoCliente() && sessao.bearerToken && sessao.bearerToken !== tokenAnterior) {
+      contexto.bearerToken = sessao.bearerToken;
+    } else {
+      let mapa = renovacoes.get(sessao);
+      if (!mapa) { mapa = new Map(); renovacoes.set(sessao, mapa); }
+      const chave = JSON.stringify([contexto.ambiente, contexto.clientId, tokenAnterior]);
+      let renovacao = mapa.get(chave);
+      if (!renovacao) {
+        renovacao = (async () => {
+          await acto.selecionarCliente(contexto, contexto.clientId);
+          return contexto.bearerToken;
+        })().finally(() => mapa.delete(chave));
+        mapa.set(chave, renovacao);
+      }
+      contexto.bearerToken = await renovacao;
+      if (mesmoCliente() && sessao.bearerToken === tokenAnterior) sessao.bearerToken = contexto.bearerToken;
+    }
+    signal?.throwIfAborted();
+    return await acto.consultar(contexto, caminho, method, corpo, signal);
+  }
+}
 
 const ambientes = {
   acto: {
@@ -34,6 +66,13 @@ const ambientes = {
     paramLogin: '282',
     stripApiPrefix: true,
   },
+  osasco: {
+    tokenUrl: 'https://app-shared-prd-apiloginunico-002.codeciphers.com/ccloginunico/v2/token',
+    backend: 'https://app-osascocidadeinteligente-backsitev1.azurewebsites.net',
+    origin: 'https://osasco.acto.net.br',
+    paramLogin: '4861',
+    stripApiPrefix: true,
+  },
 };
 
 export class ErroActo extends Error {
@@ -45,6 +84,7 @@ export class ErroActo extends Error {
 
 async function respostaJson(response) {
   const texto = await response.text();
+  if (response.status === 401 || response.status === 403) throw new ErroActo('Sessão ACTO inválida ou expirada.', 401);
   let dados;
   try {
     dados = JSON.parse(texto);
@@ -52,9 +92,9 @@ async function respostaJson(response) {
     throw new ErroActo(`O ACTO retornou uma resposta inválida (HTTP ${response.status}).`);
   }
   if (!response.ok) {
-    if (response.status === 401 || response.status === 403) throw new ErroActo('Sessão ACTO inválida ou expirada.', 401);
     // 4xx é recusa explícita do ACTO (422); 5xx é incerto e permanece 502.
-    const motivo = response.status < 500 && typeof dados?.message === 'string' ? ` ${dados.message.trim().slice(0, 200)}` : '';
+    const mensagem = typeof dados?.message === 'string' ? dados.message : typeof dados?.Message === 'string' ? dados.Message : '';
+    const motivo = response.status < 500 && mensagem ? ` ${mensagem.trim().slice(0, 200)}` : '';
     throw new ErroActo(`O ACTO recusou a operação (HTTP ${response.status}).${motivo}`, response.status < 500 ? 422 : 502);
   }
   return dados;
@@ -132,7 +172,7 @@ export function criarActo(fetchImpl = fetch) {
     sessao.clientId = String(clientId);
   }
 
-  async function consultar(sessao, caminho, method = 'GET', body, signal) {
+  async function consultar(sessao, caminho, method = 'GET', body, signal, timeoutMs = 100000) {
     if (!sessao.clientId) throw new ErroActo('Selecione um cliente antes de consultar o ACTO.', 400);
     const ambiente = ambientes[sessao.ambiente];
     const rota = ambiente.stripApiPrefix ? caminho.replace(/^\/api\//, '/') : caminho;
@@ -148,7 +188,7 @@ export function criarActo(fetchImpl = fetch) {
       headers,
       signal,
       ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
-    }, 100000);
+    }, timeoutMs);
     const dados = await respostaJson(response);
     if (dados?.result === false) throw new ErroActo(dados.message || 'O ACTO recusou a consulta.', 422);
     return dados;

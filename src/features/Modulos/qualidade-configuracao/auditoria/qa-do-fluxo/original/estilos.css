@@ -1,0 +1,548 @@
+
+
+
+    .qa-original {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5;
+    }
+
+    /* ── TOPBAR ── visual do hub (public/landing.html): branca, desfoque
+       e pílula do usuário com avatar em degradê — troca a topbar preta que
+       era a identidade documentada até 28/09/2026. ──────────────────── */
+    :where(.qa-original) .topbar {
+      background: rgba(255,255,255,.92); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border); color: var(--text);
+      padding: 0 24px; height: 64px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    :where(.qa-original) .topbar a.home { color: var(--text-2); text-decoration: none; font-size: .82rem; }
+    :where(.qa-original) .topbar a.home:hover { color: var(--text); }
+    :where(.qa-original) .topbar .brand { font-weight: 700; letter-spacing: .3px; color: var(--text); }
+    :where(.qa-original) .topbar .env-tag {
+      background: var(--acento-light); border: 1px solid var(--acento-mid); color: var(--acento-acao);
+      padding: 3px 10px; border-radius: 20px; font-size: .72rem; font-weight: 600;
+    }
+    :where(.qa-original) .topbar .spacer { flex: 1; }
+    :where(.qa-original) .user-pill {
+      display: none; align-items: center; gap: 9px; background: var(--surface-2);
+      padding: 5px 13px 5px 5px; border-radius: 999px; font-size: .8rem; color: var(--text);
+    }
+    :where(.qa-original) .user-pill.on { display: flex; }
+    :where(.qa-original) .avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--acento-acao), var(--acento-hover));
+      box-shadow: 0 5px 14px rgba(0,151,178,.25);
+      display: grid; place-items: center; font-size: .7rem; font-weight: 700; color: #fff;
+    }
+    :where(.qa-original) .btn-ghost {
+      background: #fff; border: 1px solid var(--border-2); color: var(--text-2);
+      padding: 5px 12px; border-radius: 10px; cursor: pointer; font-size: .8rem;
+    }
+    :where(.qa-original) .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+    :where(.qa-original) .btn-icon { display: inline-flex; align-items: center; justify-content: center; padding: 5px 8px; }
+
+    :where(.qa-original) main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 60px; }
+
+    /* ── LOGIN ──────────────────────────────────────────────── */
+    :where(.qa-original) .login-wrap { display: grid; place-items: center; padding: 60px 16px; }
+    :where(.qa-original) .login-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 32px; width: 100%; max-width: 380px; box-shadow: 0 2px 12px #0000000d;
+    }
+    :where(.qa-original) .login-logo { text-align: center; margin-bottom: 24px; }
+    :where(.qa-original) .login-logo-mark {
+      width: 48px; height: 48px; border-radius: 12px; background: var(--blue);
+      display: grid; place-items: center; margin: 0 auto 12px;
+    }
+    :where(.qa-original) .login-logo-title { font-size: 1.15rem; font-weight: 700; }
+    :where(.qa-original) .login-logo-sub { font-size: .82rem; color: var(--text-2); margin-top: 2px; }
+
+    :where(.qa-original) .field { margin-bottom: 14px; }
+    :where(.qa-original) .lbl { display: block; font-size: .78rem; font-weight: 600; color: var(--text-2); margin-bottom: 5px; }
+    :where(.qa-original) .text-input {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px;
+      font-size: .88rem; font-family: inherit; background: var(--surface);
+    }
+    :where(.qa-original) .text-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-light); }
+    :where(.qa-original) .input-row { display: flex; gap: 6px; }
+    :where(.qa-original) .input-row .text-input { flex: 1; }
+    :where(.qa-original) .eye-btn {
+      background: none; border: 1px solid var(--border); border-radius: 6px;
+      padding: 0 10px; cursor: pointer; color: var(--text-3);
+    }
+    :where(.qa-original) .divider { height: 1px; background: var(--border); margin: 18px 0; }
+
+    :where(.qa-original) .btn-primary {
+      width: 100%; background: var(--blue); color: #fff; border: none; border-radius: 6px;
+      padding: 10px; font-size: .9rem; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    :where(.qa-original) .btn-primary:hover:not(:disabled) { background: var(--blue-hover); }
+    :where(.qa-original) .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+
+    :where(.qa-original) .btn-s {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+      padding: 5px 10px; font-size: .78rem; cursor: pointer; color: var(--text-2);
+    }
+    :where(.qa-original) .btn-s:hover { border-color: var(--blue); color: var(--blue); }
+    :where(.qa-original) .btn-s.danger:hover { border-color: var(--danger); color: var(--danger); }
+    :where(.qa-original) .btn-s:disabled { opacity: .45; cursor: not-allowed; }
+
+    :where(.qa-original) .loader {
+      display: none; width: 14px; height: 14px; border: 2px solid #ffffff55;
+      border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite;
+    }
+    :where(.qa-original) .mini-spin {
+      display: inline-block; width: 11px; height: 11px; border: 2px solid var(--border);
+      border-top-color: var(--blue); border-radius: 50%; animation: spin .7s linear infinite;
+      vertical-align: -1px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    :where(.qa-original) .err-box {
+      display: none; margin-top: 12px; padding: 9px 11px; border-radius: 6px;
+      background: var(--danger-bg); border: 1px solid var(--danger-bd);
+      color: var(--danger); font-size: .8rem; white-space: pre-wrap;
+    }
+    :where(.qa-original) .err-box.on { display: block; }
+
+    /* ── PAINEL ── mesmo visual do hub (public/landing.html, .app-card):
+       sombra, raio maior, barra colorida no topo que roda entre o acento e
+       verde/laranja/roxo/teal (tokens de public/assets/css/siga.css) e um
+       ícone grande por painel. Sem hover-lift: ao contrário da landing, o
+       painel aqui NÃO é ele mesmo um link — é uma seção de trabalho com
+       botões próprios dentro, então "levantar ao passar o mouse" sugeriria
+       um clique que a caixa toda não tem. ──────────────────────────────── */
+    :where(.qa-original) #screenDash { display: none; }
+    :where(.qa-original) #screenDash.on { display: block; }
+
+    :where(.qa-original) .dash-hero { margin-bottom: 22px; }
+    :where(.qa-original) .dash-hero-eyebrow {
+      display: block; font-size: .72rem; font-weight: 700; letter-spacing: .6px;
+      color: var(--acento-acao); text-transform: uppercase; margin-bottom: 6px;
+    }
+    :where(.qa-original) .dash-hero h1 {
+      font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; color: var(--text);
+      margin-bottom: 6px;
+    }
+    :where(.qa-original) .dash-hero h1 span {
+      background: linear-gradient(135deg, var(--acento-acao), var(--acento-hover));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    :where(.qa-original) .dash-hero p { color: var(--text-2); font-size: .88rem; }
+
+    :where(.qa-original) .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); margin-bottom: 18px;
+    }
+
+    /* Ícone ao lado do título dos 6 painéis do dashboard: cor única e fixa
+       (--acento-acao), sem barra colorida nem sombra/hover extra no painel —
+       a skill de identidade já reprovou decoração de card-nav (sombra + barra
+       rotativa) em painel de conteúdo funcional; aqui o painel permanece
+       neutro como o resto do sistema, só o ícone marca visualmente a seção. */
+    :where(.qa-original) .panel-icon {
+      width: 34px; height: 34px; border-radius: 50%; flex: 0 0 34px;
+      display: grid; place-items: center; font-size: .95rem;
+      background: #e5f3f5; color: var(--acento-acao);
+    }
+    :where(.qa-original) .panel-head {
+      padding: 13px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    :where(.qa-original) .panel-title { font-weight: 700; font-size: .92rem; }
+    :where(.qa-original) .panel-sub { font-size: .78rem; color: var(--text-3); }
+    :where(.qa-original) .panel-body { padding: 18px; }
+
+    :where(.qa-original) .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    :where(.qa-original) .grid-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; }
+    @media (max-width: 760px) { :where(.qa-original) .grid-2, :where(.qa-original) .grid-3 { grid-template-columns: 1fr; } }
+
+    :where(.qa-original) table { width: 100%; border-collapse: collapse; }
+    :where(.qa-original) th {
+      text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .4px;
+      color: var(--text-3); padding: 8px 10px; border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    :where(.qa-original) td { padding: 10px; border-bottom: 1px solid var(--border); font-size: .84rem; vertical-align: middle; }
+    :where(.qa-original) tr:last-child td { border-bottom: none; }
+
+    :where(.qa-original) .tag {
+      display: inline-block; padding: 2px 8px; border-radius: 20px;
+      font-size: .7rem; font-weight: 600;
+    }
+    :where(.qa-original) .tag.ok { background: var(--success-bg); color: var(--success); }
+    :where(.qa-original) .tag.div { background: var(--warn-bg); color: var(--warn); }
+    :where(.qa-original) .tag.err { background: var(--danger-bg); color: var(--danger); }
+    :where(.qa-original) .tag.med { background: var(--media-bg); color: var(--media); }
+    :where(.qa-original) .tag.new { background: var(--blue-light); color: var(--blue); }
+    :where(.qa-original) .tag.info { background: var(--blue-light); color: var(--blue); }
+    :where(.qa-original) .tag.pend { background: #f0f0f0; color: var(--text-3); }
+    /* Paleta de cores por etapa de origem — coluna "Recebe cópia de" do QA do fluxo */
+    :where(.qa-original) .tag.origem-0 { background: #f1e7fb; color: #7c3aed; }
+    :where(.qa-original) .tag.origem-1 { background: #e0f7f5; color: #0d9488; }
+    :where(.qa-original) .tag.origem-2 { background: #ffede0; color: #c2620f; }
+    :where(.qa-original) .tag.origem-3 { background: #fdecf5; color: #be185d; }
+    :where(.qa-original) .tag.origem-4 { background: #e9ecfc; color: #4338ca; }
+    :where(.qa-original) .tag.origem-5 { background: #e0f6fb; color: #0e7490; }
+    :where(.qa-original) .qa-col-origem .tag { font-size: .6rem; padding: 1px 6px; margin: 1px 3px 1px 0; }
+
+    :where(.qa-original) .empty { text-align: center; padding: 32px; color: var(--text-3); font-size: .85rem; }
+    :where(.qa-original) .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; }
+
+    /* ── CASCATA DE SERVIÇOS ── lista compacta e empilhada à esquerda,
+       detalhe (diferenças/snapshot) abrindo inline à direita — substitui a
+       antiga tabela + modal de diferenças por um mestre-detalhe só de
+       rolagem própria em cada coluna; o acento marca o card selecionado
+       (regra de "item ativo" da identidade: texto no acento + barra lateral),
+       sem sombra extra nem barra de cor rotativa (isso é só para grades de
+       destinos equivalentes, .card-nav — aqui é seleção, não navegação). */
+    :where(.qa-original) .svc-cascade { display: flex; gap: 16px; align-items: flex-start; }
+    :where(.qa-original) .svc-list {
+      flex: 0 0 300px; display: flex; flex-direction: column; gap: 8px;
+      max-height: 640px; overflow-y: auto; padding-right: 2px;
+    }
+    :where(.qa-original) .svc-card {
+      border: 1px solid var(--border); border-left: 3px solid transparent;
+      border-radius: var(--radius); padding: 10px 12px; cursor: pointer; background: var(--surface);
+    }
+    :where(.qa-original) .svc-card:hover { border-color: var(--border-2); }
+    /* Sem tingimento de fundo: --text-3/--warn sobre --acento-light caem
+       abaixo de 4,5:1 (apontado em revisão de UX) — a barra lateral +
+       texto no acento já marcam a seleção sem piorar o contraste do resto
+       do card. */
+    :where(.qa-original) .svc-card.on { border-left-color: var(--acento); }
+    :where(.qa-original) .svc-card-nome { font-weight: 700; font-size: .84rem; color: var(--text); }
+    :where(.qa-original) .svc-card.on .svc-card-nome { color: var(--acento-acao); }
+    :where(.qa-original) .svc-card-meta { font-size: .72rem; color: var(--text-3); margin-top: 2px; }
+    :where(.qa-original) .svc-card-foot { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    :where(.qa-original) .svc-card-foot .spacer { flex: 1; }
+    :where(.qa-original) .svc-card-foot .btn-icon-s {
+      background: none; border: 1px solid var(--border-2); border-radius: 6px;
+      padding: 3px 7px; font-size: .72rem; color: var(--text-2); cursor: pointer;
+    }
+    :where(.qa-original) .svc-card-foot .btn-icon-s:hover { border-color: var(--blue); color: var(--blue); }
+    :where(.qa-original) .svc-card-foot .btn-icon-s.danger:hover { border-color: var(--danger); color: var(--danger); }
+    :where(.qa-original) .svc-detail {
+      flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 18px; background: var(--surface); max-height: 640px; overflow-y: auto;
+    }
+    :where(.qa-original) .svc-detail-head {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    :where(.qa-original) .svc-detail-head .panel-title { flex: 1; }
+    @media (max-width: 860px) {
+      :where(.qa-original) .svc-cascade { flex-direction: column; }
+      :where(.qa-original) .svc-list { flex: none; width: 100%; max-height: 320px; }
+      :where(.qa-original) .svc-detail { width: 100%; }
+    }
+
+    /* ── HOME DA AUDITORIA ── cascata de cards à esquerda (uma por
+       seção: Serviços Monitorados, QA do fluxo, Comparador, Cópias de
+       campo, OS pai/filha, Catálogo), tela da seção escolhida abrindo à
+       direita — troca a rolagem por um painel empilhado por um
+       mestre-detalhe, no mesmo padrão já usado dentro de "Serviços
+       Monitorados". Mesma regra de identidade: acento só no item ativo
+       (barra lateral + texto), sem fundo tingido nem .card-nav (isso é
+       seleção de seção, não uma grade de destinos equivalentes). */
+    :where(.qa-original) .home-layout { display: flex; gap: 16px; align-items: flex-start; }
+    :where(.qa-original) .home-nav { flex: 0 0 280px; display: flex; flex-direction: column; gap: 8px; }
+    :where(.qa-original) .home-nav-card {
+      border: 1px solid var(--border); border-left: 3px solid transparent;
+      border-radius: var(--radius); padding: 11px 13px; cursor: pointer;
+      background: var(--surface); display: flex; align-items: center; gap: 11px;
+    }
+    :where(.qa-original) .home-nav-card:hover { border-color: var(--border-2); }
+    :where(.qa-original) .home-nav-card.on { border-left-color: var(--acento); }
+    :where(.qa-original) .home-nav-card.on .home-nav-title { color: var(--acento-acao); }
+    :where(.qa-original) .home-nav-icon {
+      width: 32px; height: 32px; border-radius: 50%; flex: 0 0 32px;
+      display: grid; place-items: center; font-size: .9rem;
+      background: #e5f3f5; color: var(--acento-acao);
+    }
+    :where(.qa-original) .home-nav-title { font-weight: 700; font-size: .83rem; }
+    :where(.qa-original) .home-nav-sub { font-size: .72rem; color: var(--text-3); margin-top: 1px; }
+    :where(.qa-original) .home-screen { flex: 1; min-width: 0; }
+    :where(.qa-original) .home-pane { display: none; }
+    :where(.qa-original) .home-pane.on { display: block; }
+    @media (max-width: 860px) {
+      :where(.qa-original) .home-layout { flex-direction: column; }
+      :where(.qa-original) .home-nav { flex-direction: row; flex-wrap: wrap; width: 100%; flex-basis: auto; }
+      :where(.qa-original) .home-nav-card { flex: 1 1 220px; }
+    }
+
+    /* ── MODAL ──────────────────────────────────────────────── */
+    :where(.qa-original) .modal {
+      display: none; position: fixed; inset: 0; background: #000000aa;
+      z-index: 50; padding: 40px 16px; overflow-y: auto;
+    }
+    :where(.qa-original) .modal.on { display: block; }
+    :where(.qa-original) .modal-card {
+      background: var(--surface); border-radius: 12px; max-width: 760px; margin: 0 auto;
+      box-shadow: 0 8px 40px #0004;
+    }
+    /* modal em tela inteira (QA do fluxo): ocupa a janela toda e o corpo
+       rola sozinho entre cabeçalho e rodapé fixos */
+    :where(.qa-original) .modal.modal-full { padding: 0; overflow: hidden; }
+    :where(.qa-original) .modal-full .modal-card {
+      max-width: none; width: 100vw; height: 100vh; margin: 0;
+      border-radius: 0; display: flex; flex-direction: column;
+    }
+    :where(.qa-original) .modal-full .modal-body { max-height: none; flex: 1; min-height: 0; }
+    :where(.qa-original) .modal-head {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    :where(.qa-original) .modal-head .panel-title { flex: 1; }
+    :where(.qa-original) .modal-body { padding: 20px; max-height: 62vh; overflow-y: auto; }
+    :where(.qa-original) .modal-foot {
+      padding: 14px 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; gap: 8px;
+    }
+    :where(.qa-original) .x-btn { background: none; border: none; font-size: 1.3rem; color: var(--text-3); cursor: pointer; line-height: 1; }
+
+    /* Modal "Corrigir estruturas": um card por etapa, com as 3 coleções
+       (Administração / Execução / Acompanhamento) em listas de marcação. */
+    :where(.qa-original) .qa-es-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+    :where(.qa-original) .qa-es-card-hd { font-weight: 600; font-size: .85rem; margin-bottom: 10px; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+    :where(.qa-original) .qa-es-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 640px) { :where(.qa-original) .qa-es-cols { grid-template-columns: 1fr; } }
+    :where(.qa-original) .qa-es-grp { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 5px; color: var(--text-3); }
+    :where(.qa-original) .qa-es-grp.falta { color: var(--danger); }
+    :where(.qa-original) .qa-es-lista { border: 1px solid var(--border); border-radius: 6px; max-height: 170px; overflow-y: auto; padding: 4px; }
+    :where(.qa-original) .qa-es-lista label { display: flex; align-items: center; gap: 6px; padding: 4px 6px; font-size: .78rem; border-radius: 4px; cursor: pointer; }
+    :where(.qa-original) .qa-es-lista label:hover { background: var(--surface-2); }
+    :where(.qa-original) .qa-es-vazio { font-size: .75rem; color: var(--text-3); padding: 6px; }
+
+    /* Modal "Corrigir ações": um card por ação da etapa, com destino e condições. */
+    :where(.qa-original) .qa-ac-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+    :where(.qa-original) .qa-ac-hd { font-weight: 600; font-size: .85rem; color: var(--navy); display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    :where(.qa-original) .qa-ac-sub { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin: 8px 0 5px; color: var(--text-3); }
+    :where(.qa-original) .qa-ac-dest { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 2px; border: 1px solid var(--border); border-radius: 6px; padding: 5px; max-height: 150px; overflow-y: auto; }
+    :where(.qa-original) .qa-ac-dest label { display: flex; align-items: center; gap: 6px; padding: 4px 6px; font-size: .78rem; border-radius: 4px; cursor: pointer; }
+    :where(.qa-original) .qa-ac-dest label:hover { background: var(--surface-2); }
+    :where(.qa-original) .qa-ac-regra { display: flex; align-items: center; gap: 6px; padding: 4px 8px; font-size: .78rem; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 4px; }
+    :where(.qa-original) .qa-ac-regra .sec { color: var(--text-3); font-size: .7rem; }
+    :where(.qa-original) .qa-ac-form { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+    :where(.qa-original) .qa-ac-form select, :where(.qa-original) .qa-ac-form input { padding: 5px 8px; font-size: .78rem; border: 1px solid var(--border); border-radius: 6px; }
+    :where(.qa-original) .qa-ac-or { text-align: center; font-size: .7rem; font-weight: 700; color: var(--warn); margin: 4px 0; }
+
+    :where(.qa-original) .list-item {
+      padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px;
+      margin-bottom: 6px; cursor: pointer; display: flex; align-items: center; gap: 10px;
+    }
+    :where(.qa-original) .list-item:hover { border-color: var(--blue); background: var(--blue-light); }
+    :where(.qa-original) .list-item.sel { border-color: var(--blue); background: var(--blue-light); }
+
+    :where(.qa-original) .chk-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px;
+    }
+    :where(.qa-original) .chk-list { display: flex; flex-direction: column; gap: 2px; }
+    :where(.qa-original) .chk {
+      display: flex; align-items: center; gap: 7px; padding: 5px 8px;
+      border-radius: 5px; font-size: .8rem; cursor: pointer;
+    }
+    :where(.qa-original) .chk:hover { background: var(--surface-2); }
+    :where(.qa-original) .chk-list .chk { width: 100%; }
+    :where(.qa-original) .chk-list .chk span { flex: 1; white-space: normal; word-break: break-word; }
+
+    /* diferenças */
+    :where(.qa-original) .diff-grp { margin-bottom: 16px; }
+    :where(.qa-original) .diff-grp h4 { font-size: .82rem; color: var(--navy); margin-bottom: 6px; }
+    :where(.qa-original) .diff-row {
+      display: flex; gap: 8px; padding: 6px 8px; border-top: 1px solid var(--border);
+      font-size: .78rem; align-items: baseline;
+    }
+    :where(.qa-original) .diff-sym { font-weight: 700; width: 12px; flex: none; }
+    :where(.qa-original) .diff-sym.add { color: var(--success); }
+    :where(.qa-original) .diff-sym.rem { color: var(--danger); }
+    :where(.qa-original) .diff-sym.chg { color: var(--warn); }
+    :where(.qa-original) .diff-etapa { color: var(--text-3); flex: none; min-width: 110px; }
+    :where(.qa-original) .diff-path { flex: 1; word-break: break-all; }
+    :where(.qa-original) .diff-val { color: var(--text-2); }
+    :where(.qa-original) .diff-val .a { color: var(--danger); }
+    :where(.qa-original) .diff-val .b { color: var(--success); }
+
+    /* abas do detalhe (Diferenças | Snapshot atual) */
+    :where(.qa-original) .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    :where(.qa-original) .tab {
+      padding: 8px 12px; font-size: .82rem; font-weight: 600; cursor: pointer;
+      color: var(--text-3); background: none; border: none; border-bottom: 2px solid transparent;
+    }
+    :where(.qa-original) .tab:hover { color: var(--navy); }
+    :where(.qa-original) .tab.on { color: var(--blue); border-bottom-color: var(--blue); }
+
+    /* snapshot atual */
+    :where(.qa-original) .snap-et { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; }
+    :where(.qa-original) .snap-et > summary {
+      padding: 10px 12px; cursor: pointer; font-size: .84rem; font-weight: 600;
+      display: flex; align-items: baseline; gap: 8px; list-style: none;
+    }
+    :where(.qa-original) .snap-et > summary::-webkit-details-marker { display: none; }
+    :where(.qa-original) .snap-et > summary::before { content: '▸'; color: var(--text-3); font-weight: 400; }
+    :where(.qa-original) .snap-et[open] > summary::before { content: '▾'; }
+    :where(.qa-original) .snap-et > summary:hover { background: var(--surface-2); }
+    :where(.qa-original) .snap-in { padding: 0 12px 12px; }
+    :where(.qa-original) .snap-sec { margin-bottom: 14px; }
+    :where(.qa-original) .snap-sec h5 {
+      font-size: .72rem; text-transform: uppercase; letter-spacing: .4px;
+      color: var(--text-3); margin-bottom: 6px;
+    }
+    :where(.qa-original) .snap-vazio { font-size: .78rem; color: var(--text-3); }
+    :where(.qa-original) .snap-box { border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; margin-bottom: 6px; }
+    :where(.qa-original) .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    :where(.qa-original) .chip {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px;
+      padding: 3px 8px; font-size: .75rem;
+    }
+    :where(.qa-original) .chip b { color: var(--text-3); font-weight: 400; }
+    /* QA do fluxo */
+    :where(.qa-original) .qa-card {
+      border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; border-left: 4px solid var(--border);
+      font-size: .82rem; line-height: 1.55; background: var(--surface-2);
+    }
+    :where(.qa-original) .qa-card.err { background: var(--danger-bg); border-left-color: var(--danger); }
+    :where(.qa-original) .qa-card.warn { background: var(--warn-bg); border-left-color: var(--warn); }
+
+    :where(.qa-original) .qa-tbl-wrap { overflow-x: auto; margin-bottom: 8px; }
+    /* Cabeçalho nunca quebra linha — se faltar espaço, o .qa-tbl-wrap rola na horizontal. */
+    :where(.qa-original) .qa-tbl th { white-space: nowrap; font-size: .64rem; padding: 5px 7px; }
+    :where(.qa-original) .qa-tbl td { white-space: normal; word-break: break-word; font-size: .72rem; padding: 5px 7px; }
+    :where(.qa-original) .qa-tbl tbody tr:nth-child(even) td { background: var(--surface-2); }
+    /* "Cartas x Catálogo x Fluxo": linha inteira de SERVIÇO SEM CARTA — mesmo
+       caso já contado no sumário ("Serviços sem carta"). Vem DEPOIS da regra
+       de zebra acima (mesma especificidade — .qa-tbl + tbody + tr + td — e no
+       CSS, entre regras empatadas, quem vem depois vence) para pintar por
+       cima também nas linhas pares. Decisão de prioridade visual: célula com
+       badge verde/vermelho (Tarefa A, classe .tag) fica por cima porque o
+       badge tem fundo PRÓPRIO e opaco — o amarelo aparece no restante da
+       linha, nunca por baixo do badge. */
+    :where(.qa-original) .qa-tbl tbody tr.ccf-sem-carta td { background: var(--warn-bg); }
+    /* Identificadores, pílulas e links não quebram no meio da palavra — cada um
+       vira uma unidade inteira que quebra de linha por inteiro, não truncada. */
+    :where(.qa-original) .qa-tbl .mono, :where(.qa-original) .qa-tbl .tag, :where(.qa-original) .qa-tbl .qa-link { white-space: nowrap; }
+    /* "Cartas x Catálogo x Fluxo": linha de origem do dado, acima do cabeçalho
+       de colunas — deixa claro de onde cada campo vem (Carta/Catálogo/Fluxo)
+       sem repetir a origem em cada célula. Cor de texto (--muted) para não
+       competir com o cabeçalho de coluna, que continua a referência principal. */
+    :where(.qa-original) .qa-tbl th.ccf-origem { text-align: center; font-weight: 600; color: var(--muted); background: var(--surface-2); }
+    /* Barra de rolagem horizontal espelhada acima da tabela: fica fora do
+       corpo que rola na vertical, então continua à mão sem descer até o fim. */
+    :where(.qa-original) .ccf-scroll-topo { overflow-x: auto; overflow-y: hidden; margin: 6px 20px 0; height: 16px; }
+    :where(.qa-original) .ccf-scroll-topo > div { height: 1px; }
+    :where(.qa-original) .ccf-regra { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+    :where(.qa-original) .ccf-regra-head { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    :where(.qa-original) .ccf-cond { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
+    :where(.qa-original) .ccf-cond select, :where(.qa-original) .ccf-cond input, :where(.qa-original) .ccf-regra-head input {
+      padding: 6px 9px; font-size: .8rem; border: 1px solid var(--border); border-radius: 6px;
+    }
+    :where(.qa-original) .ccf-cond .ccf-e { font-size: .72rem; color: var(--text-3); width: 22px; text-align: right; }
+
+    :where(.qa-original) .qa-sec-head {
+      font-size: .7rem; text-transform: uppercase; letter-spacing: .4px; font-weight: 700;
+      padding: 4px 10px; border-radius: 5px; margin: 0 0 8px; display: inline-block;
+    }
+    :where(.qa-original) .qa-sec-head.dados { background: var(--blue-light); color: var(--blue); }
+    :where(.qa-original) .qa-sec-head.integ { background: var(--warn-bg); color: var(--warn); }
+    :where(.qa-original) .qa-sec-head.acoes { background: var(--success-bg); color: var(--success); }
+    :where(.qa-original) .qa-et-card { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+    :where(.qa-original) .qa-et-head { font-size: .95rem; font-weight: 700; margin-bottom: 12px; }
+    :where(.qa-original) .qa-et-head .sub { color: var(--text-3); font-weight: 400; font-size: .8rem; display: block; margin-top: 2px; }
+    :where(.qa-original) .qa-link { color: var(--blue); text-decoration: underline; cursor: pointer; }
+
+    /* Bloco de estruturas / alertas / eventos no cabeçalho da etapa */
+    :where(.qa-original) .qa-et-meta { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+    :where(.qa-original) .qa-estr-linha { font-size: .76rem; line-height: 1.7; }
+    :where(.qa-original) .qa-estr-lbl { color: var(--text-3); font-weight: 600; margin-right: 4px; }
+    /* Acordeão do resumo de cópias de campo */
+    :where(.qa-original) .qa-acc { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; overflow: hidden; }
+    :where(.qa-original) .qa-acc > summary { cursor: pointer; padding: 8px 12px; font-size: .8rem; font-weight: 600; background: var(--surface-2); list-style: none; }
+    :where(.qa-original) .qa-acc > summary::-webkit-details-marker { display: none; }
+    :where(.qa-original) .qa-acc > summary::before { content: '▸'; display: inline-block; margin-right: 6px; color: var(--text-3); }
+    :where(.qa-original) .qa-acc[open] > summary::before { content: '▾'; }
+    :where(.qa-original) .qa-acc-count { color: var(--warn); font-weight: 600; margin-left: 6px; }
+    :where(.qa-original) .qa-acc-body { padding: 8px 12px; }
+    /* Seções de topo do relatório de QA — mesmo acordeão, rótulo um pouco maior. */
+    :where(.qa-original) .qa-acc.qa-top { margin-bottom: 12px; }
+    :where(.qa-original) .qa-acc.qa-top > summary { font-size: .9rem; padding: 10px 12px; }
+    :where(.qa-original) .qa-acc.qa-et-acc > summary { font-size: .86rem; }
+    :where(.qa-original) .qa-acc > summary .tag, :where(.qa-original) .qa-acc > summary .qa-link { margin-left: 6px; }
+    :where(.qa-original) .qa-acc-dest { padding: 4px 0; font-size: .76rem; }
+    :where(.qa-original) .qa-acc-arrow { color: var(--text-3); font-weight: 600; margin-right: 6px; }
+    /* Colunas estreitas no dicionário de dados — largura suficiente para não
+       truncar campo/legenda; conteúdo mono/pílula quebra por unidade inteira. */
+    :where(.qa-original) .qa-tbl th.qa-col-legenda, :where(.qa-original) .qa-tbl td.qa-col-legenda { min-width: 160px; max-width: 240px; }
+    :where(.qa-original) .qa-tbl th.qa-col-origem, :where(.qa-original) .qa-tbl td.qa-col-origem { min-width: 170px; max-width: 260px; }
+    /* Filtros da Tabela de Rastreio de Falhas */
+    :where(.qa-original) .qa-rastreio-chip {
+      font-size: .74rem; font-weight: 600; padding: 4px 12px; border-radius: 20px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-2); cursor: pointer;
+    }
+    :where(.qa-original) .qa-rastreio-chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+    /* Nota explicativa (como uma checagem é validada) */
+    :where(.qa-original) .qa-nota { font-size: .74rem; color: var(--text-3); line-height: 1.5; margin-bottom: 8px;
+      padding: 8px 10px; background: var(--surface-2); border-radius: 6px; }
+
+    /* Relatório de QA na tela — fonte reduzida, escopada em #qaBody para não
+       afetar as outras telas/modais que reaproveitam td/th e as classes .qa-*. */
+    :where(.qa-original) #qaBody { font-size: .82rem; }
+    :where(.qa-original) #qaBody td { padding: 5px 7px; font-size: .76rem; }
+    :where(.qa-original) #qaBody th { padding: 5px 7px; }
+    :where(.qa-original) #qaBody .qa-card { padding: 7px 10px; margin-bottom: 6px; font-size: .78rem; line-height: 1.45; }
+    :where(.qa-original) #qaBody .qa-et-card { padding: 10px 12px; margin-bottom: 10px; }
+    :where(.qa-original) #qaBody .qa-et-head { font-size: .86rem; margin-bottom: 9px; }
+    :where(.qa-original) #qaBody .qa-et-head .sub { font-size: .74rem; }
+    :where(.qa-original) #qaBody h3 { font-size: .84rem; }
+    :where(.qa-original) #qaBody h4 { font-size: .78rem; }
+
+    :where(.qa-original) pre.json {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px;
+      padding: 10px; font-size: .72rem; margin-top: 6px;
+      max-height: 340px; overflow: auto;
+    }
+
+    :where(.qa-original) .overlay {
+      display: none; position: fixed; inset: 0; background: #000000cc; z-index: 90;
+      place-items: center; color: #fff; font-size: .9rem;
+    }
+    :where(.qa-original) .overlay.on { display: grid; }
+    :where(.qa-original) .ov-box { text-align: center; }
+    :where(.qa-original) .ov-spin {
+      width: 30px; height: 30px; border: 3px solid #ffffff33; border-top-color: #fff;
+      border-radius: 50%; animation: spin .8s linear infinite; margin: 0 auto 12px;
+    }
+
+    :where(.qa-original) .hint { font-size: .78rem; color: var(--text-3); margin-top: 6px; }
+    :where(.qa-original) .banner {
+      display: none; padding: 10px 14px; border-radius: 6px; font-size: .82rem;
+      background: var(--warn-bg); border: 1px solid #f0d9a8; color: var(--warn);
+      margin-bottom: 16px;
+    }
+    :where(.qa-original) .banner.on { display: block; }
+
+    /* ── RODAPÉ (padrão SIGA) ───────────────────────────────── */
+    :where(.qa-original) .site-footer {
+      padding: 14px 24px; text-align: center; font-size: 12px;
+      color: #969696; border-top: 1px solid var(--border); background: var(--surface);
+    }
+  
+/* Menu lateral do ACTO AI (/siga-menu.js) fica fora da tela de login. */
+:where(.qa-original) body.login-active .siga-menu, :where(.qa-original) body.login-active .siga-menu-toggle, :where(.qa-original) body.login-active .siga-menu-veu { display: none; }
+:where(.qa-original) body.login-active, :where(.qa-original) body.login-active.siga-menu-mini { padding-left: 0; }
+
+:where(.qa-original) html, .qa-original { padding: 0; margin: 0; } :where(.qa-original) iframe { width: 100%; height: 100%; border: 0;}  
+:where(.qa-original) html, .qa-original { padding: 0; margin: 0; } :where(.qa-original) iframe { width: 100%; height: 100%; border: 0;}  
+:where(.qa-original) html, .qa-original { padding: 0; margin: 0; } :where(.qa-original) iframe { width: 100%; height: 100%; border: 0;}  
+
+          .qa-original{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#222529;padding:24px;font-size:13px}
+          :where(.qa-original) table{width:100%;border-collapse:collapse;margin-top:4px}
+          :where(.qa-original) th{text-align:left;font-size:.72rem;text-transform:uppercase;color:#999;padding:6px 8px;border-bottom:1px solid #e2e2e2}
+          :where(.qa-original) td{padding:6px 8px;border-bottom:1px solid #e2e2e2;font-size:.82rem}
+          :where(.qa-original) .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+          :where(.qa-original) .tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.7rem;font-weight:600}
+          :where(.qa-original) .tag.ok{background:#f0f7f0;color:#2d7a2d} :where(.qa-original) .tag.div{background:#fff8e6;color:#b7791f} :where(.qa-original) .tag.err{background:#fff0f0;color:#c0392b}
+          :where(.qa-original) .snap-box{border:1px solid #e2e2e2;border-radius:6px;padding:8px 10px;margin-bottom:10px;break-inside:avoid}
+          :where(.qa-original) .snap-vazio{color:#999;font-size:.8rem}
+          :where(.qa-original) h1{font-size:1.1rem;margin-bottom:14px}
+        

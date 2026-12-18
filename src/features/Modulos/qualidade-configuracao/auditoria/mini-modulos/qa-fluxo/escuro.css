@@ -1,0 +1,13 @@
+/* MODO ESCURO · QA do fluxo do serviço */
+.app[data-tema="escuro"] .aud-qa-intro { border-color: rgba(47, 224, 139, .28); background: linear-gradient(100deg, rgba(47, 224, 139, .1), var(--t-superficie)); }
+.app[data-tema="escuro"] .aud-qa-intro-icone { background: linear-gradient(145deg, #1fbf83, #0b7a50); box-shadow: 0 8px 18px rgba(0, 0, 0, .4); }
+.app[data-tema="escuro"] .aud-qa-verificacao { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-qa-verificacao-icone { color: var(--t-verde); background: rgba(47, 224, 139, .14); }
+.app[data-tema="escuro"] .aud-qa-busca { border-color: var(--t-borda-forte); color: var(--t-texto-3); background: #050d1b; }
+.app[data-tema="escuro"] .aud-qa-busca:focus-within { border-color: var(--t-azul); background: #071225; outline-color: rgba(59, 140, 255, .3); }
+.app[data-tema="escuro"] .aud-qa-busca input { color: var(--t-texto); color-scheme: dark; }
+.app[data-tema="escuro"] .aud-qa-item { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-qa-item:hover { border-color: #2f6db5; background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .aud-qa-item--marcado { border-color: var(--t-verde); background: rgba(47, 224, 139, .1); }
+.app[data-tema="escuro"] .aud-qa-item-etapas { color: var(--t-texto-2); background: rgba(150, 175, 205, .14); }
+.app[data-tema="escuro"] .aud-qa-contador--ativo { color: var(--t-verde); }

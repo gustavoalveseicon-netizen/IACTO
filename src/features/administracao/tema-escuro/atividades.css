@@ -1,0 +1,8 @@
+/* MODO ESCURO · Administração, seção Atividades recentes. */
+.app[data-tema="escuro"] .adm-atividade:hover { background: rgba(34, 200, 255, .05); }
+.app[data-tema="escuro"] .adm-atividade::before { background: var(--t-borda); }
+.app[data-tema="escuro"] .adm-atividade-icone--info, .app[data-tema="escuro"] .adm-atividade-icone--neutro { --cor: #6aa8ff; --fundo: rgba(59, 140, 255, .16); }
+.app[data-tema="escuro"] .adm-atividade-icone--roxo { --cor: #c493ff; --fundo: rgba(180, 107, 255, .16); }
+.app[data-tema="escuro"] .adm-atividade-icone--aviso { --cor: #ffb23a; --fundo: rgba(255, 178, 58, .15); }
+.app[data-tema="escuro"] .adm-atividade-icone--ok { --cor: #2fe08b; --fundo: rgba(47, 224, 139, .14); }
+.app[data-tema="escuro"] .adm-atividade--falha .adm-atividade-icone { --cor: #ff7a6e; --fundo: rgba(255, 92, 80, .16); }

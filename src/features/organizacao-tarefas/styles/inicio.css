@@ -1,19 +1,37 @@
 /* ORGANIZAÇÃO DE TAREFAS · tela inicial: apresentação, lista de quadros, painéis de resumo e janela "Criar quadro". */
 
-/* Apresentação */
-.ot-apres { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 24px; border: 1px solid #cfe2f6; border-radius: 16px; background: linear-gradient(120deg, #eef6ff 0%, #dcecff 55%, #cfe4ff 100%); overflow: hidden; }
-.ot-apres-texto { display: grid; flex: 1 1 auto; gap: 10px; min-width: 0; }
-.ot-apres-topo { display: flex; align-items: center; gap: 12px; }
-.ot-apres-icone { display: inline-grid; width: 46px; height: 46px; flex: 0 0 auto; place-items: center; border-radius: 13px; color: #fff; background: linear-gradient(160deg, #2a86ff, var(--ot-azul-escuro)); box-shadow: 0 6px 14px rgba(11, 102, 230, .28); }
-.ot-apres h1 { margin: 0 0 2px; color: #0b2f63; font-size: 22px; line-height: 1.2; }
-.ot-apres-topo p { margin: 0; color: var(--ot-texto-2); font-size: 13.5px; line-height: 1.45; }
-.ot-apres-lista { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 5px 26px; margin: 0; padding: 0; list-style: none; color: #1f3a57; font-size: 12.5px; font-weight: 600; }
-.ot-apres-lista li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
-.ot-apres-check { display: inline-grid; width: 17px; height: 17px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: #fff; background: #2fb36d; }
-.ot-apres-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
-.ot-apres-contorno { border-color: var(--ot-azul); color: var(--ot-azul-escuro); background: rgba(255, 255, 255, .7); }
-.ot-apres-contorno:hover:not(:disabled) { background: #fff; }
-.ot-apres-ilustracao { flex: 0 1 330px; width: 330px; max-width: 34%; height: auto; max-height: 168px; }
+/* Apresentação (faixa de destaque) */
+.ot-hero { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 30px; border: 1px solid #cfe2f6; border-radius: 22px; background: linear-gradient(120deg, #f4f9ff 0%, #e6f1ff 55%, #dbeaff 100%); box-shadow: 0 10px 28px rgba(28, 70, 130, .1); overflow: hidden; }
+.ot-hero-lateral { position: relative; z-index: 1; flex: 0 0 min(360px, 38%); min-width: 0; }
+.ot-hero-lateral .ot-painel { height: 100%; }
+.ot-hero-onda { position: absolute; z-index: 0; pointer-events: none; }
+.ot-hero-onda--topo { top: 0; right: 0; width: 34%; height: 46%; }
+.ot-hero-onda--base { bottom: 0; left: 0; width: 22%; height: 34%; }
+.ot-hero-texto { position: relative; z-index: 1; display: grid; flex: 1 1 auto; gap: 18px; min-width: 0; }
+.ot-hero-topo { display: flex; align-items: center; gap: 16px; }
+.ot-hero-icone { display: inline-grid; width: 64px; height: 64px; flex: 0 0 auto; place-items: center; border-radius: 18px; color: #fff; background: linear-gradient(160deg, #2a86ff, #0b4fc4); box-shadow: 0 10px 20px rgba(11, 102, 230, .32); }
+.ot-hero-divisor { width: 1px; align-self: stretch; background: #c9dbef; }
+.ot-hero h1 { margin: 0 0 4px; color: #0b2f63; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -.02em; }
+.ot-hero-topo p { max-width: 520px; margin: 0; color: var(--ot-texto-2); font-size: 15px; line-height: 1.5; }
+.ot-hero-acoes { display: flex; flex-wrap: wrap; gap: 14px; }
+.ot-hero-botao { min-height: 48px; padding: 10px 26px; border-radius: 13px; font-size: 16px; font-weight: 800; }
+.ot-hero-botao.ot-btn--primario { box-shadow: 0 10px 20px rgba(11, 102, 230, .34); }
+.ot-hero-contorno { border-color: #c3d5ea; color: #0b2f63; background: #fff; box-shadow: 0 4px 12px rgba(28, 70, 130, .1); }
+.ot-hero-contorno:hover:not(:disabled) { border-color: var(--ot-azul); background: #f4f9ff; }
+
+/* Primeira tela: chat da Ísis no meio e o botão "Saber mais" */
+.ot-quadros-tela { display: grid; gap: 16px; }
+.ot-quadros-topo { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border: 1px solid var(--ot-borda); border-radius: 16px; background: #fff; }
+.ot-quadros-topo > div { flex: 1; min-width: 0; }
+.ot-quadros-topo h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+.ot-isis-inicio { width: min(960px, 100%); height: clamp(300px, calc(100vh - 380px), 420px); margin: 0 auto; }
+.ot-saber-mais { display: flex; justify-content: center; }
+.ot-saber-mais button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; border: 1px solid #c3d5ea; border-radius: 999px; color: #0b2f63; background: #fff; font-size: 13.5px; font-weight: 800; box-shadow: 0 4px 12px rgba(28, 70, 130, .08); }
+.ot-saber-mais button:hover { border-color: var(--ot-azul); background: #f4f9ff; }
+.ot-saber-mais-aviso { display: inline-grid; min-width: 20px; height: 20px; place-items: center; padding: 0 6px; border-radius: 999px; color: #fff; background: #d6402f; font-size: 11px; font-weight: 800; }
+.ot-saber-mais-area { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 18px; scroll-margin-top: 14px; }
+#ot-meus-quadros { scroll-margin-top: 14px; }
+.ot-hero-arte { position: relative; z-index: 1; flex: 0 1 400px; width: 400px; max-width: 38%; height: auto; }
 
 /* Painéis (lista de quadros e resumo) */
 .ot-painel { min-width: 0; padding: 16px 18px; border: 1px solid var(--ot-borda); border-radius: 14px; background: #fff; }
@@ -59,6 +77,47 @@
 .ot-resumo-texto strong { font-size: 13px; }
 .ot-resumo-vazio { padding: 8px 2px; font-size: 13px; }
 
+/* Convites e tarefas atribuídas (faixa logo abaixo da apresentação) */
+.ot-inicio-topo { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 18px; align-items: stretch; }
+.ot-painel--convites, .ot-painel--atribuidas { display: flex; flex-direction: column; gap: 14px; padding: 20px 22px; border-radius: 20px; box-shadow: 0 8px 22px rgba(28, 70, 130, .07); }
+.ot-painel-cabeca { display: flex; align-items: center; gap: 14px; }
+.ot-painel-cabeca h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+.ot-painel-cabeca p { margin: 3px 0 0; color: var(--ot-texto-2); font-size: 13.5px; line-height: 1.45; }
+.ot-painel-icone { display: inline-grid; flex: 0 0 auto; place-items: center; color: #1f78e6; }
+.ot-painel-icone--verde { color: #1f78e6; }
+.ot-convites { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ot-convite { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--ot-borda); border-radius: 14px; background: #fff; }
+.ot-convite-icone { display: inline-grid; width: 46px; height: 46px; flex: 0 0 auto; place-items: center; border-radius: 12px; color: var(--ot-cor-quadro, #2b6fe0); background: #e6f0ff; }
+.ot-convite-divisor { width: 1px; height: 38px; background: var(--ot-borda); }
+.ot-convite-texto { display: grid; flex: 1 1 120px; min-width: 0; gap: 2px; }
+.ot-convite-texto strong { font-size: 15px; overflow-wrap: anywhere; }
+.ot-convite-texto span { color: var(--ot-texto-2); font-size: 12.5px; }
+.ot-convite-selo { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; color: #0b7a50; background: #def6ec; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.ot-convite-acoes { display: flex; flex: 0 0 auto; gap: 8px; margin-left: auto; }
+.ot-btn--aceitar, .ot-btn--recusar { min-height: 40px; padding: 8px 14px; border-radius: 11px; font-size: 13.5px; font-weight: 800; }
+.ot-chip--convite { margin-left: 8px; color: #8a5a00; background: #fff0c9; vertical-align: middle; }
+.ot-btn--aceitar { border-color: #0f9e6b; color: #fff; background: linear-gradient(180deg, #19b57b, #0b8f5f); box-shadow: 0 6px 14px rgba(15, 158, 107, .28); }
+.ot-btn--aceitar:hover:not(:disabled) { background: linear-gradient(180deg, #22c58a, #0f9e6b); }
+.ot-btn--recusar { color: #1f3a57; background: #fff; }
+.ot-btn--recusar svg { color: #d6402f; }
+.ot-btn--recusar:hover:not(:disabled) { border-color: #efc4be; background: #fff7f6; }
+.ot-convites-vazio { display: grid; flex: 1; justify-items: center; align-content: center; gap: 8px; min-height: 120px; padding: 18px; border: 2px dashed #c3d6ea; border-radius: 14px; color: #3c556f; font-size: 14px; }
+.ot-convites-vazio svg { color: #4a6482; }
+.ot-atribuidas-titulo { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 22px; letter-spacing: -.02em; }
+.ot-atribuidas-titulo > svg { flex: 0 0 auto; color: #1f78e6; }
+.ot-contagem-grande { min-width: 36px; height: 36px; border-radius: 14px; font-size: 18px; }
+.ot-atribuidas-vazio { display: grid; flex: 1; justify-items: center; align-content: center; gap: 12px; padding: 12px; border-top: 1px solid #eef3f8; color: #1f3a57; font-size: 16px; text-align: center; }
+.ot-atribuidas-arte { position: relative; display: inline-grid; width: 110px; height: 110px; place-items: center; border-radius: 28px; color: #8fb4e2; background: radial-gradient(circle at 50% 40%, #eaf3ff, #f6faff); }
+.ot-atribuidas-arte > span { position: absolute; right: 8px; bottom: 8px; display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; color: #fff; background: #2fb8a8; box-shadow: 0 4px 10px rgba(47, 184, 168, .4); }
+.ot-painel--atribuidas .ot-resumo-lista { max-height: 220px; }
+.ot-painel--compacto { gap: 8px; padding: 14px 18px; border-radius: 16px; }
+.ot-painel--compacto .ot-atribuidas-titulo { font-size: 17px; }
+.ot-painel--compacto .ot-contagem-grande { min-width: 30px; height: 30px; border-radius: 11px; font-size: 15px; }
+.ot-painel--compacto .ot-atribuidas-vazio { gap: 6px; padding: 4px; font-size: 13px; }
+.ot-painel--compacto .ot-atribuidas-arte { width: 66px; height: 66px; border-radius: 18px; }
+.ot-painel--compacto .ot-atribuidas-arte > span { right: 4px; bottom: 4px; width: 26px; height: 26px; }
+.ot-painel--compacto .ot-resumo-lista { max-height: 130px; }
+
 /* Janela "Criar quadro" */
 .ot-form-quadro { display: grid; gap: 14px; }
 .ot-grupo-campos { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -70,13 +129,18 @@
 .ot-cor:focus-within { outline: 3px solid #8dc2ff; outline-offset: 3px; }
 
 @media (max-width: 1000px) {
-  .ot-apres-lista { grid-template-columns: repeat(2, auto); }
+  .ot-saber-mais-area { grid-template-columns: 1fr; }
+  .ot-convite { flex-wrap: wrap; }
+  .ot-hero { flex-direction: column; align-items: stretch; }
+  .ot-hero-lateral { flex-basis: auto; }
 }
 @media (max-width: 700px) {
-  .ot-apres { padding: 14px 16px; }
-  .ot-apres-ilustracao { display: none; }
-  .ot-apres-lista { grid-template-columns: 1fr; }
-  .ot-apres h1 { font-size: 19px; }
+  .ot-hero { padding: 18px 18px; }
+  .ot-hero-onda { display: none; }
+  .ot-hero-topo { align-items: flex-start; }
+  .ot-hero-icone { width: 52px; height: 52px; }
+  .ot-hero-divisor { display: none; }
+  .ot-hero-botao { flex: 1 1 100%; font-size: 15px; }
   .ot-painel { padding: 14px; }
   .ot-quadros-grade { grid-template-columns: 1fr; }
   .ot-quadro-novo { min-height: 64px; flex-direction: row; }

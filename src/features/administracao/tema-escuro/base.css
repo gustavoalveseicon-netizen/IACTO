@@ -1,0 +1,44 @@
+/* MODO ESCURO · Administração: base (cabeçalho, menu, painéis, tabelas, formulários, botões, selos). Toda regra começa com  .app[data-tema="escuro"]. */
+.app[data-tema="escuro"] .adm {
+  --adm-texto: var(--t-texto); --adm-texto-2: var(--t-texto-2); --adm-texto-3: var(--t-texto-3);
+  --adm-borda: var(--t-borda); --adm-superficie: var(--t-superficie); --adm-superficie-2: var(--t-superficie-2);
+  --adm-sombra: 0 10px 28px rgba(0, 0, 0, .38);
+}
+.app[data-tema="escuro"] .adm-cabeca { border-color: var(--t-borda); background: linear-gradient(110deg, #0a1a30 4%, #0b2342 58%, #0d2f5c 100%); }
+.app[data-tema="escuro"] .adm-cabeca::after { background: radial-gradient(circle, rgba(34, 200, 255, .2), transparent 68%); }
+.app[data-tema="escuro"] .adm-cabeca .eyebrow { color: var(--t-ciano); }
+.app[data-tema="escuro"] .adm-menu-item:hover { color: var(--t-ciano); background: rgba(34, 200, 255, .09); }
+.app[data-tema="escuro"] .adm-menu-item--ativo, .app[data-tema="escuro"] .adm-menu-item--ativo:hover { color: #fff; background: linear-gradient(110deg, #0a8fe0, #1668f5); box-shadow: 0 8px 18px rgba(20, 110, 240, .35); }
+.app[data-tema="escuro"] .adm-menu-contagem { color: var(--t-ciano); background: rgba(34, 200, 255, .14); }
+.app[data-tema="escuro"] .adm-menu-item--ativo .adm-menu-contagem { color: #fff; background: rgba(255, 255, 255, .22); }
+.app[data-tema="escuro"] .adm-painel-icone { color: var(--t-ciano); background: rgba(34, 200, 255, .12); }
+
+.app[data-tema="escuro"] .adm-indicador--azul { --cor: #6aa8ff; --fundo: rgba(59, 140, 255, .16); }
+.app[data-tema="escuro"] .adm-indicador--verde { --cor: #2fe08b; --fundo: rgba(47, 224, 139, .14); }
+.app[data-tema="escuro"] .adm-indicador--laranja { --cor: #ffb23a; --fundo: rgba(255, 178, 58, .15); }
+.app[data-tema="escuro"] .adm-indicador--roxo { --cor: #c493ff; --fundo: rgba(180, 107, 255, .16); }
+.app[data-tema="escuro"] .adm-indicador--rosa { --cor: #ff7aa9; --fundo: rgba(255, 92, 154, .15); }
+
+.app[data-tema="escuro"] .adm-selo--ok { color: #6df0b2; background: rgba(47, 224, 139, .15); }
+.app[data-tema="escuro"] .adm-selo--aviso { color: #ffcf7a; background: rgba(255, 178, 58, .16); }
+.app[data-tema="escuro"] .adm-selo--erro { color: #ff9b91; background: rgba(255, 92, 80, .17); }
+.app[data-tema="escuro"] .adm-selo--info { color: #8fc0ff; background: rgba(59, 140, 255, .18); }
+.app[data-tema="escuro"] .adm-selo--roxo { color: #d2adff; background: rgba(180, 107, 255, .18); }
+.app[data-tema="escuro"] .adm-selo--neutro { color: var(--t-texto-2); background: rgba(150, 175, 205, .14); }
+
+.app[data-tema="escuro"] .adm-btn { border-color: var(--t-borda-forte); color: var(--t-texto-2); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .adm-btn:hover { border-color: #2f6db5; color: #fff; background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .adm-btn--primario, .app[data-tema="escuro"] .adm-btn--primario:hover { border-color: transparent; color: #fff; background: linear-gradient(110deg, #0a8fe0, #1668f5); box-shadow: 0 8px 18px rgba(20, 110, 240, .35); }
+.app[data-tema="escuro"] .adm-btn--perigo { color: #ff9b91; }
+.app[data-tema="escuro"] .adm-btn--perigo:hover { border-color: #8a3a34; color: #ffb5ad; background: rgba(255, 92, 80, .12); }
+
+.app[data-tema="escuro"] .adm-tabela td { border-bottom-color: #10284a; }
+.app[data-tema="escuro"] .adm-tabela tbody tr:hover { background: rgba(34, 200, 255, .05); }
+.app[data-tema="escuro"] .adm-chip { color: #9cc4ff; background: rgba(59, 140, 255, .16); }
+
+.app[data-tema="escuro"] .adm-campo input, .app[data-tema="escuro"] .adm-campo select, .app[data-tema="escuro"] .adm-campo textarea, .app[data-tema="escuro"] .adm-busca input { border-color: var(--t-borda-forte); color: var(--t-texto); background: #050d1b; color-scheme: dark; }
+.app[data-tema="escuro"] .adm-campo input:focus, .app[data-tema="escuro"] .adm-campo select:focus, .app[data-tema="escuro"] .adm-campo textarea:focus, .app[data-tema="escuro"] .adm-busca input:focus { border-color: var(--t-azul); background: #071225; outline-color: rgba(59, 140, 255, .3); }
+.app[data-tema="escuro"] .adm-filtro--ativo { color: #fff; background: #1668f5; box-shadow: none; }
+.app[data-tema="escuro"] .adm-interruptor { background: #2a4366; }
+.app[data-tema="escuro"] .adm-interruptor--ligado { background: linear-gradient(110deg, #0aa2ad, #1668f5); }
+.app[data-tema="escuro"] .adm-aviso-visual { border-color: var(--t-borda-forte); color: var(--t-texto-3); background: var(--t-superficie-2); }

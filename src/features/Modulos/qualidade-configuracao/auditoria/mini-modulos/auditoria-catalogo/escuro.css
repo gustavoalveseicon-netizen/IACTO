@@ -1,0 +1,24 @@
+/* Modo escuro · Auditoria do catálogo */
+.app[data-tema="escuro"] .aud-cat-cartao { border-color: rgba(38, 214, 196, .3); background: linear-gradient(105deg, rgba(38, 214, 196, .13), rgba(59, 140, 255, .06) 70%); }
+.app[data-tema="escuro"] .aud-cat-cartao-icone { background: linear-gradient(135deg, #0a8fa0, #1668f5); box-shadow: 0 8px 18px rgba(0, 0, 0, .4); }
+.app[data-tema="escuro"] .aud-cat-titulo-lista strong { color: #26d6c4; }
+.app[data-tema="escuro"] .aud-cat-item { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-cat-item:hover { border-color: rgba(38, 214, 196, .5); box-shadow: none; }
+.app[data-tema="escuro"] .aud-cat-item-icone { color: #26d6c4; background: rgba(38, 214, 196, .14); }
+.app[data-tema="escuro"] .aud-cat-aviso { border-color: #6b4f12; color: #ffe2a0; background: #2a2009; }
+.app[data-tema="escuro"] .aud-cat-aviso svg { color: var(--t-laranja); }
+.app[data-tema="escuro"] .aud-cat-progresso { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-cat-barra { background: #0a1a30; }
+.app[data-tema="escuro"] .aud-cat-barra-ferramentas { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-cat-segmentos { border-color: var(--t-borda-forte); background: #050d1b; }
+.app[data-tema="escuro"] .aud-cat-segmento:hover { color: #fff; background: var(--t-superficie-3); }
+.app[data-tema="escuro"] .aud-cat-segmento--ativo, .app[data-tema="escuro"] .aud-cat-segmento--ativo:hover { color: #fff; background: linear-gradient(110deg, #0a8fe0, #1668f5); box-shadow: 0 4px 10px rgba(0, 0, 0, .4); }
+.app[data-tema="escuro"] .aud-cat-opcao input { accent-color: #26d6c4; }
+.app[data-tema="escuro"] .aud-cat-explica { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-cat-tabela-rolagem, .app[data-tema="escuro"] .aud-cat-tabela th, .app[data-tema="escuro"] .aud-cat-tabela td { border-color: var(--t-borda); }
+.app[data-tema="escuro"] .aud-cat-tabela th { color: var(--t-texto-3); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-cat-tabela tbody tr:hover td { background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-cat-ausente { border-color: var(--t-borda-forte); }
+.app[data-tema="escuro"] .aud-cat-regras-texto, .app[data-tema="escuro"] .aud-cat-condicoes { background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-cat-regra { border-color: var(--t-borda); background: var(--t-superficie); }
+.app[data-tema="escuro"] .aud-cat-regra input, .app[data-tema="escuro"] .aud-cat-regra select { border-color: var(--t-borda-forte); color: var(--t-texto); background: #050d1b; color-scheme: dark; }

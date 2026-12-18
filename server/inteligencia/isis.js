@@ -13,7 +13,7 @@ const PREFIXO = '/api/inteligencia/isis/';
 const CLIENT_ID_PADRAO = 'Iv1.b507a08c87ecfe98';
 const MODELO_PADRAO = 'claude-sonnet-4.5';
 // A API do Copilot recusa quem não se apresenta como um editor conhecido.
-const CABECALHOS_CLIENTE = {
+export const CABECALHOS_CLIENTE = {
   'User-Agent': 'GitHubCopilotChat/0.26.7',
   'Editor-Version': 'vscode/1.99.0',
   'Editor-Plugin-Version': 'copilot-chat/0.26.7',
