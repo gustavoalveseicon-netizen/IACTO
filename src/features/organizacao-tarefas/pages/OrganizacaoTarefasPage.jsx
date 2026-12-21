@@ -40,7 +40,7 @@ export default function OrganizacaoTarefasPage({ usuario, aoMudarFoco }) {
     setCriando(false);
   }
 
-  const responder = (pergunta) => responderIsis(pergunta, { quadros: quadrosDoUsuario(estado, usuario.id), convites, usuario });
+  const responder = (pergunta) => responderIsis(pergunta, { quadros: quadrosDoUsuario(estado, usuario.id).filter(q => !q.arquivado), convites, usuario });
   const abrirItem = (item) => setAberto({ quadroId: item.quadroId, tarefaId: item.tarefaId });
   const abrirTarefa = (quadroId, tarefaId) => setAberto({ quadroId, tarefaId });
   const abrirQuadro = (id) => setAberto({ quadroId: id });
@@ -68,7 +68,7 @@ export default function OrganizacaoTarefasPage({ usuario, aoMudarFoco }) {
           className="ot-isis-inicio" nome={usuario.nome.split(' ')[0]} subtitulo="Pergunte sobre suas demandas, prazos e quadros"
           responder={responder} aoAbrirItem={abrirItem}
         />
-        <ListaQuadros estado={estado} usuario={usuario} aoAbrirQuadro={abrirQuadro} aoCriarQuadro={() => setCriando(true)} />
+        <ListaQuadros estado={estado} usuario={usuario} despachar={despachar} aoAbrirQuadro={abrirQuadro} aoCriarQuadro={() => setCriando(true)} />
       </div>
     );
   } else {

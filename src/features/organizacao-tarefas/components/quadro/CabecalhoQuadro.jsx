@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ArrowLeft, CalendarDays, History, KanbanSquare, List, Share2, Sparkles } from 'lucide-react';
+import { ArrowLeft, CalendarDays, History, KanbanSquare, List, Network, Share2, Sparkles, Table2 } from 'lucide-react';
 import { PilhaAvatares } from '../Avatar.jsx';
+import IconeQuadro from './IconeQuadro.jsx';
 import { rotuloPerfil } from '../../lib/modelo.js';
 import SinoNotificacoes from './SinoNotificacoes.jsx';
 
@@ -9,6 +10,8 @@ export const VISOES = [
   { id: 'kanban', rotulo: 'Kanban', icone: KanbanSquare },
   { id: 'lista', rotulo: 'Lista', icone: List },
   { id: 'calendario', rotulo: 'Calendário', icone: CalendarDays },
+  { id: 'timeline', rotulo: 'Timeline', icone: Network },
+  { id: 'tabela', rotulo: 'Tabela', icone: Table2 },
 ];
 
 // Topo do quadro: voltar, nome, tipo, participantes, visões, compartilhar, histórico, notificações e o seletor de
@@ -22,7 +25,7 @@ export default function CabecalhoQuadro({ ctx, visao, aoMudarVisao, aoVoltar, ao
       <div className="ot-quadro-titulo">
         <button type="button" className="ot-icone-botao" onClick={aoVoltar} aria-label="Voltar para Organização de Tarefas"><ArrowLeft size={18} /></button>
         <div className="ot-quadro-nome">
-          <h1>{quadro.nome}</h1>
+          <h1><IconeQuadro icone={quadro.icone} size={20} /> {quadro.nome}</h1>
           <p className="ot-muted">
             <span className="ot-chip">{quadro.tipo === 'compartilhado' ? 'Compartilhado' : 'Pessoal'}</span>
             {' '}Você está como <strong>{rotuloPerfil(perfil)}</strong>

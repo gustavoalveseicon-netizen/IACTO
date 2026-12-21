@@ -5,6 +5,9 @@ export const VERSAO_DADOS = 1;
 
 // Etapas que todo quadro novo recebe. A ÚLTIMA etapa é sempre a de "concluído" (usada em pendências e prazos).
 export const ETAPAS_PADRAO = ['A fazer', 'Em andamento', 'Em validação', 'Concluído'];
+export const RECURSOS_QUADRO = ['checklist', 'subtarefas', 'comentarios', 'anexos', 'prazo', 'prioridade', 'responsaveis', 'etiquetas'];
+export const VISOES_INICIAIS = ['kanban', 'lista', 'calendario', 'timeline', 'tabela'];
+export const ICONES_QUADRO = ['camadas', 'alvo', 'calendario', 'foguete', 'grafico', 'equipe', 'ideia'];
 
 export const PRIORIDADES = [
   { id: 'baixa', rotulo: 'Baixa', peso: 1 },
@@ -59,7 +62,9 @@ export function criarEtapa(nome, id = novoId('e')) {
   return { id, nome: limpar(nome, LIMITES.nomeEtapa) || 'Etapa' };
 }
 
-export function criarQuadro({ id = novoId('q'), nome, descricao = '', tipo = 'pessoal', cor = CORES_QUADRO[0], criador = USUARIO_LOCAL, agora }) {
+export function criarQuadro({ id = novoId('q'), nome, descricao = '', tipo = 'pessoal', cor = CORES_QUADRO[0], criador = USUARIO_LOCAL, agora, etapas, icone, visaoInicial, recursos }) {
+  const nomesEtapas = Array.isArray(etapas) && etapas.length >= 2 && etapas.length <= 20 && etapas.every(e => typeof e === 'string' && limpar(e, LIMITES.nomeEtapa))
+    ? etapas.map(e => limpar(e, LIMITES.nomeEtapa)) : ETAPAS_PADRAO;
   return {
     id,
     nome: limpar(nome, LIMITES.nomeQuadro) || 'Quadro sem nome',
@@ -70,13 +75,16 @@ export function criarQuadro({ id = novoId('q'), nome, descricao = '', tipo = 'pe
     atualizadoEm: agora,
     criadoPor: criador.id,
     participantes: [criarParticipante({ id: criador.id, nome: criador.nome, email: criador.email, usuario: criador.usuario, perfil: 'proprietario' })],
-    etapas: ETAPAS_PADRAO.map((nome) => criarEtapa(nome)),
+    etapas: nomesEtapas.map((nome) => criarEtapa(nome)),
+    ...(ICONES_QUADRO.includes(icone) ? { icone } : {}),
+    ...(VISOES_INICIAIS.includes(visaoInicial) ? { visaoInicial } : {}),
+    ...(recursos && typeof recursos === 'object' ? { recursos: Object.fromEntries(RECURSOS_QUADRO.map(id => [id, recursos[id] !== false])) } : {}),
     tarefas: [],
     historico: [],
   };
 }
 
-export function criarTarefa({ id = novoId('t'), titulo, etapaId, descricao = '', prioridade = 'media', prazo = null, responsaveis = [], autorId, agora }) {
+export function criarTarefa({ id = novoId('t'), titulo, etapaId, descricao = '', prioridade = 'media', prazo = null, responsaveis = [], etiquetas = [], estimativa = '', dependencias = [], autorId, agora }) {
   return {
     id,
     titulo: limpar(titulo, LIMITES.titulo) || 'Tarefa sem título',
@@ -85,6 +93,9 @@ export function criarTarefa({ id = novoId('t'), titulo, etapaId, descricao = '',
     prioridade: PRIORIDADES.some((item) => item.id === prioridade) ? prioridade : 'media',
     prazo: dataValida(prazo) ? prazo : null,
     responsaveis: [...new Set(responsaveis)],
+    etiquetas: [...new Set(etiquetas.map(e => limpar(e, 40)).filter(Boolean))].slice(0, 20),
+    estimativa: limpar(estimativa, 80),
+    dependencias: [...new Set(dependencias)],
     subtarefas: [],
     checklists: [],
     comentarios: [],

@@ -27,7 +27,8 @@ export function permissoesDoPerfil(perfil) {
 }
 
 export function permissoes(quadro, usuarioId, perfilForcado = null) {
-  return permissoesDoPerfil(perfilDe(quadro, usuarioId, perfilForcado));
+  const acesso = permissoesDoPerfil(perfilDe(quadro, usuarioId, perfilForcado));
+  return quadro?.arquivado ? { ...acesso, editarTarefas: false, editarQuadro: false, gerenciarEtapas: false, gerenciarParticipantes: false, excluirQuadro: false } : acesso;
 }
 
 // Qual permissão cada ação exige. Ações desconhecidas são recusadas.
@@ -44,6 +45,7 @@ const EXIGE = {
 };
 
 export function acaoPermitida(tipo, quadro, usuarioId, perfilForcado = null) {
+  if (tipo === 'QUADRO_ARQUIVAR') return quadro?.criadoPor === usuarioId && participanteDe(quadro, usuarioId)?.perfil === 'proprietario';
   const exigida = EXIGE[tipo];
   return Boolean(exigida) && permissoes(quadro, usuarioId, perfilForcado)[exigida];
 }

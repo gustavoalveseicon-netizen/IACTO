@@ -1,0 +1,7 @@
+.ot-timeline { padding: 20px; border: 1px solid var(--ot-borda); border-radius: 14px; background: var(--ot-card); }
+.ot-timeline h2 { margin: 0 0 5px; font-size: 19px; }
+.ot-timeline ol { display: grid; gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+.ot-timeline li { display: grid; grid-template-columns: 90px 1fr; gap: 16px; align-items: start; }
+.ot-timeline-data { padding: 10px 0; color: var(--ot-texto-2); font-size: 12px; font-weight: 700; }
+.ot-timeline-tarefa { display: grid; gap: 4px; padding: 10px 14px; border: 1px solid var(--ot-borda); border-left: 4px solid var(--ot-azul); border-radius: 8px; color: var(--ot-texto); background: var(--ot-fundo); text-align: left; }
+.ot-timeline-tarefa span { color: var(--ot-texto-2); font-size: 12px; }

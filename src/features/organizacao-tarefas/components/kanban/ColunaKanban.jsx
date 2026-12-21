@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react';
-import { MoreHorizontal, Plus, X } from 'lucide-react';
+import { MoreHorizontal, Plus } from 'lucide-react';
 import DialogoBase from '../DialogoBase.jsx';
 import { LIMITES } from '../../lib/modelo.js';
 import CartaoTarefa from './CartaoTarefa.jsx';
 import MenuFlutuante from './MenuFlutuante.jsx';
+import DialogoNovoCartao from './DialogoNovoCartao.jsx';
 
-// Uma coluna do Kanban (uma etapa): nome, contador, menu da etapa, cartões e o campo para adicionar cartão.
+// Uma coluna do Kanban (uma etapa): nome, contador, menu da etapa e cartões.
 export default function ColunaKanban({
   ctx, etapa, indice, cartoes, totalNaEtapa, arrastoId, alvo, aoAbrirTarefa, aoMoverCartao, aoIniciarArrasto, aoFimArrasto, eventosSoltar,
 }) {
@@ -13,7 +14,6 @@ export default function ColunaKanban({
   const [renomeando, setRenomeando] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
   const [adicionando, setAdicionando] = useState(false);
-  const [titulo, setTitulo] = useState('');
   const lista = useRef(null);
   const encerrado = useRef(false);
 
@@ -32,22 +32,13 @@ export default function ColunaKanban({
     if (confirmar && valor.trim() && valor.trim() !== etapa.nome) ctx.despachar({ tipo: 'ETAPA_RENOMEAR', etapaId: etapa.id, nome: valor });
   }
 
-  function criarCartao(evento) {
-    evento.preventDefault();
-    if (!titulo.trim()) return;
-    if (ctx.despachar({ tipo: 'TAREFA_CRIAR', dados: { titulo, etapaId: etapa.id } })) {
-      setTitulo('');
-      requestAnimationFrame(() => { if (lista.current) lista.current.scrollTop = lista.current.scrollHeight; });
-    }
-  }
-
   const itensEtapa = [
     { rotulo: 'Renomear etapa', aoEscolher: () => { encerrado.current = false; setRenomeando(true); } },
     { rotulo: 'Excluir etapa', perigo: true, desabilitado: !podeExcluir, dica: podeExcluir ? undefined : motivoNaoExcluir, aoEscolher: () => setExcluindo(true) },
   ];
 
   return (
-    <section className={`ot-coluna${noAlvo ? ' ot-coluna--alvo' : ''}`} aria-label={`Etapa ${etapa.nome}`} data-etapa-id={etapa.id} {...eventosSoltar}>
+    <section className={`ot-coluna ot-coluna--cor-${ultima ? 'fim' : indice % 3}${noAlvo ? ' ot-coluna--alvo' : ''}`} aria-label={`Etapa ${etapa.nome}`} data-etapa-id={etapa.id} {...eventosSoltar}>
       <header className="ot-coluna-cabeca">
         {renomeando ? (
           <input
@@ -90,30 +81,14 @@ export default function ColunaKanban({
 
       {pode.editarTarefas && (
         <footer className="ot-coluna-rodape">
-          {adicionando ? (
-            <form
-              className="ot-coluna-novo" onSubmit={criarCartao}
-              onBlur={(evento) => { if (!evento.currentTarget.contains(evento.relatedTarget) && !titulo.trim()) setAdicionando(false); }}
-              onKeyDown={(evento) => { if (evento.key === 'Escape') { evento.stopPropagation(); setAdicionando(false); setTitulo(''); } }}
-            >
-              <input
-                className="ot-input" value={titulo} maxLength={LIMITES.titulo} placeholder="Título do cartão" autoFocus
-                aria-label={`Título do novo cartão em ${etapa.nome}`} onChange={(evento) => setTitulo(evento.target.value)}
-              />
-              <div className="ot-coluna-novo-acoes">
-                <button type="submit" className="ot-btn ot-btn--primario ot-btn--pequeno" disabled={!titulo.trim()}>Adicionar</button>
-                <button type="button" className="ot-icone-botao" aria-label="Cancelar" onClick={() => { setAdicionando(false); setTitulo(''); }}><X size={16} /></button>
-              </div>
-            </form>
-          ) : (
             <button type="button" className="ot-coluna-adicionar" onClick={() => setAdicionando(true)}>
               <Plus size={15} aria-hidden="true" /> Adicionar cartão
               <span className="ot-sr-only"> em {etapa.nome}</span>
             </button>
-          )}
         </footer>
       )}
 
+      {adicionando && <DialogoNovoCartao ctx={ctx} etapaId={etapa.id} aoFechar={() => setAdicionando(false)} />}
       {excluindo && (
         <DialogoBase
           titulo="Excluir etapa" largura="sm" aoFechar={() => setExcluindo(false)}

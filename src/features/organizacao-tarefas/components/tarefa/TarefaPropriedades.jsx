@@ -11,9 +11,11 @@ export default function TarefaPropriedades({ ctx, tarefa }) {
   const { quadro, pode } = ctx;
   const editavel = pode.editarTarefas;
   const [prazo, setPrazo] = useCampoSincronizado(tarefa.prazo || '');
+  const [estimativa, setEstimativa] = useCampoSincronizado(tarefa.estimativa || '');
   const espera = useRef(null);
   const pendente = useRef(null);
   const situacao = situacaoPrazo(quadro, tarefa);
+  const habilitado = recurso => quadro.recursos?.[recurso] !== false;
 
   const editar = (dados) => ctx.despachar({ tipo: 'TAREFA_EDITAR', tarefaId: tarefa.id, dados });
 
@@ -55,14 +57,14 @@ export default function TarefaPropriedades({ ctx, tarefa }) {
         </select>
       </label>
 
-      <label className="ot-campo">
+      {habilitado('prioridade') && <label className="ot-campo">
         Prioridade
         <select value={tarefa.prioridade} disabled={!editavel} onChange={(evento) => editar({ prioridade: evento.target.value })}>
           {PRIORIDADES.map((p) => <option key={p.id} value={p.id}>{p.rotulo}</option>)}
         </select>
-      </label>
+      </label>}
 
-      <div className="ot-campo">
+      {habilitado('prazo') && <div className="ot-campo">
         <label htmlFor="ot-tarefa-prazo">Prazo</label>
         <div className="ot-tarefa-prazo">
           <input
@@ -76,9 +78,9 @@ export default function TarefaPropriedades({ ctx, tarefa }) {
         </div>
         {tarefa.prazo && SITUACAO[situacao] && <span className={`ot-chip ot-prazo--${situacao} ot-tarefa-situacao`}>{SITUACAO[situacao]} · {formatarData(tarefa.prazo)}</span>}
         {!tarefa.prazo && !editavel && <span className="ot-muted">Sem prazo.</span>}
-      </div>
+      </div>}
 
-      <fieldset className="ot-tarefa-responsaveis">
+      {habilitado('responsaveis') && <fieldset className="ot-tarefa-responsaveis">
         <legend>Responsáveis</legend>
         {quadro.participantes.map((p) => {
           const marcado = tarefa.responsaveis.includes(p.id);
@@ -90,7 +92,18 @@ export default function TarefaPropriedades({ ctx, tarefa }) {
             </label>
           );
         })}
-      </fieldset>
+      </fieldset>}
+      <label className="ot-campo">Estimativa
+        <input value={estimativa} maxLength={80} disabled={!editavel} onChange={evento => setEstimativa(evento.target.value)}
+          onBlur={() => { if (estimativa !== (tarefa.estimativa || '')) editar({ estimativa }); }} placeholder="Ex.: 4h, 2 dias" />
+      </label>
+      <label className="ot-campo">Dependências
+        <select multiple value={tarefa.dependencias || []} disabled={!editavel}
+          onChange={evento => editar({ dependencias: [...evento.target.selectedOptions].map(opcao => opcao.value) })}>
+          {quadro.tarefas.filter(t => t.id !== tarefa.id).map(t => <option key={t.id} value={t.id}>{t.titulo}</option>)}
+        </select>
+        <span className="ot-muted">Relacionamento informativo; não bloqueia a conclusão.</span>
+      </label>
     </div>
   );
 }

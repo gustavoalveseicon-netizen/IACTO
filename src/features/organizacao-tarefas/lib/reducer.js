@@ -44,6 +44,7 @@ function mudarTarefa(estado, acao, fazer) {
 }
 
 const idsValidos = (quadro, ids) => [...new Set((ids || []).filter((id) => participanteDe(quadro, id)))];
+const dependenciasValidas = (quadro, ids, tarefaId) => Array.isArray(ids) ? [...new Set(ids.filter(id => id !== tarefaId && quadro.tarefas.some(t => t.id === id)))] : [];
 const nomes = (quadro, ids) => ids.map((id) => nomeDe(quadro, id)).join(', ');
 
 // Pessoa que já tem conta no IACTO (usuário de teste) reaproveita o próprio id, para o quadro aparecer na conta dela.
@@ -82,6 +83,19 @@ export function reduzir(estado, acao) {
     }
     case 'CONVITE_ACEITAR': return responderConvite(estado, acao, true);
     case 'CONVITE_RECUSAR': return responderConvite(estado, acao, false);
+    case 'QUADRO_FAVORITAR': {
+      const quadro = estado.quadros.find(q => q.id === acao.quadroId);
+      const participante = participanteDe(quadro, acao.autor);
+      if (!participante || participante.convite === 'pendente') return estado;
+      const favoritos = quadro.favoritos || [];
+      const novo = favoritos.includes(acao.autor) ? favoritos.filter(id => id !== acao.autor) : [...favoritos, acao.autor];
+      return { ...estado, quadros: estado.quadros.map(q => q.id === quadro.id ? { ...q, favoritos: novo } : q) };
+    }
+    case 'QUADRO_ARQUIVAR':
+      return mudarQuadro(estado, acao, quadro => {
+        if (typeof acao.valor !== 'boolean' || Boolean(quadro.arquivado) === acao.valor) return null;
+        return { quadro: { ...quadro, arquivado: acao.valor }, eventos: [evento(quadro, acao, 'quadro', `${nomeDe(quadro, acao.autor)} ${acao.valor ? 'arquivou' : 'restaurou'} o quadro “${quadro.nome}”.`)] };
+      });
     case 'QUADRO_EXCLUIR': {
       const quadro = estado.quadros.find((q) => q.id === acao.quadroId);
       if (!quadro || !acaoPermitida(acao.tipo, quadro, acao.autor, acao.perfilForcado)) return estado;
@@ -159,7 +173,9 @@ export function reduzir(estado, acao) {
         const etapaId = acao.dados.etapaId || quadro.etapas[0].id;
         if (!quadro.etapas.some((e) => e.id === etapaId) || !limpar(acao.dados.titulo, LIMITES.titulo)) return null;
         const responsaveis = idsValidos(quadro, acao.dados.responsaveis);
-        const tarefa = criarTarefa({ ...acao.dados, etapaId, responsaveis, autorId: acao.autor, agora: acao.agora });
+        const tarefa = criarTarefa({ ...acao.dados, etapaId, responsaveis,
+          etiquetas: Array.isArray(acao.dados.etiquetas) ? acao.dados.etiquetas : [],
+          dependencias: dependenciasValidas(quadro, acao.dados.dependencias, acao.dados.id), autorId: acao.autor, agora: acao.agora });
         if (etapaId === ultimaEtapa(quadro).id) tarefa.concluidaEm = acao.agora;
         const eventos = [evento(quadro, acao, 'tarefa', `${nomeDe(quadro, acao.autor)} criou a tarefa “${tarefa.titulo}”.`, { tarefaId: tarefa.id })];
         if (responsaveis.length) eventos.unshift(evento(quadro, acao, 'atribuicao', `${nomeDe(quadro, acao.autor)} atribuiu “${tarefa.titulo}” a ${nomes(quadro, responsaveis)}.`, { tarefaId: tarefa.id, alvos: responsaveis }));
@@ -178,6 +194,9 @@ export function reduzir(estado, acao) {
           prioridade: PRIORIDADES.some((p) => p.id === d.prioridade) ? d.prioridade : tarefa.prioridade,
           prazo: d.prazo === undefined ? tarefa.prazo : (dataValida(d.prazo) ? d.prazo : null),
           responsaveis,
+          etiquetas: Array.isArray(d.etiquetas) ? [...new Set(d.etiquetas.map(e => limpar(e, 40)).filter(Boolean))].slice(0, 20) : (tarefa.etiquetas || []),
+          estimativa: d.estimativa === undefined ? (tarefa.estimativa || '') : limpar(d.estimativa, 80),
+          dependencias: d.dependencias === undefined ? (tarefa.dependencias || []) : dependenciasValidas(quadro, d.dependencias, tarefa.id),
         };
         const eventos = [evento(quadro, acao, 'tarefa', `${nomeDe(quadro, acao.autor)} editou a tarefa “${nova.titulo}”.`, { tarefaId: tarefa.id })];
         if (novos.length) eventos.unshift(evento(quadro, acao, 'atribuicao', `${nomeDe(quadro, acao.autor)} atribuiu “${nova.titulo}” a ${nomes(quadro, novos)}.`, { tarefaId: tarefa.id, alvos: novos }));
@@ -205,7 +224,8 @@ export function reduzir(estado, acao) {
       return mudarQuadro(estado, acao, (quadro) => {
         const tarefa = quadro.tarefas.find((t) => t.id === acao.tarefaId);
         if (!tarefa) return null;
-        return { quadro: { ...quadro, tarefas: quadro.tarefas.filter((t) => t.id !== tarefa.id) }, eventos: [evento(quadro, acao, 'tarefa', `${nomeDe(quadro, acao.autor)} excluiu a tarefa “${tarefa.titulo}”.`)] };
+        const tarefas = quadro.tarefas.filter(t => t.id !== tarefa.id).map(t => t.dependencias?.includes(tarefa.id) ? { ...t, dependencias: t.dependencias.filter(id => id !== tarefa.id) } : t);
+        return { quadro: { ...quadro, tarefas }, eventos: [evento(quadro, acao, 'tarefa', `${nomeDe(quadro, acao.autor)} excluiu a tarefa “${tarefa.titulo}”.`)] };
       });
 
     case 'SUBTAREFA_ADICIONAR':

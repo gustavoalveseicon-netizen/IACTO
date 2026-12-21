@@ -4,7 +4,7 @@ import { reduzir } from '../src/features/organizacao-tarefas/lib/reducer.js';
 import { estadoInicial, ETAPAS_PADRAO, USUARIO_LOCAL, dataValida } from '../src/features/organizacao-tarefas/lib/modelo.js';
 import { permissoes } from '../src/features/organizacao-tarefas/lib/permissoes.js';
 import {
-  FILTROS_VAZIOS, atividadesRecentes, convitesDoUsuario, filtrarTarefas, gradeDoMes, notificacoes, ordenarTarefas, progressoTarefa,
+  FILTROS_VAZIOS, atividadesRecentes, convitesDoUsuario, estaConcluida, filtrarTarefas, gradeDoMes, notificacoes, ordenarTarefas, progressoTarefa,
   quadrosDoUsuario, situacaoPrazo, somarDias, tarefasPendentes,
 } from '../src/features/organizacao-tarefas/lib/consultas.js';
 import { carregar, salvar, validar } from '../src/features/organizacao-tarefas/services/armazenamento.js';
@@ -30,6 +30,62 @@ test('quadro novo tem as etapas padrão e o criador como proprietário', () => {
   assert.deepEqual(quadro.etapas.map((e) => e.nome), ETAPAS_PADRAO);
   assert.deepEqual(quadro.participantes.map((p) => [p.id, p.perfil]), [[DONO, 'proprietario']]);
   assert.equal(quadro.historico.length, 1);
+});
+
+test('favoritos são individuais e arquivamento é reversível apenas pelo proprietário', () => {
+  let { estado, quadroId, ana } = quadroCompartilhado();
+  estado = aplicar(estado, { tipo: 'TAREFA_CRIAR', quadroId, dados: { titulo: 'Pendente', responsaveis: [DONO] } });
+  const tarefa = estado.quadros[0].tarefas[0];
+  estado = aplicar(estado, { tipo: 'QUADRO_FAVORITAR', quadroId });
+  estado = aplicar(estado, { tipo: 'QUADRO_FAVORITAR', quadroId, autor: ana.id });
+  estado = aplicar(estado, { tipo: 'QUADRO_FAVORITAR', quadroId });
+  assert.deepEqual(estado.quadros[0].favoritos, [ana.id]);
+  assert.equal(aplicar(estado, { tipo: 'QUADRO_FAVORITAR', quadroId, autor: 'estranho' }), estado);
+  assert.equal(aplicar(estado, { tipo: 'QUADRO_ARQUIVAR', quadroId, valor: true, autor: ana.id, perfilForcado: 'proprietario' }), estado);
+  const arquivado = aplicar(estado, { tipo: 'QUADRO_ARQUIVAR', quadroId, valor: true });
+  assert.equal(arquivado.quadros[0].arquivado, true);
+  assert.deepEqual(arquivado.quadros[0].tarefas[0], tarefa);
+  assert.equal(tarefasPendentes(arquivado, DONO).length, 0);
+  assert.equal(permissoes(arquivado.quadros[0], DONO).editarTarefas, false);
+  assert.equal(aplicar(arquivado, { tipo: 'TAREFA_CRIAR', quadroId, dados: { titulo: 'Não criar' } }), arquivado);
+  assert.equal(aplicar(arquivado, { tipo: 'QUADRO_ARQUIVAR', quadroId, valor: false, autor: ana.id }), arquivado);
+  const restaurado = aplicar(arquivado, { tipo: 'QUADRO_ARQUIVAR', quadroId, valor: false });
+  assert.deepEqual(restaurado.quadros[0].tarefas[0], tarefa);
+  assert.equal(tarefasPendentes(restaurado, DONO).length, 1);
+});
+
+test('cartão criado com etiquetas, estimativa e dependências mantém dados e remove referências excluídas', () => {
+  let { estado, quadroId } = quadroCompartilhado();
+  estado = aplicar(estado, { tipo: 'TAREFA_CRIAR', quadroId, dados: { titulo: 'Primeira' } });
+  const primeira = estado.quadros[0].tarefas[0];
+  estado = aplicar(estado, { tipo: 'TAREFA_CRIAR', quadroId, dados: { titulo: 'Segunda', etiquetas: [' Cliente ', 'Cliente'], estimativa: ' 4h ', dependencias: [primeira.id, primeira.id, 'inexistente'] } });
+  const segunda = estado.quadros[0].tarefas[1];
+  assert.deepEqual(segunda.etiquetas, ['Cliente']);
+  assert.equal(segunda.estimativa, '4h');
+  assert.deepEqual(segunda.dependencias, [primeira.id]);
+  assert.deepEqual(filtrarTarefas(estado.quadros[0], { ...FILTROS_VAZIOS, etiqueta: 'Cliente' }).map(t => t.id), [segunda.id]);
+  estado = aplicar(estado, { tipo: 'TAREFA_EDITAR', quadroId, tarefaId: segunda.id, dados: { dependencias: [segunda.id, primeira.id], estimativa: '2 dias' } });
+  assert.deepEqual(estado.quadros[0].tarefas[1].dependencias, [primeira.id]);
+  assert.equal(estado.quadros[0].tarefas[1].estimativa, '2 dias');
+  estado = aplicar(estado, { tipo: 'TAREFA_EXCLUIR', quadroId, tarefaId: primeira.id });
+  assert.deepEqual(estado.quadros[0].tarefas[0].dependencias, []);
+});
+
+test('quadro conserva configurações de criação e a última etapa como conclusão', () => {
+  let estado = aplicar(estadoInicial(), { tipo: 'QUADRO_CRIAR', dados: {
+    nome: 'Projeto', etapas: ['Planejamento', 'Execução', 'Entregue'], icone: 'foguete', visaoInicial: 'timeline',
+    recursos: { checklist: false, etiquetas: true },
+  } });
+  const quadro = estado.quadros[0];
+  assert.deepEqual(quadro.etapas.map(e => e.nome), ['Planejamento', 'Execução', 'Entregue']);
+  assert.equal(quadro.icone, 'foguete');
+  assert.equal(quadro.visaoInicial, 'timeline');
+  assert.equal(quadro.recursos.checklist, false);
+  assert.equal(quadro.recursos.etiquetas, true);
+  estado = aplicar(estado, { tipo: 'TAREFA_CRIAR', quadroId: quadro.id, dados: { titulo: 'Entrega', etapaId: quadro.etapas[2].id } });
+  assert.equal(estaConcluida(estado.quadros[0], estado.quadros[0].tarefas[0]), true);
+  estado = aplicar(estado, { tipo: 'TAREFA_EDITAR', quadroId: quadro.id, tarefaId: estado.quadros[0].tarefas[0].id, dados: { etiquetas: [' Cliente ', 'Cliente', 'Urgente'] } });
+  assert.deepEqual(estado.quadros[0].tarefas[0].etiquetas, ['Cliente', 'Urgente']);
 });
 
 test('participantes só entram em quadro compartilhado, sem duplicar, e o proprietário não é alterado', () => {

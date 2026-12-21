@@ -11,7 +11,7 @@ export const FILTROS_PRAZO = [
   { id: 'sem-prazo', rotulo: 'Sem prazo' },
 ];
 
-export const FILTROS_VAZIOS = { busca: '', responsavel: 'todos', prioridade: 'todas', prazo: 'todos' };
+export const FILTROS_VAZIOS = { busca: '', responsavel: 'todos', prioridade: 'todas', prazo: 'todos', etiqueta: 'todas' };
 
 // Data local de hoje no formato AAAA-MM-DD.
 export function hojeISO(agora = new Date()) {
@@ -49,6 +49,7 @@ export function filtrarTarefas(quadro, filtros = FILTROS_VAZIOS, hoje = hojeISO(
     if (filtros.responsavel === 'sem-responsavel' && tarefa.responsaveis.length) return false;
     if (filtros.responsavel !== 'todos' && filtros.responsavel !== 'sem-responsavel' && !tarefa.responsaveis.includes(filtros.responsavel)) return false;
     if (filtros.prioridade !== 'todas' && tarefa.prioridade !== filtros.prioridade) return false;
+    if (filtros.etiqueta && filtros.etiqueta !== 'todas' && !(tarefa.etiquetas || []).includes(filtros.etiqueta)) return false;
     switch (filtros.prazo) {
       case 'atrasadas': return situacaoPrazo(quadro, tarefa, hoje) === 'atrasada';
       case 'hoje': return tarefa.prazo === hoje;
@@ -106,6 +107,7 @@ export function convitesDoUsuario(estado, usuarioId) {
 export function tarefasPendentes(estado, usuarioId, hoje = hojeISO()) {
   const lista = [];
   for (const quadro of quadrosDoUsuario(estado, usuarioId)) {
+    if (quadro.arquivado) continue;
     for (const tarefa of quadro.tarefas) {
       if (!tarefa.responsaveis.includes(usuarioId) || estaConcluida(quadro, tarefa)) continue;
       lista.push({ quadro, tarefa, situacao: situacaoPrazo(quadro, tarefa, hoje) });

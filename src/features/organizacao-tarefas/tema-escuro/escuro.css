@@ -12,3 +12,9 @@
 @import './historico.css';
 @import './compartilhar.css';
 @import './isis.css';
+
+.app[data-tema="escuro"] .ot-novo-cartao .ot-dialogo-cabeca { background: #152840; }
+.app[data-tema="escuro"] .ot-coluna--cor-0 { background: #1d2b3c; }
+.app[data-tema="escuro"] .ot-coluna--cor-1 { background: #192e4a; }
+.app[data-tema="escuro"] .ot-coluna--cor-2 { background: #392d23; }
+.app[data-tema="escuro"] .ot-coluna--cor-fim { background: #1c362b; }

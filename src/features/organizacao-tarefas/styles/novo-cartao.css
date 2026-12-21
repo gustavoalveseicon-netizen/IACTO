@@ -1,0 +1,12 @@
+.ot-novo-cartao { width: min(720px, calc(100% - 28px)); }
+.ot-novo-cartao .ot-dialogo-cabeca { align-items: center; padding: 18px 22px; background: linear-gradient(110deg, #f8fbff 45%, #e0f3ff 100%); }
+.ot-novo-cartao .ot-dialogo-cabeca > div { flex: 1; }
+.ot-novo-cartao .ot-dialogo-icone { display: grid; width: 48px; height: 48px; flex: 0 0 48px; place-items: center; border-radius: 14px; color: #fff; background: #0867eb; box-shadow: 0 5px 12px #076af14d; }
+.ot-novo-cartao-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+.ot-novo-cartao-largo { grid-column: 1 / -1; }
+.ot-novo-cartao textarea { min-height: 100px; }
+.ot-novo-cartao select[multiple] { min-height: 75px; }
+@media (max-width: 600px) {
+  .ot-novo-cartao-form { grid-template-columns: 1fr; }
+  .ot-novo-cartao-largo { grid-column: auto; }
+}

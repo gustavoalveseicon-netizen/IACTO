@@ -11,6 +11,7 @@ import TarefaChecklists from './TarefaChecklists.jsx';
 import TarefaAnexos from './TarefaAnexos.jsx';
 import TarefaComentarios from './TarefaComentarios.jsx';
 import TarefaHistorico from './TarefaHistorico.jsx';
+import TarefaEtiquetas from './TarefaEtiquetas.jsx';
 import '../../styles/tarefa.css';
 
 // Janela de uma tarefa: título, descrição, etapa, prioridade, prazo, responsáveis, subtarefas, checklists, anexos,
@@ -26,6 +27,7 @@ export default function DialogoTarefa({ ctx, tarefaId, aoFechar }) {
   if (!tarefa) return null;
 
   const criador = participanteDe(quadro, tarefa.criadaPor)?.nome;
+  const habilitado = recurso => quadro.recursos?.[recurso] !== false;
 
   function excluir() {
     ctx.despachar({ tipo: 'TAREFA_EXCLUIR', tarefaId: tarefa.id });
@@ -55,10 +57,11 @@ export default function DialogoTarefa({ ctx, tarefaId, aoFechar }) {
         <div className="ot-tarefa-grade">
           <div className="ot-tarefa-principal">
             <TarefaDescricao ctx={ctx} tarefa={tarefa} />
-            <TarefaSubtarefas ctx={ctx} tarefa={tarefa} />
-            <TarefaChecklists ctx={ctx} tarefa={tarefa} />
-            <TarefaAnexos ctx={ctx} tarefa={tarefa} />
-            <TarefaComentarios ctx={ctx} tarefa={tarefa} />
+            {habilitado('subtarefas') && <TarefaSubtarefas ctx={ctx} tarefa={tarefa} />}
+            {habilitado('checklist') && <TarefaChecklists ctx={ctx} tarefa={tarefa} />}
+            {habilitado('anexos') && <TarefaAnexos ctx={ctx} tarefa={tarefa} />}
+            {habilitado('comentarios') && <TarefaComentarios ctx={ctx} tarefa={tarefa} />}
+            {habilitado('etiquetas') && <TarefaEtiquetas ctx={ctx} tarefa={tarefa} />}
             <TarefaHistorico ctx={ctx} tarefa={tarefa} />
           </div>
           <aside className="ot-tarefa-lateral" aria-label="Propriedades da tarefa">

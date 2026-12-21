@@ -25,6 +25,14 @@
 .ot-atuar { display: flex; flex: 1 1 100%; align-items: center; gap: 8px; padding: 8px 10px; border: 1px dashed #b9d4ec; border-radius: 10px; color: var(--ot-texto-2); background: #f4f9fe; font-size: 12px; font-weight: 700; }
 .ot-atuar select { min-height: 32px; padding: 4px 8px; border: 1px solid var(--ot-borda); border-radius: 8px; font: inherit; font-weight: 500; }
 .ot-quadro-corpo { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.ot-resumo-quadro { display: flex; align-items: center; gap: 16px; padding: 10px 14px; overflow-x: auto; border: 1px solid var(--ot-borda); border-radius: 12px; background: var(--ot-card); }
+.ot-resumo-quadro-titulo { padding: 10px; border-radius: 8px; color: var(--ot-azul-escuro); background: var(--ot-fundo); font-size: 13px; white-space: nowrap; }
+.ot-resumo-quadro > div:not(.ot-resumo-quadro-progresso) { display: grid; min-width: 90px; gap: 2px; padding-right: 14px; border-right: 1px solid var(--ot-borda); }
+.ot-resumo-quadro > div > strong { font-size: 19px; line-height: 1; }
+.ot-resumo-quadro > div > span:not(.ot-barra) { color: var(--ot-texto-2); font-size: 11px; white-space: nowrap; }
+.ot-resumo-quadro-progresso { display: flex; min-width: 170px; align-items: center; gap: 9px; }
+.ot-resumo-quadro-progresso .ot-barra { flex: 1; }
+.ot-resumo-quadro-progresso .ot-barra > span { background: var(--ot-azul); }
 
 @media (max-width: 1000px) { .ot-inicio-grade { grid-template-columns: 1fr; } }
 @media (max-width: 700px) {

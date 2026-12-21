@@ -76,6 +76,13 @@ export default function FiltrosQuadro({ ctx, filtros, aoMudar, total, exibidas }
           {FILTROS_PRAZO.map((p) => <option key={p.id} value={p.id}>{p.rotulo}</option>)}
         </select>
       </label>
+      {ctx.quadro.recursos?.etiquetas !== false && <label className="ot-campo ot-filtros-campo">
+        <span>Etiqueta</span>
+        <select value={filtros.etiqueta} onChange={mudar('etiqueta')}>
+          <option value="todas">Todas</option>
+          {[...new Set(ctx.quadro.tarefas.flatMap(t => t.etiquetas || []))].sort((a, b) => a.localeCompare(b, 'pt-BR')).map(e => <option key={e} value={e}>{e}</option>)}
+        </select>
+      </label>}
 
       <div className="ot-filtros-fim">
         <button type="button" className="ot-btn ot-btn--pequeno" onClick={limpar} disabled={!ativos}>

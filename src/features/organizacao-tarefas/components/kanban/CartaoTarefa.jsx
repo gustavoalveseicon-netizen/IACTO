@@ -45,7 +45,9 @@ export default function CartaoTarefa({
     >
       <div className="ot-cartao-corpo" role="button" tabIndex={0} onClick={aoAbrir} onKeyDown={aoTeclar}>
         <span className="ot-cartao-titulo">{tarefa.titulo}</span>
+        {tarefa.descricao && <span className="ot-cartao-descricao">{tarefa.descricao}</span>}
         <span className="ot-cartao-chips">
+          {quadro.recursos?.etiquetas !== false && (tarefa.etiquetas || []).map(etiqueta => <span className="ot-chip ot-cartao-etiqueta" key={etiqueta}>{etiqueta}</span>)}
           <span className={`ot-chip ot-prioridade--${tarefa.prioridade}`} title={`Prioridade ${rotuloPrioridade(tarefa.prioridade).toLowerCase()}`}>{rotuloPrioridade(tarefa.prioridade)}</span>
           {tarefa.prazo && (
             <span

@@ -1,0 +1,67 @@
+.ot-criar-quadro { width: min(940px, calc(100% - 28px)); }
+.ot-criar-quadro .ot-dialogo-cabeca { align-items: center; padding: 9px 22px; color: #fff; background: linear-gradient(115deg, #0059af, #092652 72%, #016cc7); }
+.ot-criar-quadro .ot-dialogo-cabeca > div { flex: 1; }
+.ot-criar-quadro .ot-dialogo-cabeca h2 { color: #fff; font-size: 21px; }
+.ot-criar-quadro .ot-dialogo-cabeca p { color: #e3f0ff; }
+.ot-criar-quadro .ot-dialogo-cabeca .ot-icone-botao { color: #13477f; background: #fff; }
+.ot-dialogo-icone { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; border-radius: 12px; color: #fff; background: linear-gradient(#1b9cff, #0051bd); box-shadow: 0 4px 12px #002d75; }
+.ot-criar-quadro .ot-dialogo-corpo { padding: 0; }
+.ot-criar-quadro .ot-dialogo-rodape { padding: 12px 20px; }
+.ot-criar-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-width: 0; }
+.ot-criar-modelos { padding: 20px 14px; border-right: 1px solid var(--ot-borda); background: #f3f8fd; }
+.ot-criar-modelos h3, .ot-criar-secao legend, .ot-criar-identidade legend { display: flex; align-items: center; gap: 7px; color: var(--ot-texto); font-size: 13px; font-weight: 800; }
+.ot-criar-modelos h3 svg, .ot-criar-secao legend svg, .ot-criar-identidade legend svg { color: var(--ot-azul); }
+.ot-criar-modelos h3 { margin: 0; }
+.ot-criar-modelos p { margin: 4px 0 12px 23px; color: var(--ot-texto-2); font-size: 11px; }
+.ot-criar-modelo { display: flex; align-items: center; width: 100%; gap: 8px; margin-bottom: 5px; padding: 7px; border: 1px solid var(--ot-borda); border-radius: 9px; color: var(--ot-texto); background: var(--ot-card); text-align: left; }
+.ot-criar-modelo--ativo { border-color: #0870ff; background: #e9f3ff; box-shadow: 0 0 0 1px #0870ff inset; }
+.ot-criar-modelo-icone { display: grid; width: 33px; height: 33px; flex: 0 0 auto; place-items: center; border-radius: 8px; color: #0566e8; background: #e2efff; }
+.ot-criar-modelo strong, .ot-criar-modelo small { display: block; }
+.ot-criar-modelo strong { font-size: 12px; }
+.ot-criar-modelo small { margin-top: 2px; color: var(--ot-texto-2); font-size: 10px; }
+.ot-criar-marcado { margin-left: auto; color: #0870ff; }
+.ot-criar-conteudo { display: grid; align-content: start; gap: 10px; min-width: 0; padding: 12px 20px; }
+.ot-criar-identificacao { display: grid; grid-template-columns: 1fr 1.3fr; align-items: start; gap: 15px; }
+.ot-criar-rotulo b { color: #d33; }
+.ot-criar-identificacao .ot-campo textarea { min-height: 48px; height: 48px; }
+.ot-criar-contador { text-align: right; color: var(--ot-texto-3); font-weight: 400; }
+.ot-criar-secao, .ot-criar-identidade { padding-top: 8px; border-top: 1px solid var(--ot-borda); }
+.ot-criar-participantes { display: grid; gap: 10px; margin-top: 8px; }
+.ot-criar-visoes, .ot-criar-icones, .ot-criar-etapas { display: flex; flex-wrap: wrap; gap: 8px; }
+.ot-criar-opcao, .ot-criar-icone { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 11px; border: 1px solid var(--ot-borda); border-radius: 8px; color: var(--ot-texto); background: var(--ot-card); font-size: 12px; font-weight: 700; cursor: pointer; }
+.ot-criar-opcao input, .ot-criar-icone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.ot-criar-opcao:focus-within, .ot-criar-icone:focus-within { outline: 2px solid #8dc2ff; outline-offset: 2px; }
+.ot-criar-opcao svg, .ot-criar-icone svg { color: #3166a8; }
+.ot-criar-opcao--ativa { border-color: #0870ff; color: #0756bf; background: #eaf3ff; }
+.ot-criar-identidade { display: grid; grid-template-columns: 1fr 1.3fr; gap: 20px; }
+.ot-criar-identidade .ot-cores { align-items: center; gap: 8px; }
+.ot-criar-identidade .ot-cor { width: 24px; height: 24px; }
+.ot-criar-icones { align-items: flex-start; }
+.ot-criar-icone { padding: 7px; }
+.ot-cor--personalizada { background: conic-gradient(#ef4f76, #f8c52b, #70bb32, #0bbbc6, #7951ee, #ef4f76); }
+.ot-criar-etapa { display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; background: #e7f1fd; font-size: 11px; font-weight: 700; }
+.ot-criar-etapa:last-child { background: #dff5e7; }
+.ot-criar-etapa button { display: inline-flex; border: 0; padding: 0; color: inherit; background: transparent; }
+.ot-criar-nova-etapa { display: flex; gap: 8px; }
+.ot-criar-nova-etapa .ot-input { max-width: 270px; }
+.ot-criar-recursos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.ot-criar-recurso { display: flex; align-items: center; gap: 6px; padding: 7px; border: 1px solid var(--ot-borda); border-radius: 7px; background: var(--ot-fundo); font-size: 11px; font-weight: 700; }
+.ot-criar-recurso input { accent-color: #0867e8; }
+.ot-criar-recurso svg { color: #0867e8; flex: 0 0 auto; }
+.ot-criar-nota { display: flex; gap: 8px; margin: 0; color: var(--ot-texto-2); font-size: 11px; }
+.ot-criar-avancado { padding-top: 9px; border-top: 1px solid var(--ot-borda); font-size: 12px; }
+.ot-criar-avancado summary { display: flex; align-items: center; gap: 7px; color: var(--ot-texto); font-weight: 800; cursor: pointer; }
+.ot-criar-avancado summary svg { color: var(--ot-azul); }
+.ot-criar-avancado p { margin: 8px 0 0; color: var(--ot-texto-2); }
+.ot-criar-quadro button:focus-visible { outline: 2px solid #8dc2ff; outline-offset: 2px; }
+.app[data-tema="escuro"] .ot-criar-modelos { background: var(--t-fundo-pagina); }
+.app[data-tema="escuro"] .ot-criar-modelo--ativo, .app[data-tema="escuro"] .ot-criar-opcao--ativa { color: #b6d5ff; background: #153763; }
+.app[data-tema="escuro"] .ot-criar-etapa { color: #cfe4ff; background: #173a63; }
+.app[data-tema="escuro"] .ot-criar-etapa:last-child { background: #144735; }
+@media (max-width: 700px) {
+  .ot-criar-layout { grid-template-columns: 1fr; }
+  .ot-criar-modelos { border-right: 0; border-bottom: 1px solid var(--ot-borda); }
+  .ot-criar-identificacao, .ot-criar-identidade { grid-template-columns: 1fr; }
+  .ot-criar-recursos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ot-criar-nova-etapa { flex-wrap: wrap; }
+}
