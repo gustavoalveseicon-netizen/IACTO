@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
-import { useRegistroAbas } from './AbasModulo.jsx';
+import { useRegistroAbas } from './abasModulo.jsx';
 import Assistente from '../../features/assistente/Assistente.jsx';
 import ReportarProblema from '../../features/reportar-problema/ReportarProblema.jsx';
 import { capturarTela } from '../../features/reportar-problema/captura.js';
