@@ -1,6 +1,6 @@
 // BLOCOS DE ACESSO · pedaços visuais compartilhados por Usuários, Grupos e Módulos (só visual).
 import { MODULOS } from '../dados/acesso.js';
-import { AvatarAdm } from './Blocos.jsx';
+import { AvatarAdm } from './blocos.jsx';
 
 // Avatares sobrepostos com "+N" no final.
 export function PilhaAvatares({ nomes, max = 4, tamanho = 30 }) {

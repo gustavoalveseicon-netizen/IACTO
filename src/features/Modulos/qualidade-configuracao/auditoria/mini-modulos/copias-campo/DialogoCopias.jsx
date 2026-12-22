@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Download, Network, Play } from 'lucide-react';
 import DialogoAud from '../../components/DialogoAud.jsx';
 import { BotaoDev } from '../../components/AvisoDev.jsx';
-import { Campo, Vazio } from '../../components/Blocos.jsx';
+import { Campo, Vazio } from '../../components/blocos.jsx';
 import { SERVICOS_COPIAS } from './dados.js';
 
 // Janela "Auditoria de cópias de campo entre serviços": seleção só visual; análise e relatório mostram o aviso de desenvolvimento.

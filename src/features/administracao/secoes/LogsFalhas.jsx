@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Activity, CircleAlert, Clock3, Eye, EyeOff, FlaskConical, ListChecks, Play, Save, ScrollText, SendHorizontal, UploadCloud } from 'lucide-react';
-import { AvisoVisual, Campo, Indicador, Painel, Selo } from '../components/Blocos.jsx';
+import { AvisoVisual, Campo, Indicador, Painel, Selo } from '../components/blocos.jsx';
 import { FALHAS_RECENTES } from '../dados/operacao.js';
 import '../styles/operacao.css';
 

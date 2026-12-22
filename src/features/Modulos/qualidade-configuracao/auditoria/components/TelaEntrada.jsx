@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, ClipboardCheck, Eye, EyeOff, LockKeyhole } from 'lucide-react';
 import { ambientes } from '../../../../../shared/api/acompanhamentoService.js';
-import { Campo } from './Blocos.jsx';
+import { Campo } from './blocos.jsx';
 
 // Tela de entrada da Auditoria (visual): usuário, senha e ambiente ACTO. "Entrar" só abre o módulo; nenhuma conta é consultada.
 export default function TelaEntrada({ aoEntrar }) {

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Bot, CheckCircle2, Check, Eye, EyeOff, Github, KeyRound, MessageSquareText, RefreshCw, Save, ShieldCheck, Sparkles, Wand2 } from 'lucide-react';
-import { AvisoVisual, Campo, Painel, Selo } from '../components/Blocos.jsx';
+import { AvisoVisual, Campo, Painel, Selo } from '../components/blocos.jsx';
 import { PROVEDORES, USOS_IA } from '../dados/inteligencia.js';
 import '../styles/inteligencia.css';
 

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Crown, Info, Lock, Pencil, Plus, Search, SearchX, Trash2, UserPlus, UserRound } from 'lucide-react';
-import { AvatarAdm, AvisoVisual, Campo, Interruptor, Painel, Selo } from '../components/Blocos.jsx';
-import { ChipsModulos } from '../components/Acesso.jsx';
+import { AvatarAdm, AvisoVisual, Campo, Interruptor, Painel, Selo } from '../components/blocos.jsx';
+import { ChipsModulos } from '../components/acesso.jsx';
 import { GRUPOS_ACESSO, MODULOS_LIBERAVEIS, USUARIOS, grupoPorId, modulosDoUsuario } from '../dados/acesso.js';
 import '../styles/acesso.css';
 

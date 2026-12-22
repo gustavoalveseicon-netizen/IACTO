@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AlertTriangle, Check, GitCompareArrows, Minus, Plus, X } from 'lucide-react';
-import { Indicador, Painel, Selo } from '../../components/Blocos.jsx';
+import { Indicador, Painel, Selo } from '../../components/blocos.jsx';
 import DialogoComparar from './DialogoComparar.jsx';
 import { COLUNAS_EXEMPLO, DIVERGENCIAS_EXEMPLO, INTEGRACOES_EXEMPLO } from './dados.js';
 import './estilos.css';

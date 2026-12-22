@@ -1,5 +1,5 @@
 import { Activity, AppWindow, Clock3, ShieldAlert, UsersRound, Wifi } from 'lucide-react';
-import { AvatarAdm, AvisoVisual, Indicador, Painel, Selo } from '../components/Blocos.jsx';
+import { AvatarAdm, AvisoVisual, Indicador, Painel, Selo } from '../components/blocos.jsx';
 import '../styles/visao-geral.css';
 
 const ONLINE = [

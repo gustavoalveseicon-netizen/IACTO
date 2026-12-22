@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { BrainCircuit, Check, FileCode2, GraduationCap, Pencil, Plus, RefreshCw, Sparkles, Tag, Users, X } from 'lucide-react';
-import { AvisoVisual, AvatarAdm, Painel, Selo } from '../components/Blocos.jsx';
+import { AvisoVisual, AvatarAdm, Painel, Selo } from '../components/blocos.jsx';
 import { AGENTES, PROPOSTAS, SKILLS } from '../dados/inteligencia.js';
 import '../styles/inteligencia.css';
 

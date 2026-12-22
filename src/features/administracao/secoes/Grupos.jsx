@@ -1,6 +1,6 @@
 import { FolderPlus, Info, Pencil, Plus, Trash2, UsersRound } from 'lucide-react';
-import { AvisoVisual, Painel } from '../components/Blocos.jsx';
-import { ChipsModulos, PilhaAvatares } from '../components/Acesso.jsx';
+import { AvisoVisual, Painel } from '../components/blocos.jsx';
+import { ChipsModulos, PilhaAvatares } from '../components/acesso.jsx';
 import { GRUPOS_ACESSO, MODULOS_LIBERAVEIS, usuariosDoGrupo } from '../dados/acesso.js';
 import '../styles/acesso.css';
 

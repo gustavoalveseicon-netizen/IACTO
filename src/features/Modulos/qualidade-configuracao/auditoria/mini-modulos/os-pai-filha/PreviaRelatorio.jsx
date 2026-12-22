@@ -1,5 +1,5 @@
 import { ArrowRight, Check, X } from 'lucide-react';
-import { Selo } from '../../components/Blocos.jsx';
+import { Selo } from '../../components/blocos.jsx';
 import { CAMPOS_EXEMPLO, KPI_EXEMPLO, OS_EXEMPLO } from './dados.js';
 
 // Prévia ilustrativa do relatório do período: KPI de acertos x erros, OSs auditadas e campos comparados.

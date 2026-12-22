@@ -1,7 +1,7 @@
 import { GripVertical, SlidersHorizontal, Trash2 } from 'lucide-react';
 import DialogoAud from '../../components/DialogoAud.jsx';
 import { BotaoDev } from '../../components/AvisoDev.jsx';
-import { Selo } from '../../components/Blocos.jsx';
+import { Selo } from '../../components/blocos.jsx';
 import { COLUNAS_REGRA, REGRAS_STATUS } from './dados.js';
 
 // Janela "Configurar status — Cartas x Catálogo x Fluxo": regras de exemplo; nada é salvo.

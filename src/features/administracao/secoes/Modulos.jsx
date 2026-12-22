@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AppWindow, CheckCircle2, Construction, Search, SearchX, Users } from 'lucide-react';
-import { AvisoVisual, Indicador, Interruptor, Selo } from '../components/Blocos.jsx';
+import { AvisoVisual, Indicador, Interruptor, Selo } from '../components/blocos.jsx';
 import { CATEGORIAS, ESTADOS, MODULOS, USUARIOS } from '../dados/acesso.js';
 import '../styles/acesso.css';
 

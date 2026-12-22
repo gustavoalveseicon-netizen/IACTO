@@ -3,7 +3,7 @@ import { AlertTriangle, BellRing, CirclePause, CirclePlay, Clock3, Link2, Plus, 
 import { useAutenticacao } from '../../../app/autenticacao/AutenticacaoProvider.jsx';
 import { registrarRecebimento, requisitarAviso } from '../../aviso-previo/api.js';
 import { useContagem } from '../../aviso-previo/contagem.js';
-import { Campo, Painel, Selo } from '../components/Blocos.jsx';
+import { Campo, Painel, Selo } from '../components/blocos.jsx';
 import '../styles/operacao.css';
 
 const ROTULOS = { ativa: 'Contagem ativa', pausada: 'Contagem pausada', cancelada: 'Aviso cancelado', encerrada: 'Prazo encerrado' };

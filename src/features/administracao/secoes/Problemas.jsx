@@ -3,7 +3,7 @@ import { Archive, ArchiveRestore, Clock3, Eye, Inbox, Layers, ShieldAlert, User 
 import { useAutenticacao } from '../../../app/autenticacao/AutenticacaoProvider.jsx';
 import { alterarRelato, detalhesRelato, listarRelatos } from '../../reportar-problema/api.js';
 import { rotuloPrioridade } from '../../Modulos/automacao-documentos/inteligencia-organizacional/lib/relatos.js';
-import { AvatarAdm, Indicador, Painel, Selo } from '../components/Blocos.jsx';
+import { AvatarAdm, Indicador, Painel, Selo } from '../components/blocos.jsx';
 import '../styles/inteligencia.css';
 
 const FILTROS = [['aberto', 'Abertos'], ['arquivado', 'Arquivados'], ['todos', 'Todos']];

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FileBarChart, GitCompareArrows, ListChecks, ScanSearch, Search } from 'lucide-react';
-import { Painel, Selo } from '../../components/Blocos.jsx';
+import { Painel, Selo } from '../../components/blocos.jsx';
 import PreviaRelatorio from './PreviaRelatorio.jsx';
 import JanelaOsPaiFilha from './JanelaOsPaiFilha.jsx';
 import './estilos.css';

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { ChevronDown, FileDown, FileJson, FileSpreadsheet, SlidersHorizontal, Table2 } from 'lucide-react';
 import DialogoAud from '../../components/DialogoAud.jsx';
 import { BotaoDev } from '../../components/AvisoDev.jsx';
-import { Selo, Vazio } from '../../components/Blocos.jsx';
+import { Selo, Vazio } from '../../components/blocos.jsx';
 import JanelaConfigurarStatus from './JanelaConfigurarStatus.jsx';
 import { INDEXADORES, LINHAS } from './dados.js';
 

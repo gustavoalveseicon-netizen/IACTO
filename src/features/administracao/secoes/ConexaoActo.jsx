@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Building2, CheckCircle2, Database, Eye, EyeOff, KeyRound, Landmark, RefreshCw, SearchCheck, Server, ShieldCheck, TriangleAlert, UserRound } from 'lucide-react';
-import { AvisoVisual, Campo, Painel, Selo } from '../components/Blocos.jsx';
+import { AvisoVisual, Campo, Painel, Selo } from '../components/blocos.jsx';
 import { AMBIENTES_ACTO } from '../dados/operacao.js';
 import '../styles/operacao.css';
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { GRUPOS, SECOES, secaoPorId } from '../secoes/index.js';
-import { Selo } from '../components/Blocos.jsx';
+import { Selo } from '../components/blocos.jsx';
 import '../styles/base.css';
 
 export default function AdministracaoPage() {

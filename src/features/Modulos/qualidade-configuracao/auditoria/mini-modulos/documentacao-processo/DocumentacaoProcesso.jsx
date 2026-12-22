@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, FileText, Filter, ListChecks, LoaderCircle, LogOut, Search, Workflow, X } from 'lucide-react';
 import { ambientes, entrar, selecionarCliente } from '../../../../../../shared/api/acompanhamentoService.js';
-import { Painel, Selo, Vazio } from '../../components/Blocos.jsx';
+import { Painel, Selo, Vazio } from '../../components/blocos.jsx';
 import { baixarDocumentacao, baixarMapaProcesso } from './documentacaoPdf.js';
 import { carregarDocumentacao, gerarDocumentacao } from './documentacaoService.js';
 import { MODOS } from './dados.js';

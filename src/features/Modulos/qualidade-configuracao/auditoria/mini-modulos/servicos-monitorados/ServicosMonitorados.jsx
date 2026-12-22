@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CalendarClock, Columns3, Download, FileSearch, GitCompareArrows, Plus, Radar, ShieldCheck, ShieldPlus } from 'lucide-react';
-import { Indicador, Painel, Selo, Vazio } from '../../components/Blocos.jsx';
+import { Indicador, Painel, Selo, Vazio } from '../../components/blocos.jsx';
 import { BotaoDev } from '../../components/AvisoDev.jsx';
 import DialogoEleger from './DialogoEleger.jsx';
 import DialogoColunas from './DialogoColunas.jsx';
