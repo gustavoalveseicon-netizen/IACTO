@@ -27,18 +27,19 @@ test('Douglas vê só Home e Automação & Documentos; os demais usuários veem 
   assert.equal(podeAbrir(douglas, 'Administração'), false);
 });
 
-test('Matheus só acessa Auditoria e suas telas internas', () => {
+test('Matheus acessa Home e Auditoria, sem acesso aos demais módulos', () => {
   const matheus = usuarioPorId('matheus-arsenes');
-  assert.deepEqual(abasDoUsuario(matheus).map((aba) => aba.label), ['Qualidade & Configuração']);
+  assert.deepEqual(abasDoUsuario(matheus).map((aba) => aba.label), ['Home', 'Qualidade & Configuração']);
   assert.deepEqual(paginaInicialDoUsuario(matheus), {
     current: 'Auditoria',
     parentCategory: 'Qualidade & Configuração',
   });
+  assert.equal(podeAbrir(matheus, 'Home'), true);
   assert.equal(podeAbrir(matheus, 'Auditoria'), true);
   assert.equal(podeAbrir(matheus, 'QA do fluxo'), true);
   assert.equal(podeAbrir(matheus, 'Qualidade & Configuração'), true);
   assert.equal(podeAbrir(matheus, 'Implantação IA'), false);
-  assert.equal(podeAbrir(matheus, 'Home'), false);
   assert.equal(podeAbrir(matheus, 'Solicitações'), false);
+  assert.equal(podeAbrir(matheus, 'Automação & Documentos'), false);
   assert.equal(podeAbrir(matheus, 'Configuração da conta'), false);
 });

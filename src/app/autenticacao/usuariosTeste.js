@@ -8,7 +8,7 @@ export const USUARIOS_TESTE = [
   { id: 'isis-almeida', nome: 'Isis Almeida', usuario: 'isis.almeida', email: 'isis.almeida@teste.iacto', papel: 'Usuário de teste · administradora', admin: true },
   // `abas` limita o menu lateral (ver acessoAbas.js); sem `abas` o usuário vê todas as abas.
   { id: 'douglas', nome: 'Douglas', usuario: 'douglas', email: 'douglas@teste.iacto', papel: 'Acesso: Home e Automação & Documentos', abas: ['Home', 'Automação & Documentos'] },
-  { id: 'matheus-arsenes', nome: 'Matheus Arsenes', usuario: 'matheus.arsenes', email: 'matheus.arsenes@teste.iacto', papel: 'Acesso de teste: Auditoria', abas: ['Qualidade & Configuração'], modulos: ['auditoria'] },
+  { id: 'matheus-arsenes', nome: 'Matheus Arsenes', usuario: 'matheus.arsenes', email: 'matheus.arsenes@teste.iacto', papel: 'Acesso de teste: Home e Auditoria', abas: ['Home', 'Qualidade & Configuração'], modulos: ['auditoria'] },
 ];
 
 export const usuarioPorId = (id) => USUARIOS_TESTE.find((usuario) => usuario.id === id) || null;
