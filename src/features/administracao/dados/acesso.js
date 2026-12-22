@@ -57,6 +57,7 @@ export const grupoPorId = Object.fromEntries(GRUPOS_ACESSO.map((grupo) => [grupo
 export const USUARIOS = [
   { login: 'gustavo.berreto', nome: 'Gustavo Barreto', email: 'gustavo.berreto@empresa.com.br', perfil: 'admin', grupo: null, ativo: true, criado: '12/03/2025', eu: true },
   { login: 'douglas.martins', nome: 'Douglas Martins', email: 'douglas.martins@empresa.com.br', perfil: 'admin', grupo: null, ativo: true, criado: '12/03/2025' },
+  { login: 'matheus.arsenes', nome: 'Matheus Arsenes', email: 'matheus.arsenes@teste.iacto', perfil: 'usuario', grupo: null, modulos: ['auditoria'], ativo: true, criado: '22/12/2026' },
   { login: 'isis.almeida', nome: 'Isis Almeida', email: 'isis.almeida@empresa.com.br', perfil: 'usuario', grupo: 'implantacao', ativo: true, criado: '21/04/2025' },
   { login: 'marina.souza', nome: 'Marina Souza', email: 'marina.souza@empresa.com.br', perfil: 'usuario', grupo: 'operacao', ativo: true, criado: '02/05/2025' },
   { login: 'carlos.lima', nome: 'Carlos Lima', email: 'carlos.lima@empresa.com.br', perfil: 'usuario', grupo: 'monitoracao', ativo: true, criado: '19/05/2025' },

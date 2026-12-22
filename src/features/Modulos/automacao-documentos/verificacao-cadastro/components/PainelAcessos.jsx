@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { ChevronRight, RefreshCw } from 'lucide-react';
-import { ambientes as AMBIENTES } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { ambientes as AMBIENTES } from '../../../../../shared/api/acompanhamentoService.js';
 import { resumirAcessos } from '../lib/acessos.js';
 
 const ROTULOS = {

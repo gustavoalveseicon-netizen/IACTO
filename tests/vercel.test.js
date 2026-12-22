@@ -50,7 +50,7 @@ test('login e seleção funcionam na mesma instância, não entre instâncias', 
 
 test('rotas que exigem persistência ou fila falham explicitamente', async t => {
   const base = await servidor(t, () => { throw new Error('Rota bloqueada não deve alcançar o app'); });
-  for (const caminho of ['acoes-lote/assumir-avancar', 'acoes-lote/rotinas', 'painel/alertas', 'inteligencia/relatos']) {
+  for (const caminho of ['acoes-lote/assumir-avancar', 'acoes-lote/rotinas', 'painel/alertas', 'inteligencia/relatos', 'aviso-previo/estado', 'reportar-problema/relatos']) {
     const r = await fetch(`${base}/api/index?__iacto_path=${caminho}`);
     assert.equal(r.status, 503);
     assert.match((await r.json()).error, /Indisponível/);

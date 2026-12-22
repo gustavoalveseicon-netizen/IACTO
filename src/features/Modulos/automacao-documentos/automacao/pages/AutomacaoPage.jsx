@@ -1,5 +1,5 @@
 import { ArrowLeft, ClipboardList, Copy, Database, FileInput, FilePlus2, Info, Layers3, Network, Settings2, SlidersHorizontal } from 'lucide-react';
-import CategoriaModulos from '../../../components/CategoriaModulos.jsx';
+import CategoriaModulos from '../../../../../shared/components/CategoriaModulos.jsx';
 import '../../styles/automacao-documentos.css';
 import '../styles/automacao.css';
 

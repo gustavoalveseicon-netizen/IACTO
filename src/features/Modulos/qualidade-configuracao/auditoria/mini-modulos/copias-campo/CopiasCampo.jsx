@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Network, Plus } from 'lucide-react';
-import { Painel, Selo } from '../../components/blocos.jsx';
+import { Painel, Selo } from '../../components/Blocos.jsx';
 import DialogoCopias from './DialogoCopias.jsx';
 import { RESUMO_EXEMPLO } from './dados.js';
 import './estilos.css';

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Activity, CircleAlert, Download, Search, Users } from 'lucide-react';
-import { AvatarAdm, AvisoVisual, Indicador, Painel, Selo } from '../components/blocos.jsx';
+import { AvatarAdm, AvisoVisual, Indicador, Painel, Selo } from '../components/Blocos.jsx';
 import { ATIVIDADES, ICONE_PADRAO, TIPOS_ATIVIDADE } from '../dados/atividades.js';
 import '../styles/atividades.css';
 

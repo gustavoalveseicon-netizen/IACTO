@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowLeft, Ban, Search, ShieldAlert } from 'lucide-react';
-import { ambientes as AMBIENTES } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { ambientes as AMBIENTES } from '../../../../../shared/api/acompanhamentoService.js';
 import ExecucaoVerificacao from '../components/ExecucaoVerificacao.jsx';
 import useConsultas from '../hooks/useConsultas.js';
 import { formatarCpf, normalizarNome, resumirCriterio, validarCriterio } from '../lib/validacao.js';

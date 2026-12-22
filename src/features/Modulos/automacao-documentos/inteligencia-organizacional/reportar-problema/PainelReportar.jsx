@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Loader2, Paperclip, Send, X } from 'lucide-react';
-import { EXTENSOES_ANEXO, LIMITES, formatarTamanho, linhasContexto, motivoRecusaAnexo, validarFormulario } from '../lib/relatos.js';
-import { ambientes } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { EXTENSOES_ANEXO, LIMITES, PRIORIDADES_RELATO, TIPOS_RELATO, formatarTamanho, linhasContexto, motivoRecusaAnexo, validarFormulario } from '../lib/relatos.js';
+import { ambientes } from '../../../../../shared/api/acompanhamentoService.js';
 import { enviarRelato, lerArquivoComoDataUrl } from '../services/relatosService.js';
 import '../styles/reportar-problema.css';
 
@@ -17,7 +17,8 @@ function rotuloAmbiente(ambiente) {
 }
 
 export default function PainelReportar({ sessao, cliente, contexto, onFechar, onExpirou }) {
-  const [titulo, setTitulo] = useState('');
+  const [tipo, setTipo] = useState('problema');
+  const [prioridade, setPrioridade] = useState('media');
   const [descricao, setDescricao] = useState('');
   const [anexos, setAnexos] = useState([]);
   const [avisoAnexos, setAvisoAnexos] = useState('');
@@ -73,7 +74,7 @@ export default function PainelReportar({ sessao, cliente, contexto, onFechar, on
   async function enviar(evento) {
     evento.preventDefault();
     if (trava.current) return;
-    const problema = validarFormulario({ titulo, descricao });
+    const problema = validarFormulario({ descricao, tipo });
     if (problema) { setErro({ mensagem: problema, validacao: true }); return; }
     trava.current = true;
     controlador.current = new AbortController();
@@ -82,7 +83,7 @@ export default function PainelReportar({ sessao, cliente, contexto, onFechar, on
     const navegador = navegadorAtual();
     try {
       const resposta = await enviarRelato(sessao, {
-        titulo: titulo.trim(), descricao: descricao.trim(), contexto, cliente, anexos, navegador,
+        tipo, prioridade, descricao: descricao.trim(), contexto, cliente, anexos, navegador,
       }, { signal: controlador.current.signal });
       if (!montado.current) return;
       setEnviado({ id: resposta?.id, ocultados: Number(resposta?.ocultados) || 0 });
@@ -101,7 +102,7 @@ export default function PainelReportar({ sessao, cliente, contexto, onFechar, on
   }
 
   function novoRelato() {
-    setTitulo(''); setDescricao(''); setAnexos([]); setAvisoAnexos(''); setErro(null); setEnviado(null);
+    setTipo('problema'); setPrioridade('media'); setDescricao(''); setAnexos([]); setAvisoAnexos(''); setErro(null); setEnviado(null);
     setAberturaEm(new Date());
     setViewport(navegadorAtual().viewport);
   }
@@ -118,7 +119,7 @@ export default function PainelReportar({ sessao, cliente, contexto, onFechar, on
             <p className="io-rel-nota">{enviado.ocultados === 1 ? '1 trecho com dado pessoal ou segredo foi ocultado' : `${enviado.ocultados} trechos com dados pessoais ou segredos foram ocultados`} automaticamente antes de gravar.</p>
           )}
           <div className="io-rel-acoes">
-            <button type="button" className="io-rel-botao io-rel-botao--sec" onClick={novoRelato}>Reportar outro problema</button>
+            <button type="button" className="io-rel-botao io-rel-botao--sec" onClick={novoRelato}>Fazer outro relato</button>
             <button type="button" className="io-rel-botao" onClick={onFechar}>Fechar</button>
           </div>
         </section>
@@ -128,7 +129,7 @@ export default function PainelReportar({ sessao, cliente, contexto, onFechar, on
 
   return (
     <form className="io-rel" onSubmit={enviar} noValidate>
-      <p className="io-rel-intro">Descreva o que você estava fazendo e o que aconteceu. As informações da tela abaixo seguem junto com o relato.</p>
+      <p className="io-rel-intro">Reporte um problema ou uma melhoria. As informações da tela abaixo seguem junto com o relato.</p>
 
       <section className="io-rel-contexto" aria-labelledby="io-rel-contexto-titulo">
         <h3 id="io-rel-contexto-titulo">Contexto enviado automaticamente</h3>
@@ -140,15 +141,21 @@ export default function PainelReportar({ sessao, cliente, contexto, onFechar, on
       </section>
 
       <div className="io-rel-campo">
-        <label htmlFor="io-rel-titulo">Título <span className="io-rel-opcional">(opcional)</span></label>
-        <input id="io-rel-titulo" type="text" value={titulo} maxLength={LIMITES.titulo} disabled={enviando}
-          placeholder="Resumo em uma linha" onChange={(evento) => setTitulo(evento.target.value)} />
+        <label htmlFor="io-rel-tipo">Tipo de relato</label>
+        <select id="io-rel-tipo" value={tipo} disabled={enviando} onChange={(evento) => setTipo(evento.target.value)}>
+          {TIPOS_RELATO.map(item => <option key={item} value={item}>{item === 'problema' ? 'Problema' : 'Melhoria'}</option>)}
+        </select>
       </div>
-
       <div className="io-rel-campo">
-        <label htmlFor="io-rel-descricao">Descreva o problema</label>
+        <label htmlFor="io-rel-prioridade">Prioridade</label>
+        <select id="io-rel-prioridade" value={prioridade} disabled={enviando} onChange={(evento) => setPrioridade(evento.target.value)}>
+          {PRIORIDADES_RELATO.map(([valor, rotulo]) => <option key={valor} value={valor}>{rotulo}</option>)}
+        </select>
+      </div>
+      <div className="io-rel-campo">
+        <label htmlFor="io-rel-descricao">{tipo === 'problema' ? 'Descreva o problema' : 'Descreva a melhoria'}</label>
         <textarea id="io-rel-descricao" value={descricao} maxLength={LIMITES.descricao} disabled={enviando} required
-          aria-describedby="io-rel-contador" placeholder="O que você estava fazendo e o que aconteceu?"
+          aria-describedby="io-rel-contador" placeholder={tipo === 'problema' ? 'O que você estava fazendo e o que aconteceu?' : 'Conte o que poderia ser melhorado e como.'}
           onChange={(evento) => setDescricao(evento.target.value)} />
         <span id="io-rel-contador" className="io-rel-contador" data-perto={restantes <= 200 ? '' : undefined}>
           {descricao.length}/{LIMITES.descricao} caracteres

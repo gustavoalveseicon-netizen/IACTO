@@ -7,8 +7,7 @@ import { ProvedorAvisoDev, BotaoDev } from '../components/AvisoDev.jsx';
 import TelaEntrada from '../components/TelaEntrada.jsx';
 import '../styles/auditoria.css';
 
-// Módulo "Auditoria" (visual): tela de entrada, faixa de apresentação, cartões das ferramentas e o painel de cada uma.
-// Nada aqui lê ou grava no ACTO: ações que fariam isso mostram o aviso "Serviço em desenvolvimento" (components/AvisoDev.jsx).
+// Módulo "Auditoria": tela de entrada, ferramentas e painel de cada uma. Documentação e Processo usa sessão ACTO própria para leituras ao vivo.
 // Cada ferramenta é um mini-módulo com pasta própria em ../mini-modulos (registro em mini-modulos/index.js).
 export default function AuditoriaPage({ onBack, onAbrirQa }) {
   const [entrou, setEntrou] = useState(false);

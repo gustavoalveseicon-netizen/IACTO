@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { CalendarDays, Eye, EyeOff, FileBarChart, Play, ScanSearch, Search } from 'lucide-react';
 import DialogoAud from '../../components/DialogoAud.jsx';
 import { BotaoDev } from '../../components/AvisoDev.jsx';
-import { Selo, Vazio } from '../../components/blocos.jsx';
+import { Selo, Vazio } from '../../components/Blocos.jsx';
 import PreviaRelatorio from './PreviaRelatorio.jsx';
 import { SERVICOS_PAI } from './dados.js';
 

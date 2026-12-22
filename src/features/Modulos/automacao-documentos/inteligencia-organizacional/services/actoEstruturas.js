@@ -1,4 +1,4 @@
-import { request, ErroApi } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { request, ErroApi } from '../../../../../shared/api/acompanhamentoService.js';
 
 // Nome usado pelas telas portadas do IACTO original.
 export const ErroHttp = ErroApi;

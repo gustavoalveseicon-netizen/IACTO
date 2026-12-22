@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, LogOut, UserCheck } from 'lucide-react';
-import { ambientes, entrar, ErroApi, sair } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { ambientes, entrar, ErroApi, sair } from '../../../../../shared/api/acompanhamentoService.js';
 import LocalizarCadastro from '../components/LocalizarCadastro.jsx';
 import SelecaoAmbientes from '../components/SelecaoAmbientes.jsx';
 import ExecucaoVerificacao from '../components/ExecucaoVerificacao.jsx';

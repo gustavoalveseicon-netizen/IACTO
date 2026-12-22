@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { GRUPOS, SECOES, secaoPorId } from '../secoes/index.js';
-import { Selo } from '../components/blocos.jsx';
+import { Selo } from '../components/Blocos.jsx';
 import '../styles/base.css';
 
-// Aba "Administração" (só administradores). Hoje é toda VISUAL: menu de seções à esquerda e o conteúdo da seção à direita.
-// As seções ficam em ../secoes (registro em secoes/index.js); nada aqui chama servidor.
 export default function AdministracaoPage() {
   const [ativaId, setAtivaId] = useState(SECOES[0].id);
   const ativa = secaoPorId(ativaId);
@@ -20,7 +18,7 @@ export default function AdministracaoPage() {
           <h1>Administração</h1>
           <p>Controle quem entra no IACTO, o que cada pessoa pode usar e como o ambiente funciona.</p>
         </div>
-        <div className="adm-cabeca-selos"><Selo tom="info">Somente administradores</Selo><Selo tom="neutro">Tela ilustrativa</Selo></div>
+        <div className="adm-cabeca-selos"><Selo tom="info">Somente administradores</Selo><Selo tom="neutro">{['aviso-previo', 'problemas'].includes(ativaId) ? 'Teste local em memória' : 'Tela ilustrativa'}</Selo></div>
       </header>
 
       <div className="adm-corpo">

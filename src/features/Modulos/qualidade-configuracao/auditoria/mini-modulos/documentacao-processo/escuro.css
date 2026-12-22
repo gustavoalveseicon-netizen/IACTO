@@ -22,3 +22,6 @@
 .app[data-tema="escuro"] .aud-doc-gerar { --cor: #f0b024; --fundo: rgba(240, 176, 36, .15); border-color: var(--t-borda); background: var(--t-superficie-2); box-shadow: none; }
 .app[data-tema="escuro"] .aud-doc-gerar--bpmn { --cor: #c493ff; --fundo: rgba(180, 107, 255, .16); }
 .app[data-tema="escuro"] .aud-doc-nota { border-left-color: #f0b024; background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-doc-auth-form { border-color: var(--t-borda); background: var(--t-superficie-2); }
+.app[data-tema="escuro"] .aud-doc-auth-form input, .app[data-tema="escuro"] .aud-doc-auth-form select { border-color: var(--t-borda-forte); color: var(--t-texto); background: #050d1b; color-scheme: dark; }
+.app[data-tema="escuro"] .aud-doc-conexao { border-color: var(--t-borda); background: var(--t-superficie-2); }

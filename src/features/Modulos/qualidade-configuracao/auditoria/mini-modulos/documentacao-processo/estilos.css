@@ -1,5 +1,22 @@
 /* Documentação e Processo · prefixo aud-doc- */
 .aud-doc { display: grid; gap: 18px; }
+.aud-doc-auth { display: grid; place-items: center; padding: 18px 0; }
+.aud-doc-auth-form { display: grid; gap: 12px; width: min(460px, 100%); padding: 22px; border: 1px solid var(--aud-borda); border-radius: 16px; background: var(--aud-superficie-2); }
+.aud-doc-auth-form h3 { margin: 0; color: var(--aud-texto); font-size: 17px; }
+.aud-doc-auth-form > p { margin: -6px 0 2px; color: var(--aud-texto-3); font-size: 12.5px; line-height: 1.5; }
+.aud-doc-auth-form input, .aud-doc-auth-form select { min-height: 39px; padding: 8px 10px; border: 1px solid var(--aud-borda); border-radius: 10px; color: var(--aud-texto); background: var(--aud-superficie); }
+.aud-doc-clientes { display: grid; gap: 8px; }
+.aud-doc-clientes .aud-btn { justify-content: flex-start; }
+.aud-doc-conexao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border: 1px solid var(--aud-borda); border-radius: 12px; color: var(--aud-texto-2); background: var(--aud-superficie-2); font-size: 12.5px; }
+.aud-doc-conexao strong { color: var(--aud-texto); }
+.aud-doc-conexao .aud-btn { min-height: 31px; }
+.aud-doc-limite { display: block; margin-top: 9px; color: var(--aud-texto-3); font-size: 11px; }
+.aud-doc-nota--curta { padding: 9px 12px; font-size: 12px; }
+.aud-doc-status, .aud-doc-erro, .aud-doc-acesso-nota { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 0; color: var(--aud-texto-2); font-size: 12.5px; }
+.aud-doc-erro { color: var(--aud-vermelho); }
+.aud-doc-acesso-nota { justify-content: center; color: var(--aud-texto-3); font-size: 11.5px; }
+.aud-doc-spinner { animation: aud-doc-girar 1s linear infinite; }
+@keyframes aud-doc-girar { to { transform: rotate(360deg); } }
 
 /* Buscar por */
 .aud-doc-modo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; border: 1px solid var(--aud-borda); border-radius: 14px; background: var(--aud-superficie-2); }

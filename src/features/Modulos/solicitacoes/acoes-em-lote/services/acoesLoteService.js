@@ -1,4 +1,4 @@
-import { request } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { request } from '../../../../../shared/api/acompanhamentoService.js';
 
 const BASE = '/api/acoes-lote';
 export function apiLote(sessao, caminho, { method = 'GET', body, signal, timeoutMs } = {}) {

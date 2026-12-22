@@ -1,5 +1,5 @@
 import { ClipboardCheck, Code2, Eye, HeartPulse, Info, Layers3 } from 'lucide-react';
-import CategoriaModulos from '../../components/CategoriaModulos.jsx';
+import CategoriaModulos from '../../../../shared/components/CategoriaModulos.jsx';
 
 function IconeMonitor({ size, ...props }) {
   return (

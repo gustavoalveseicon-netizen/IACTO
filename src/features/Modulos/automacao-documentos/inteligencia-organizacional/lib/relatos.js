@@ -3,6 +3,15 @@
 
 export const MODULO_RELATOS = 'Inteligência Organizacional';
 export const SIGLA_MODULO = 'INO';
+export const TIPOS_RELATO = Object.freeze(['problema', 'melhoria']);
+export const PRIORIDADES_RELATO = Object.freeze([
+  ['baixa', 'Baixa'], ['media', 'Média'], ['alta', 'Alta'], ['urgente', 'Urgente'],
+]);
+
+export function rotuloPrioridade(prioridade) {
+  if (prioridade == null) return 'Não informada';
+  return PRIORIDADES_RELATO.find(([valor]) => valor === prioridade)?.[1] ?? String(prioridade);
+}
 
 export const LIMITES = Object.freeze({
   descricao: 5000,
@@ -110,9 +119,9 @@ export function ocultarSensiveis(valor) {
   return { texto, total };
 }
 
-export function validarFormulario({ titulo = '', descricao = '' } = {}) {
+export function validarFormulario({ titulo = '', descricao = '', tipo = 'problema' } = {}) {
   const texto = String(descricao).trim();
-  if (!texto) return 'Descreva o problema.';
+  if (!texto) return tipo === 'melhoria' ? 'Descreva a melhoria.' : 'Descreva o problema.';
   if (texto.length > LIMITES.descricao) return `Descrição muito longa (máx. ${LIMITES.descricao} caracteres).`;
   if (String(titulo).trim().length > LIMITES.titulo) return `Título muito longo (máx. ${LIMITES.titulo} caracteres).`;
   return '';

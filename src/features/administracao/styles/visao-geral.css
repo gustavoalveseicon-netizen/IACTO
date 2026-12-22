@@ -1,4 +1,12 @@
 /* ADMINISTRAÇÃO · Visão geral: pendências e barras de uso dos módulos. */
+.adm-grade--indicadores .adm-indicador { display: grid; min-height: 172px; align-content: start; gap: 14px; padding: 20px; transition: transform .16s ease, box-shadow .16s ease; }
+.adm-grade--indicadores .adm-indicador:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(28, 70, 130, .12); }
+.adm-grade--indicadores .adm-indicador-icone { width: 48px; height: 48px; border-radius: 15px; }
+.adm-grade--indicadores .adm-indicador > div { min-width: 0; }
+.adm-grade--indicadores .adm-indicador-rotulo { font-size: 13px; line-height: 1.35; }
+.adm-grade--indicadores .adm-indicador strong { margin: 3px 0 2px; font-size: 32px; }
+.adm-grade--indicadores .adm-indicador small { display: block; font-size: 12px; line-height: 1.4; }
+.app[data-tema="escuro"] .adm-grade--indicadores .adm-indicador:hover { box-shadow: 0 12px 26px rgba(0, 0, 0, .24); }
 .adm-atencao { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .adm-atencao li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #e6eef7; border-radius: 12px; background: var(--adm-superficie-2); font-size: 13px; }
 .adm-atencao .adm-selo { flex: 0 0 auto; min-width: 66px; justify-content: center; }

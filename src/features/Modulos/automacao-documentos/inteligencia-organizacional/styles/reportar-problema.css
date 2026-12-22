@@ -9,9 +9,9 @@
 .io-rel-campo { display: grid; gap: 5px; }
 .io-rel-campo label, .io-rel-anexos-titulo { font-size: 12px; font-weight: 700; }
 .io-rel-opcional { color: #8799a6; font-weight: 400; }
-.io-rel-campo input, .io-rel-campo textarea { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #cddbe6; border-radius: 9px; color: inherit; background: #fff; font: inherit; }
+.io-rel-campo input, .io-rel-campo select, .io-rel-campo textarea { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #cddbe6; border-radius: 9px; color: inherit; background: #fff; font: inherit; }
 .io-rel-campo textarea { min-height: 120px; resize: vertical; }
-.io-rel-campo input:focus-visible, .io-rel-campo textarea:focus-visible { outline: 2px solid #008b9e; outline-offset: -1px; }
+.io-rel-campo input:focus-visible, .io-rel-campo select:focus-visible, .io-rel-campo textarea:focus-visible { outline: 2px solid #008b9e; outline-offset: -1px; }
 .io-rel-contador { justify-self: end; color: #8799a6; font-size: 11px; }
 .io-rel-contador[data-perto] { color: #805610; font-weight: 700; }
 .io-rel-anexos { display: grid; gap: 8px; }

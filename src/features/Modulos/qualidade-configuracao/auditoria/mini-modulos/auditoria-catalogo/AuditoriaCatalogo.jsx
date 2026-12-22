@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Boxes, Building2, FileSearch, FileText, FolderTree, Globe, Info, LibraryBig, ListChecks, Table2, TriangleAlert, Users, Workflow } from 'lucide-react';
-import { Painel, Selo, Indicador } from '../../components/blocos.jsx';
+import { Painel, Selo, Indicador } from '../../components/Blocos.jsx';
 import { BotaoDev } from '../../components/AvisoDev.jsx';
 import JanelaCartasCatalogo from './JanelaCartasCatalogo.jsx';
 import { ITENS_VERIFICADOS, RESUMO_EXEMPLO } from './dados.js';

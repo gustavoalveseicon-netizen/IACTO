@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ambientes, entrar, selecionarCliente } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { ambientes, entrar, selecionarCliente } from '../../../../../shared/api/acompanhamentoService.js';
 
 export default function AcessoActo({ onPronto, descricao = 'Use sua própria conta. As OSs serão assumidas para o executor identificado neste login.' }) {
   const [usuario, setUsuario] = useState('');

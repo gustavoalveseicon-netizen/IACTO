@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { BookOpen, ChevronRight, Download, ExternalLink, Lightbulb, Search } from 'lucide-react';
-import { Painel, Selo } from '../components/blocos.jsx';
+import { Painel, Selo } from '../components/Blocos.jsx';
 import { ARMADILHAS, DOCUMENTOS, GRUPOS_API } from '../dados/documentacao.js';
 import '../styles/documentacao.css';
 

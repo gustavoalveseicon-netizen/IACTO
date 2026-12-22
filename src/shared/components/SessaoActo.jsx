@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, LogOut } from 'lucide-react';
-import { ambientes, entrar, ErroApi, sair, selecionarCliente } from '../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
-import '../monitoracao-saude-ambiente/acompanhamento-os/styles/acompanhamento.css';
+import { ambientes, entrar, ErroApi, sair, selecionarCliente } from '../api/acompanhamentoService.js';
+import '../../features/Modulos/monitoracao-saude-ambiente/acompanhamento-os/styles/acompanhamento.css';
 
 // Entrada comum dos módulos que usam a conta ACTO do usuário: login, escolha do cliente e sessão.
 // Depois do cliente definido, `children({ session, cliente, expirar, trocarCliente })` desenha o módulo.
-export default function SessaoActo({ titulo, eyebrow, descricao, icone: Icone, onBack, rotuloVoltar = 'Voltar', children }) {
+export default function SessaoActo({ titulo, eyebrow, descricao, icone: Icone, onBack, rotuloVoltar = 'Voltar', exigirCliente = true, compacto = false, children }) {
   const [session, setSession] = useState(null);
   const [cliente, setCliente] = useState(null);
   const [usuario, setUsuario] = useState('');
@@ -52,7 +52,7 @@ export default function SessaoActo({ titulo, eyebrow, descricao, icone: Icone, o
       autenticou = true;
       setSenha('');
       setSession(novaSessao);
-      if (novaSessao.clientes.length === 1 || (novaSessao.preEscopado && novaSessao.clientes.length)) {
+      if (exigirCliente && (novaSessao.clientes.length === 1 || (novaSessao.preEscopado && novaSessao.clientes.length))) {
         await escolherCliente(novaSessao, novaSessao.clientes[0], controller);
       }
     } catch (error) {
@@ -100,33 +100,38 @@ export default function SessaoActo({ titulo, eyebrow, descricao, icone: Icone, o
   const podeTrocar = Boolean(session && session.clientes.length > 1);
 
   return (
-    <div className="aos">
-      <button className="aos-back" onClick={onBack}><ArrowLeft size={16} /> {rotuloVoltar}</button>
-      <header className="aos-heading">
-        <span className="aos-heading-icon"><Icone size={23} /></span>
-        <div><span className="eyebrow">{eyebrow}</span><h1>{titulo}</h1><p>{descricao}</p></div>
-        {session && (
-          <div className="aos-logout" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            {cliente && <span className="io-cliente" title="Cliente ativo">{cliente.chave || 'Cliente'}</span>}
-            {podeTrocar && cliente && <button className="aos-secondary" onClick={() => { setCliente(null); setErro(''); }} disabled={carregando}>Trocar cliente</button>}
-            <button className="aos-secondary" onClick={encerrarSessao} disabled={carregando}><LogOut size={15} /> Sair do ACTO</button>
-          </div>
-        )}
-      </header>
+    <div className={`aos${compacto ? ' aos--compacto' : ''}`}>
+      {compacto ? (session && <details className="aos-conta-compacta">
+        <summary>Conta ACTO</summary>
+        <div><span>{session.usuario}</span><button className="aos-secondary" onClick={encerrarSessao} disabled={carregando}><LogOut size={15} /> Sair do ACTO</button></div>
+      </details>) : <>
+        <button className="aos-back" onClick={onBack}><ArrowLeft size={16} /> {rotuloVoltar}</button>
+        <header className="aos-heading">
+          <span className="aos-heading-icon"><Icone size={23} /></span>
+          <div><span className="eyebrow">{eyebrow}</span><h1>{titulo}</h1><p>{descricao}</p></div>
+          {session && (
+            <div className="aos-logout" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {cliente && <span className="io-cliente" title="Cliente ativo">{cliente.chave || 'Cliente'}</span>}
+              {podeTrocar && cliente && <button className="aos-secondary" onClick={() => { setCliente(null); setErro(''); }} disabled={carregando}>Trocar cliente</button>}
+              <button className="aos-secondary" onClick={encerrarSessao} disabled={carregando}><LogOut size={15} /> Sair do ACTO</button>
+            </div>
+          )}
+        </header>
+      </>}
 
       {erro && <div className="aos-error" role="alert">{erro}</div>}
 
       {!session ? (
         <form className="aos-login aos-box" onSubmit={fazerLogin}>
           <h2>Entre na sua conta ACTO</h2>
-          <p>Use suas credenciais ACTO para escolher o cliente. As consultas usam a sua conta e respeitam as suas permissões.</p>
+          <p>{exigirCliente ? 'Use suas credenciais ACTO para escolher o cliente. As consultas usam a sua conta e respeitam as suas permissões.' : 'Use sua conta ACTO pessoal para conectar a Ísis. Não é necessário escolher um cliente aqui.'}</p>
           <label>Usuário<input value={usuario} onChange={(event) => setUsuario(event.target.value)} autoComplete="username" required /></label>
           <label>Senha<input type="password" value={senha} onChange={(event) => setSenha(event.target.value)} autoComplete="current-password" required /></label>
           <label>Ambiente<select value={ambiente} onChange={(event) => setAmbiente(event.target.value)}>{ambientes.map((item) => <option key={item.key} value={item.key}>{item.label}</option>)}</select></label>
           <button className="aos-primary" type="submit" disabled={carregando || !usuario.trim() || !senha}>{carregando ? 'Autenticando...' : 'Entrar'}</button>
           <p className="aos-muted">O servidor do IACTO React deve estar em execução.</p>
         </form>
-      ) : !cliente ? (
+      ) : exigirCliente && !cliente ? (
         <section className="aos-box aos-selection">
           <h2>Selecione o cliente</h2>
           <p>Conta ACTO: {session.usuario}</p>

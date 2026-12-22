@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Bell, Download, LogOut, PanelLeftClose, PanelLeftOpen, Play, Printer, Square } from 'lucide-react';
 import { useAutenticacao } from '../../../../../app/autenticacao/AutenticacaoProvider.jsx';
-import { ambientes, request, sair, selecionarCliente } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { ambientes, request, sair, selecionarCliente } from '../../../../../shared/api/acompanhamentoService.js';
 import AcessoActo from '../../acoes-em-lote/components/AcessoActo.jsx';
 import usePainel from '../hooks/usePainel.js';
 import ResultadosPainel from '../components/ResultadosPainel.jsx';

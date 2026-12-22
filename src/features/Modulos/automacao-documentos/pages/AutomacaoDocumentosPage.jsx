@@ -1,5 +1,5 @@
 import { Database, FileStack, Info, Layers3, Network, Settings2, UserRoundCheck } from 'lucide-react';
-import CategoriaModulos from '../../components/CategoriaModulos.jsx';
+import CategoriaModulos from '../../../../shared/components/CategoriaModulos.jsx';
 import '../styles/automacao-documentos.css';
 
 function IlustracaoAutomacao() {

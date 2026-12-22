@@ -43,6 +43,7 @@
 .adm-aviso-botoes .adm-btn--primario, .adm-aviso-botoes .adm-btn--perigo { grid-column: 1 / -1; min-height: 42px; }
 .adm-aviso-nota { display: flex; align-items: flex-start; gap: 7px; margin: 0; color: var(--adm-texto-3); font-size: 12px; line-height: 1.45; }
 .adm-aviso-nota svg { flex: 0 0 auto; margin-top: 1px; color: var(--adm-laranja); }
+.adm-aviso-erro { padding: 10px 12px; border-radius: 10px; color: #a22920; background: #fff0ee; font-size: 13px; }
 
 /* Aviso prévio · janela de prévia */
 .adm-janela { overflow: hidden; border: 1px solid var(--adm-borda); border-radius: 14px; background: #eef3f9; box-shadow: 0 10px 26px rgba(28, 70, 130, .12); }

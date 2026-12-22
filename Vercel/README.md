@@ -11,6 +11,7 @@ Publique a raiz `IACTO-REACT` como projeto Vite, com build `npm run build` e sa�
 - No Hobby uma Function pode durar até 300 segundos. Uma auditoria maior pode ser interrompida e não é retomada. O tamanho de requisições e respostas também está sujeito aos limites da plataforma.
 - As rotas de filas e execução de Ações em Lote estão bloqueadas, pois a execução em segundo plano e a deduplicação não são confiáveis sem estado compartilhado. Consultas de serviços e OS continuam disponíveis, sujeitas à sessão.
 - Rotinas, alertas, relatos e anexos estão bloqueados com aviso HTTP 503; não são salvos nem executados. Não simula salvamento. Para esses recursos é necessário redesenho com armazenamento e processamento persistentes.
+- Aviso prévio de atualização também está bloqueado: a implementação local usa memória de uma única instância e login de teste, inadequados para um aviso global real na Vercel.
 - Esta configuração não garante que o projeto completo funcione na Vercel. Teste o deploy real e o acesso de rede às APIs com suas credenciais; testes locais simulados não comprovam login corporativo. A aplicação de teste não foi preparada para exposição pública irrestrita.
 
 Fontes: [Functions](https://vercel.com/docs/functions), [limites](https://vercel.com/docs/functions/limitations) e [cron no Hobby](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing).

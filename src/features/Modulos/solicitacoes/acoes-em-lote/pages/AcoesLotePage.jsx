@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Layers, LogOut } from 'lucide-react';
-import { ErroApi, sair } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { ErroApi, sair } from '../../../../../shared/api/acompanhamentoService.js';
 import AcessoActo from '../components/AcessoActo.jsx';
 import FiltrosLote from '../components/FiltrosLote.jsx';
 import ResultadoLote from '../components/ResultadoLote.jsx';

@@ -1,5 +1,5 @@
 import { BarChart3, FilePlus2, Grid2X2, Info, Layers3, ListChecks } from 'lucide-react';
-import CategoriaModulos from '../../components/CategoriaModulos.jsx';
+import CategoriaModulos from '../../../../shared/components/CategoriaModulos.jsx';
 import '../styles/solicitacoes.css';
 
 function IlustracaoSolicitacoes() {

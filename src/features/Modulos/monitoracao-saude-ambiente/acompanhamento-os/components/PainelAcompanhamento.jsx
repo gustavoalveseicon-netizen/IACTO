@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Activity, CircleAlert, Pause, Play } from 'lucide-react';
-import { buscarEtapas, buscarTotais, ErroApi } from '../services/acompanhamentoService.js';
-import { alternarEtapa, etapasComQuantidade, quantidadesPorEtapa, registrarNaSerie, TAMANHO_PAGINA, valorDaEtapa } from '../utils/consulta.js';
+import { buscarEtapas, buscarTotais, ErroApi } from '../../../../../shared/api/acompanhamentoService.js';
+import { alternarEtapa, etapasComQuantidade, quantidadesPorEtapa, registrarNaSerie, TAMANHO_PAGINA, valorDaEtapa } from '../../../../../shared/utils/consulta.js';
 
 const CORES = ['#008f9d', '#dd991b', '#8a5bd1', '#df6680'];
 const hora = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, ClipboardCheck, Copy, Layers3 } from 'lucide-react';
-import { ErroApi } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { ErroApi } from '../../../../../shared/api/acompanhamentoService.js';
 import { carregarGrid, compararOs, dataValida, filtrarPorData } from './consultaDuplicadas.js';
 import { nomeStatus, statusOs } from './statusOs.js';
 import './verificacao-os-duplicada.css';

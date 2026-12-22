@@ -2,6 +2,15 @@
 
 Projeto independente com interface React e servidor próprio para comunicação com o ACTO. O Hub IACTO antigo não precisa ser iniciado.
 
+## Organização do código
+
+- `src/app/`: composição da aplicação, autenticação, layout e tema.
+- `src/features/`: áreas independentes da interface e seus módulos de domínio.
+- `src/shared/`: componentes, API e utilidades usados por mais de um módulo.
+- `src/features/Modulos/`: interfaces organizadas por categoria e módulo.
+- `server/`, `api/` e `Vercel/`: integração e publicação do backend próprio.
+- `.env.example`: modelo das configurações públicas. Credenciais e chaves permanecem no servidor.
+
 ## Executar
 
 ```sh
@@ -72,7 +81,9 @@ A leitura ocorre em páginas. Se o total de OSs mudar, a consulta continua com u
 
 Se o ACTO não informar as colunas em alguma página, campos dinâmicos reconhecidos nas OSs são apresentados por código e um aviso informa que a lista de campos pode estar incompleta. Se faltarem as OSs ou o total necessário para paginar, a consulta é interrompida com uma mensagem específica.
 
-As abas laterais de reporte de problemas e do assistente são prévias nos demais módulos: não enviam relatos nem respondem perguntas enquanto esses serviços estão em desenvolvimento. Dentro da Inteligência Organizacional elas abrem painéis funcionais (veja abaixo).
+A aba lateral **Reportar** permite registrar problema ou melhoria **de teste** com prioridade baixa, média, alta ou urgente na memória do servidor Node local e os mostra em Administração → Problemas reportados. A prioridade inicial é média; relatos antigos sem prioridade aparecem como não informada. Não envia e-mail; os dados desaparecem ao reiniciar. Capturas e anexos não são filtrados, e as contas de teste não são autenticação real: não use dados sensíveis. Dentro da Inteligência Organizacional, o reporte continua usando o painel próprio (veja abaixo).
+
+O **Assistente IACTO** responde localmente a perguntas de localização de algumas telas, como QA do fluxo e Verificação de OS duplicada, e só navega depois da confirmação, respeitando as abas permitidas à conta. É uma lista limitada de perguntas, não uma IA local. Na conversa geral com a Ísis, perguntas de localização reconhecidas também oferecem navegação por botão ou confirmação por texto. Perguntas não reconhecidas podem ser encaminhadas à **Ísis**, usando login pessoal ACTO e autorização da conta corporativa GitHub; é preciso enviar a pergunta manualmente após conectar. No assistente geral não é preciso selecionar cliente; os módulos que precisam de cliente continuam solicitando essa escolha. A pergunta e um guia de funcionalidades filtrado pelas permissões da conta são enviados ao Copilot corporativo; a tela não é enviada pelo assistente geral. Não inclua dados sensíveis. O guia é mantido em `src/features/assistente/conhecimento.js` e deve ser atualizado quando módulos ou suas limitações mudarem. Na Inteligência Organizacional, o acesso à Ísis específica do módulo continua disponível pelo assistente.
 
 ## Inteligência Organizacional
 
@@ -85,13 +96,13 @@ Em **Automação & Documentos → Inteligência Organizacional**, entre com a co
 | `exportacao/` | Exportação de estruturas e dados em CSV (UTF-8 com BOM, separador `;`, partes dentro do limite de linhas do Excel) |
 | `detalhes/` e `edicao/` | Tela 2: árvore, abas Integrantes/Local/Serviço/Entidade, pesquisa de vínculos, ações em lote (leitura) e edição |
 | `isis/` | Assistente Ísis (aba "?") |
-| `reportar-problema/` | Reportar problema (aba "!") |
+| `reportar-problema/` | Reportar problema ou melhoria (aba "!") |
 | `services/`, `lib/`, `styles/` | Acesso ao ACTO, regras puras e estilos |
 
 - **Edição grava no ACTO**: renomear, criar subestrutura, excluir (com motivo), grupo de trabalho, operadores na distribuição, integrantes, locais e entidades. Uma gravação por vez, sem repetição automática, com releitura depois de qualquer tentativa; quando não é possível saber se o ACTO aplicou a alteração, a tela informa que o resultado é incerto. Serviços são alterados no fluxo do serviço, não aqui.
 - **Servidor**: `POST /api/inteligencia/acto` é um proxy restrito a uma lista fixa de método + caminho (`server/inteligencia/proxyActo.js`); qualquer outro endpoint é recusado (403). Recusas explícitas do ACTO voltam como 422 e falhas de servidor/rede como 502.
 - **Ísis**: conexão pela conta GitHub Enterprise da Eicon de cada pessoa (device flow). O token do GitHub fica só em memória na sessão do servidor e nunca chega ao navegador; sair da conta ACTO ou reiniciar o servidor exige reconectar. Variáveis: `GHE_HOST`, `GHE_API`, `GHE_CHAT`, `GHE_CLIENT_ID`, `GHE_PERMITIR_HTTP`, `GHE_HOSTS_PERMITIDOS`, `GHE_SILENCIO_MS`, `GHE_TETO_MS`, `GHE_TIMEOUT_MS`. Atrás de nginx, desligue o buffering da rota (o servidor envia `X-Accel-Buffering: no`). O contexto da tela é filtrado (CPF, e-mail, tokens etc.) antes de sair.
-- **Reportar problema**: os relatos ficam em arquivo local (`data/relatos/relatos.jsonl`, pasta configurável por `IACTO_DADOS_DIR`; ignorada pelo Git), com ID `INO-0001`, limites de tamanho/anexos do original, ocultação de dados pessoais e limite de 6 envios a cada 10 minutos por sessão. Notificação opcional por `IACTO_RELATOS_WEBHOOK_URL` (https, formato Teams). Ainda sem captura de tela, e-mail, Azure DevOps ou tela de Admin para consultar os relatos.
+- **Reportar**: os relatos de problemas ou melhorias, com prioridade, ficam em arquivo local (`data/relatos/relatos.jsonl`, pasta configurável por `IACTO_DADOS_DIR`; ignorada pelo Git), com ID `INO-0001`, limites de tamanho/anexos do original, ocultação de dados pessoais e limite de 6 envios a cada 10 minutos por sessão. Notificação opcional por `IACTO_RELATOS_WEBHOOK_URL` (https, formato Teams). Ainda sem captura de tela, e-mail, Azure DevOps ou tela de Admin para consultar os relatos.
 - **Limitações**: sem a carga agendada do original, os totais e a pesquisa de vínculos consultam o ACTO estrutura por estrutura (até 5 em paralelo) e podem demorar em clientes grandes; o resultado fica em cache de 10 minutos nesta sessão do navegador. Ações em lote da Tela 2 cobrem só os passos de leitura, como no original.
 
 ## Verificação de Cadastro

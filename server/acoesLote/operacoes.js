@@ -1,5 +1,5 @@
 import { ErroActo } from '../acto.js';
-import { corpoConsulta, normalizarTexto } from '../../src/features/Modulos/monitoracao-saude-ambiente/acompanhamento-os/utils/consulta.js';
+import { corpoConsulta, normalizarTexto } from '../../src/shared/utils/consulta.js';
 
 export const identificadorValido = valor => ['string', 'number'].includes(typeof valor) && /^[1-9]\d{0,19}$/.test(String(valor));
 export const chaveItem = item => `${item.codCatalogo}:${item.seqFluxo}`;

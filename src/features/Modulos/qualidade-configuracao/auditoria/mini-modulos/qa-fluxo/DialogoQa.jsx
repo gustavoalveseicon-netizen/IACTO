@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { ListChecks, Search } from 'lucide-react';
 import DialogoAud from '../../components/DialogoAud.jsx';
 import { BotaoDev } from '../../components/AvisoDev.jsx';
-import { Vazio } from '../../components/blocos.jsx';
+import { Vazio } from '../../components/Blocos.jsx';
 import { SERVICOS_QA } from './dados.js';
 
 const normalizar = (texto) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

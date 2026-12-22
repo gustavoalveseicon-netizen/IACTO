@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Network } from 'lucide-react';
-import SessaoActo from '../../../components/SessaoActo.jsx';
-import { useAbasModulo } from '../../../../../app/layout/abasModulo.jsx';
+import SessaoActo from '../../../../../shared/components/SessaoActo.jsx';
+import { useAbasModulo } from '../../../../../app/layout/AbasModulo.jsx';
 import TelaEstruturas from '../estruturas/TelaEstruturas.jsx';
 import TelaDetalhes from '../detalhes/TelaDetalhes.jsx';
 import DialogoExportacao from '../exportacao/DialogoExportacao.jsx';

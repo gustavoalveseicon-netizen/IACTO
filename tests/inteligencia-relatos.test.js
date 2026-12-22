@@ -6,11 +6,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { criarApp } from '../server/app.js';
 import {
-  criarLimitador, dirDados, formatarId, lerAnexos, lerRelatos, notificarWebhook, validarRelato,
+  criarLimitador, dirDados, formatarId, lerAnexos, lerRelatos, notificarWebhook, resumirRelato, validarRelato,
 } from '../server/inteligencia/relatos.js';
 import {
   LIMITES, limparTexto, motivoRecusaAnexo, ocultarSensiveis, validarFormulario,
 } from '../src/features/Modulos/automacao-documentos/inteligencia-organizacional/lib/relatos.js';
+import { enviarRelato } from '../src/features/Modulos/automacao-documentos/inteligencia-organizacional/services/relatosService.js';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 let raiz;
@@ -48,6 +49,25 @@ const valido = (extra = {}) => ({ descricao: 'A lista não atualizou depois de t
 const dataUrl = (texto, tipo = 'text/plain') => `data:${tipo};base64,${Buffer.from(texto).toString('base64')}`;
 const arquivoRelatos = () => readFile(path.join(pasta, 'relatos.jsonl'), 'utf8');
 
+test('serviço do painel ACTO envia o tipo escolhido', async () => {
+  const fetchOriginal = globalThis.fetch;
+  let corpo;
+  globalThis.fetch = async (url, opcoes) => {
+    assert.equal(url, '/api/inteligencia/relatos');
+    corpo = JSON.parse(opcoes.body);
+    return new Response(JSON.stringify({ id: 'INO-0001' }), { status: 201 });
+  };
+  try {
+    await enviarRelato({ token: 'teste' }, { tipo: 'melhoria', prioridade: 'alta', descricao: 'Sugestão de teste' });
+    assert.equal(corpo.tipo, 'melhoria');
+    assert.equal(corpo.prioridade, 'alta');
+    await enviarRelato({ token: 'teste' }, { descricao: 'Problema de teste' });
+    assert.equal(corpo.tipo, 'problema');
+  } finally {
+    globalThis.fetch = fetchOriginal;
+  }
+});
+
 test('ocultarSensiveis mascara documentos, contatos e segredos sem tocar em números comuns', () => {
   const entrada = [
     'CPF 529.982.247-25 e 52998224725, CNPJ 11.222.333/0001-81, e-mail ana.souza@empresa.com.br,',
@@ -67,6 +87,7 @@ test('limparTexto remove HTML e controles; validarFormulario e anexos aplicam os
   assert.equal(limparTexto('<script>alert(1)</script>olá\u0000 <b>mundo</b>'), 'alert(1)olá mundo');
   assert.equal(limparTexto('a\r\nb', { multilinha: true }), 'a\nb');
   assert.equal(validarFormulario({ descricao: '  ' }), 'Descreva o problema.');
+  assert.equal(validarFormulario({ descricao: '  ', tipo: 'melhoria' }), 'Descreva a melhoria.');
   assert.match(validarFormulario({ descricao: 'x'.repeat(LIMITES.descricao + 1) }), /muito longa/);
   assert.equal(validarFormulario({ descricao: 'x'.repeat(LIMITES.descricao) }), '');
   const arquivo = (name, size) => ({ name, size });
@@ -86,6 +107,13 @@ test('validarRelato normaliza o corpo e usa a sessão para o cliente', () => {
     contexto: { tela: 'Tela 2', estrutura: 'Financeiro', clienteId: '8' },
   }), sessao);
   assert.equal(dados.modulo, 'Inteligência Organizacional');
+  assert.equal(dados.tipo, 'problema');
+  assert.equal(dados.prioridade, null);
+  assert.equal(resumirRelato({ id: 'INO-0001' }).tipo, 'problema');
+  assert.equal(resumirRelato({ id: 'INO-0001' }).prioridade, null);
+  for (const prioridade of ['baixa', 'media', 'alta', 'urgente']) {
+    assert.equal(validarRelato(valido({ prioridade }), sessao).prioridade, prioridade);
+  }
   assert.ok(!/<|joao@/.test(dados.descricao));
   assert.equal(dados.titulo.length > 0, true);
   assert.deepEqual(dados.cliente, { id: '8', nome: 'Cliente de teste' });
@@ -93,7 +121,7 @@ test('validarRelato normaliza o corpo e usa a sessão para o cliente', () => {
   assert.equal(dados.ocultados, 1);
   assert.equal(validarRelato(valido({ contexto: { clienteId: 99 } }), sessao).cliente, null);
   assert.equal(validarRelato(valido({ viewport: '<x>' }), sessao).viewport, '');
-  for (const ruim of [null, [], { descricao: 1 }, { descricao: '   ' }, valido({ descricao: 'x'.repeat(5001) }), valido({ titulo: 't'.repeat(121) }), valido({ anexos: 'x' }), valido({ titulo: 5, descricao: 'ok' })]) {
+  for (const ruim of [null, [], { descricao: 1 }, { descricao: '   ' }, valido({ tipo: 'outro' }), valido({ prioridade: null }), valido({ prioridade: 'critica' }), valido({ descricao: 'x'.repeat(5001) }), valido({ titulo: 't'.repeat(121) }), valido({ anexos: 'x' }), valido({ titulo: 5, descricao: 'ok' })]) {
     assert.throws(() => validarRelato(ruim, sessao), (erro) => erro.status === 400, JSON.stringify(ruim)?.slice(0, 60));
   }
 });
@@ -132,6 +160,8 @@ test('a rota exige sessão e rejeita corpo que não é JSON', async () => {
 test('cria o relato com ID do módulo, contexto da sessão e dados sensíveis ocultos', async () => {
   const token = await entrar('maria');
   const resposta = await relatar(token, valido({
+    tipo: 'melhoria',
+    prioridade: 'urgente',
     titulo: 'Lista antiga',
     descricao: 'Meu CPF é 529.982.247-25, e-mail ana@x.com. senha: Abc12345\nSegunda linha.',
     usuario: 'maria', viewport: '1366x768', userAgent: 'Edge/1', url: 'https://iacto.local/inteligencia?token=zzz',
@@ -147,6 +177,11 @@ test('cria o relato com ID do módulo, contexto da sessão e dados sensíveis oc
   const gravados = (await lerRelatos(pasta)).relatos;
   const relato = gravados.find((item) => item.id === corpo.id);
   assert.equal(relato.modulo, 'Inteligência Organizacional');
+  assert.equal(relato.tipo, 'melhoria');
+  assert.equal(relato.prioridade, 'urgente');
+  const lista = await (await fetch(`${base}/api/inteligencia/relatos`, { headers: { Authorization: `Bearer ${token}` } })).json();
+  assert.equal(lista.relatos.find((item) => item.id === corpo.id).tipo, 'melhoria');
+  assert.equal(lista.relatos.find((item) => item.id === corpo.id).prioridade, 'urgente');
   assert.equal(relato.status, 'aberto');
   assert.equal(relato.usuario, 'maria');
   assert.equal(relato.codUsuario, 'U-maria');
@@ -173,6 +208,7 @@ test('recusa relato vazio, grande demais ou com anexo inválido e não grava nad
     [valido({ anexos: [{ nome: 'a.exe', dados: dataUrl('x') }] }), 400], [valido({ anexos: Array(6).fill({ nome: 'a.txt', dados: dataUrl('x') }) }), 400],
   ];
   for (const [corpo, status] of casos) assert.equal((await relatar(token, corpo)).status, status, JSON.stringify(corpo).slice(0, 50));
+  assert.equal((await relatar(await entrar('tipo-invalido'), valido({ tipo: null }))).status, 400);
   const invalido = await fetch(`${base}/api/inteligencia/relatos`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: '{quebrado' });
   assert.equal(invalido.status, 400);
   const enorme = await relatar(await entrar('enorme'), valido({ anexos: Array(3).fill({ nome: 'a.txt', dados: dataUrl('x'.repeat(LIMITES.anexoBytes)) }) }));
@@ -251,6 +287,11 @@ test('o aviso externo só dispara com webhook https configurado e nunca lança e
   const ok = await notificarWebhook(relato, { url: 'https://hooks.local/x', fetchImpl: async (url, opcoes) => { chamadas.push({ url, corpo: JSON.parse(opcoes.body) }); return { ok: true }; } });
   assert.equal(ok, true);
   assert.match(chamadas[0].corpo.text, /INO-0001/);
+  assert.match(chamadas[0].corpo.text, /problema reportado/);
+  assert.match(chamadas[0].corpo.text, /Prioridade: Não informada/);
+  await notificarWebhook({ ...relato, tipo: 'melhoria', prioridade: 'urgente' }, { url: 'https://hooks.local/x', fetchImpl: async (url, opcoes) => { chamadas.push({ url, corpo: JSON.parse(opcoes.body) }); return { ok: true }; } });
+  assert.match(chamadas[1].corpo.text, /melhoria reportada/);
+  assert.match(chamadas[1].corpo.text, /Prioridade: Urgente/);
   const silenciar = console.warn;
   console.warn = () => {};
   try { assert.equal(await notificarWebhook(relato, { url: 'https://hooks.local/x', fetchImpl: async () => { throw new Error('rede'); } }), false); } finally { console.warn = silenciar; }

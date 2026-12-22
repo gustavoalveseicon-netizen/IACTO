@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Construction } from 'lucide-react';
 import Sidebar from './layout/Sidebar.jsx';
 import Header from './layout/Header.jsx';
@@ -19,14 +19,15 @@ import OrganizacaoTarefasPage from '../features/organizacao-tarefas/pages/Organi
 import AdministracaoPage from '../features/administracao/pages/AdministracaoPage.jsx';
 import ContaPage from '../features/conta/pages/ContaPage.jsx';
 import AuditoriaPage from '../features/Modulos/qualidade-configuracao/auditoria/pages/AuditoriaPage.jsx';
-import { AbasModuloProvider } from './layout/abasModulo.jsx';
+import { AbasModuloProvider } from './layout/AbasModulo.jsx';
 import { useTema } from './tema/TemaProvider.jsx';
 import { paginaTemTema, temaAplicadoNaPagina } from './tema/paginasComTema.js';
 import { VISUAL_BASICO, VISUAL_ESCURO_CLASSICO } from './tema/visuais.js';
 import { useAutenticacao } from './autenticacao/AutenticacaoProvider.jsx';
 import TelaLogin from './autenticacao/TelaLogin.jsx';
-import { abasDoUsuario, podeAbrir } from './autenticacao/acessoAbas.js';
+import { abasDoUsuario, paginaInicialDoUsuario, podeAbrir } from './autenticacao/acessoAbas.js';
 import { adicionarNavegacaoAoHistorico, inicializarHistorico, lerNavegacaoDoHistorico, obterNavegacaoInicial } from './navigationHistory.js';
+import AvisoGlobal from '../features/aviso-previo/AvisoGlobal.jsx';
 
 const categoryPages = {
   'Solicitações': SolicitacoesPage,
@@ -50,14 +51,22 @@ export default function App() {
   const { tema, visual } = useTema();
   const basico = visual === VISUAL_BASICO || visual === VISUAL_ESCURO_CLASSICO;
   const { usuario, sair } = useAutenticacao();
+  const usuarioRef = useRef(usuario);
+
+  useEffect(() => {
+    usuarioRef.current = usuario;
+  }, [usuario]);
 
   useEffect(() => {
     inicializarHistorico(window.history, { current, parentCategory }, window.location.href);
     const aoVoltarNoHistorico = (evento) => {
       const navigation = lerNavegacaoDoHistorico(evento.state);
       if (!navigation) return;
-      setCurrent(navigation.current);
-      setParentCategory(navigation.parentCategory);
+      const autorizada = podeAbrir(usuarioRef.current, navigation.current);
+      const destino = autorizada ? navigation : paginaInicialDoUsuario(usuarioRef.current);
+      if (!autorizada) inicializarHistorico(window.history, destino, window.location.href);
+      setCurrent(destino.current);
+      setParentCategory(destino.parentCategory);
       setMobileOpen(false);
       window.scrollTo({ top: 0 });
     };
@@ -66,13 +75,22 @@ export default function App() {
     return () => window.removeEventListener('popstate', aoVoltarNoHistorico);
   }, []);
 
+  useEffect(() => {
+    if (!usuario || podeAbrir(usuario, current)) return;
+    const destino = paginaInicialDoUsuario(usuario);
+    setCurrent(destino.current);
+    setParentCategory(destino.parentCategory);
+    inicializarHistorico(window.history, destino, window.location.href);
+  }, [usuario, current]);
+
   function navigate(label, parent = null) {
-    if (!podeAbrir(usuario, label)) return;
+    if (!podeAbrir(usuario, label)) return false;
     adicionarNavegacaoAoHistorico(window.history, { current: label, parentCategory: parent }, window.location.href);
     setCurrent(label);
     setParentCategory(parent);
     setMobileOpen(false);
     window.scrollTo({ top: 0 });
+    return true;
   }
 
   // Sair volta ao login e deixa a próxima pessoa começar da Home, sem favoritos nem tela da pessoa anterior.
@@ -90,15 +108,16 @@ export default function App() {
 
   return (
     <AbasModuloProvider>
+    <AvisoGlobal pagina={`${current}:${parentCategory || ''}`} />
     <div className={`app${basico ? ' app--basico' : ''}${collapsed ? ' app--collapsed' : ''}${foco && current === 'Organização de Tarefas' ? ' app--foco' : ''}${paginasComFundoInicial.has(current) ? ' app--fundo-inicial' : ' app--fundo-paginas'}`} data-tema={temaAplicadoNaPagina(tema, current)}>
-      <AbasLaterais />
+      <AbasLaterais usuario={usuario} modulo={current} onNavegar={navigate} />
       {!basico && cabecalho}
       <Sidebar basico={basico} abas={abasDoUsuario(usuario)} current={parentCategory === 'Auditoria' ? 'Qualidade & Configuração' : current === 'Automação' || parentCategory === 'Automação' ? automationCategory : parentCategory || current} onNavigate={navigate} collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
       <div className="workspace">
         {basico && cabecalho}
         <main className={`main-content${current === 'Home' ? ' main-content--home' : ''}`}>
           {current === 'Home' ? <HomePage onNavigate={navigate} favorites={favorites} onSaveFavorites={setFavorites} usuario={usuario} podeAbrir={(label) => podeAbrir(usuario, label)} /> : CategoryPage ? (
-            <CategoryPage onOpenModule={(label) => navigate(label, current)} />
+            <CategoryPage onOpenModule={(label) => navigate(label, current)} modulosPermitidos={usuario.modulos} />
           ) : current === 'Ações em Lote' ? (
             <AcoesLotePage onBack={() => navigate('Solicitações')} />
           ) : current === 'Painel de Acompanhamento' ? (

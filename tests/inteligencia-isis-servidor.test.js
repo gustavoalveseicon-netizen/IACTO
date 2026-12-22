@@ -72,10 +72,10 @@ function criarGhe(ajustes = {}) {
   return { chamadas, responder, estado, stream, respostaJson };
 }
 
-async function subir(t, ghe) {
+async function subir(t, ghe, sessaoActo = { clientes: [{ id: 8 }], preScoped: true, clientId: 8 }) {
   const original = globalThis.fetch;
   globalThis.fetch = (url, init) => (String(url).startsWith('http://127.0.0.1') ? original(url, init) : ghe.responder(String(url), init));
-  const acto = { async entrar() { return { clientes: [{ id: 8 }], preScoped: true, clientId: 8 }; } };
+  const acto = { async entrar() { return sessaoActo; } };
   const server = createServer(criarApp({ acto }));
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(async () => { globalThis.fetch = original; await new Promise(resolve => server.close(resolve)); });
@@ -89,6 +89,19 @@ async function subir(t, ghe) {
   const entrar = async usuario => (await (await fetch(`${base}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: usuario, password: 'x', destino: 'acto' }) })).json()).token;
   return { base, chamar, entrar };
 }
+
+test('Ísis conecta e conversa sem selecionar cliente ACTO', async t => {
+  mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  t.after(() => mock.timers.reset());
+  const ghe = criarGhe();
+  const api = await subir(t, ghe, { clientes: [{ id: 8 }, { id: 9 }], preScoped: false, clientId: null });
+  const token = await api.entrar('ana');
+  await conectar(api, token);
+  assert.equal((await api.chamar(token, 'GET', 'modelos')).status, 200);
+  const resposta = await api.chamar(token, 'POST', 'chat', pergunta);
+  assert.equal(resposta.status, 200);
+  assert.match(await resposta.text(), /Olá/);
+});
 
 const msg = (role, content) => ({ role, content });
 const pergunta = { model: 'claude-sonnet-4.5', messages: [msg('system', 'Tela atual'), msg('user', 'Quantas estruturas?')] };

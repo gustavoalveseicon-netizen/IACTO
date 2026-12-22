@@ -3,6 +3,8 @@ import { Copy, ExternalLink, Link2, LogOut, Send, Square } from 'lucide-react';
 import { MODELO_PADRAO, enderecoAutorizacao, lerResposta, limitarCaracteres, limitarTurnos, montarSistema } from '../lib/isis.js';
 import { coletarContexto } from '../lib/contextoIsis.js';
 import { conversar, consultarAutorizacao, consultarStatus, desconectar, iniciarConexao, listarModelos } from '../services/isisService.js';
+import { montarSistemaGeral } from '../../../../assistente/conhecimento.js';
+import { interpretarMensagem } from '../../../../assistente/navegacao.js';
 import '../styles/isis.css';
 
 // Corpo do painel lateral da Ísis (o painel das abas já tem cabeçalho e botão de fechar). Conexão pela conta GitHub
@@ -18,10 +20,14 @@ const SESSAO_EXPIROU = 'Sua sessão ACTO expirou. Entre novamente para usar a Í
 
 // A conversa sobrevive a fechar e reabrir o painel (o componente desmonta), mas só na memória do navegador e só
 // enquanto a sessão e o cliente forem os mesmos.
-const memoria = { chave: null, mensagens: [], turnos: [] };
+const memorias = {
+  modulo: { chave: null, mensagens: [], turnos: [] },
+  geral: { chave: null, mensagens: [], turnos: [] },
+};
 let sequencia = 0;
 
-function memoriaDe(chave) {
+function memoriaDe(chave, modoGeral) {
+  const memoria = modoGeral ? memorias.geral : memorias.modulo;
   if (memoria.chave !== chave) Object.assign(memoria, { chave, mensagens: [], turnos: [] });
   return memoria;
 }
@@ -34,15 +40,15 @@ function hostDe(endereco) {
   try { return new URL(endereco).host; } catch { return 'eicon.ghe.com'; }
 }
 
-export default function PainelIsis({ sessao, cliente, contexto, onExpirou }) {
-  const mem = memoriaDe(`${sessao.token}|${cliente?.id ?? cliente?.valor ?? ''}`);
+export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoGeral = false, guiaGeral = '', perguntaInicial = '', onEstadoConexao, podeSugerirDestino, onAbrirDestino }) {
+  const mem = memoriaDe(`${sessao.token}|${cliente?.id ?? cliente?.valor ?? ''}`, modoGeral);
   const [fase, setFase] = useState('verificando');
   const [login, setLogin] = useState('');
   const [host, setHost] = useState('eicon.ghe.com');
   const [modelos, setModelos] = useState([]);
   const [modelo, setModelo] = useState(lerModeloSalvo);
   const [mensagens, setMensagens] = useState(mem.mensagens);
-  const [rascunho, setRascunho] = useState('');
+  const [rascunho, setRascunho] = useState(perguntaInicial);
   const [ocupado, setOcupado] = useState(false);
   const [parcial, setParcial] = useState('');
   const [anuncio, setAnuncio] = useState('');
@@ -63,7 +69,7 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou }) {
     mem.mensagens = funcao(mem.mensagens).slice(-MAX_BOLHAS);
     if (ativo.current) setMensagens(mem.mensagens);
   };
-  const adicionar = (quem, texto, tipo = 'isis') => trocarMensagens((atual) => [...atual, { id: ++sequencia, quem, texto, tipo }]);
+  const adicionar = (quem, texto, tipo = 'isis', destino = null) => trocarMensagens((atual) => [...atual, { id: ++sequencia, quem, texto, tipo, destino }]);
   const pararPoll = () => { clearTimeout(timer.current); timer.current = null; };
 
   // Fechar o painel desmonta o componente: o código de autorização e a resposta em andamento deixam de valer.
@@ -104,6 +110,11 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou }) {
     if (fase === 'conectado') campo.current?.focus();
     else if (fase === 'desconectado') botaoConectar.current?.focus();
   }, [fase]);
+
+  useEffect(() => {
+    onEstadoConexao?.(fase === 'conectado');
+    return () => onEstadoConexao?.(false);
+  }, [fase, onEstadoConexao]);
 
   useEffect(() => {
     if (lista.current) lista.current.scrollTop = lista.current.scrollHeight;
@@ -208,8 +219,20 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou }) {
     const texto = rascunho.trim();
     if (!texto || ocupado) return;
     if (fase !== 'conectado') return adicionar('Ísis', 'Conecte sua conta do GitHub da Eicon primeiro.', 'erro');
-    const dadosTela = coletarContexto({ contexto, usuario: sessao.usuario });
-    if (!dadosTela) return adicionar('Ísis', 'Abra a lista de estruturas ou o detalhe de uma estrutura para conversar com a Ísis.', 'erro');
+    const sugestao = modoGeral ? [...mem.mensagens].reverse().find(mensagem => mensagem.destino) : null;
+    const respostaSugestao = sugestao ? interpretarMensagem(texto, sugestao.destino) : null;
+    if (respostaSugestao?.tipo === 'confirmar' || respostaSugestao?.tipo === 'cancelar') {
+      setRascunho('');
+      adicionar('Você', texto, 'user');
+      responderDestino(sugestao, respostaSugestao.tipo === 'confirmar');
+      return;
+    }
+    if (modoGeral && !guiaGeral) return adicionar('Ísis', 'O guia do IACTO não está disponível. Tente novamente.', 'erro');
+    if (sugestao) trocarMensagens(atual => atual.map(mensagem => mensagem.destino ? { ...mensagem, destino: null } : mensagem));
+    const interpretacao = modoGeral ? interpretarMensagem(texto) : null;
+    const destino = interpretacao?.tipo === 'navegacao' && podeSugerirDestino?.(interpretacao.destino) ? interpretacao.destino : null;
+    const dadosTela = modoGeral ? null : coletarContexto({ contexto, usuario: sessao.usuario });
+    if (!modoGeral && !dadosTela) return adicionar('Ísis', 'Abra a lista de estruturas ou o detalhe de uma estrutura para conversar com a Ísis.', 'erro');
 
     setRascunho('');
     setOcupado(true);
@@ -219,7 +242,7 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou }) {
     mem.turnos = limitarTurnos([...mem.turnos, { role: 'user', content: texto }]);
     const controlador = new AbortController();
     pedido.current = controlador;
-    const sistema = montarSistema(dadosTela);
+    const sistema = modoGeral ? montarSistemaGeral(guiaGeral) : montarSistema(dadosTela);
     const turnos = limitarCaracteres(mem.turnos, MAX_CARACTERES_PEDIDO - sistema.length);
     try {
       const r = await conversar(sessao, { model: modelo, messages: [{ role: 'system', content: sistema }, ...turnos] }, {
@@ -240,7 +263,7 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou }) {
         return adicionar('Ísis', 'A Ísis respondeu sem conteúdo. Reformule o pedido e tente de novo.', 'erro');
       }
       mem.turnos.push({ role: 'assistant', content: r.d.text });
-      adicionar('Ísis', resposta + (r.d.cortado ? '\n\n(A resposta foi cortada no limite do modelo.)' : ''));
+      adicionar('Ísis', resposta + (r.d.cortado ? '\n\n(A resposta foi cortada no limite do modelo.)' : ''), 'isis', destino);
     } finally {
       if (pedido.current === controlador) pedido.current = null;
       if (ativo.current) { setOcupado(false); setParcial(''); setAnuncio(''); }
@@ -254,11 +277,18 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou }) {
     }
   }
 
+  function responderDestino(mensagem, aceitar) {
+    trocarMensagens(atual => atual.map(item => item.id === mensagem.id ? { ...item, destino: null } : item));
+    if (!aceitar) return adicionar('Ísis', 'Tudo bem, não vou abrir a tela.', 'nota');
+    const abriu = onAbrirDestino?.(mensagem.destino);
+    adicionar('Ísis', abriu ? `Pronto, abri ${mensagem.destino.nome}.` : `Não foi possível abrir ${mensagem.destino.nome}. Verifique suas permissões.`, abriu ? 'nota' : 'erro');
+  }
+
   const aguardandoCodigo = Boolean(conexao.codigo);
   const vazio = {
     verificando: 'Verificando sua conexão com o GitHub da Eicon…',
     desconectado: 'Conecte sua conta do GitHub da Eicon acima para começar.',
-    conectado: FRASE_VAZIA,
+    conectado: modoGeral ? 'Faça sua pergunta e envie quando estiver pronto.' : FRASE_VAZIA,
   }[fase];
   // Resposta em texto simples aparece enquanto chega; formato JSON só vira texto no fim, então mostra o tamanho.
   const escrevendo = !parcial ? 'pensando…' : /^\s*[{`]/.test(parcial) ? `escrevendo… ${parcial.length.toLocaleString('pt-BR')} caracteres` : parcial;
@@ -294,7 +324,15 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou }) {
         {mensagens.map((m) => (
           <div key={m.id} className={`io-isis-msg io-isis-msg--${m.tipo}`}>
             <span className="io-isis-quem">{m.quem}</span>
-            <div className="io-isis-bolha">{m.texto}</div>
+            <div className="io-isis-bolha">{m.texto}
+              {m.destino && <div className="io-isis-destino">
+                <p>Quer que eu leve você até lá?</p>
+                <div className="io-isis-linha">
+                  <button type="button" className="aos-secondary" onClick={() => responderDestino(m, true)}>Sim, abrir</button>
+                  <button type="button" className="aos-secondary" onClick={() => responderDestino(m, false)}>Não, obrigado</button>
+                </div>
+              </div>}
+            </div>
           </div>
         ))}
         {ocupado && (
@@ -318,11 +356,11 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou }) {
             </select>
           </label>
           <div className="io-isis-caixa">
-            <textarea ref={campo} value={rascunho} maxLength={4000} aria-label="Pergunte à Ísis" placeholder="Pergunte sobre o que está na tela"
+            <textarea ref={campo} value={rascunho} maxLength={4000} aria-label="Pergunte à Ísis" placeholder={modoGeral ? 'Escreva sua pergunta para a Ísis' : 'Pergunte sobre o que está na tela'}
               onChange={(evento) => setRascunho(evento.target.value)} onKeyDown={teclar} />
           </div>
           <div className="io-isis-acoes">
-            <span className="io-isis-dica">Ctrl+Enter envia. A tela é enviada sem CPF, e-mails e senhas.</span>
+            <span className="io-isis-dica">{modoGeral ? 'A pergunta e um guia de funcionalidades são enviados ao Copilot corporativo. Não inclua dados sensíveis; a tela não é enviada.' : 'Ctrl+Enter envia. A tela é enviada sem CPF, e-mails e senhas.'}</span>
             <div className="io-isis-botoes">
               {ocupado && <button type="button" className="aos-secondary" onClick={() => pedido.current?.abort()}><Square size={13} aria-hidden="true" />Parar</button>}
               <button type="button" className="aos-primary" onClick={enviar} disabled={ocupado || !rascunho.trim()}><Send size={14} aria-hidden="true" />Enviar</button>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Activity, FileJson, ListChecks, Play, ShieldCheck } from 'lucide-react';
 import { BotaoDev } from '../../components/AvisoDev.jsx';
-import { Painel, Selo } from '../../components/blocos.jsx';
+import { Painel, Selo } from '../../components/Blocos.jsx';
 import DialogoQa from './DialogoQa.jsx';
 import { VERIFICACOES_QA } from './dados.js';
 import './estilos.css';

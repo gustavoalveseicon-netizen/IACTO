@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AlertTriangle, Clock3, Eye, EyeOff, KeyRound, Mail, Plus, Radar, Settings, ShieldCheck, Trash2, FlaskConical } from 'lucide-react';
 import DialogoAud from '../../components/DialogoAud.jsx';
 import { BotaoDev } from '../../components/AvisoDev.jsx';
-import { Campo, Selo } from '../../components/blocos.jsx';
+import { Campo, Selo } from '../../components/Blocos.jsx';
 import './estilos.css';
 
 const HORARIOS_EXEMPLO = ['08:00', '18:00'];

@@ -1,4 +1,4 @@
-import { ErroApi, request } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { ErroApi, request } from '../../../../../shared/api/acompanhamentoService.js';
 
 const ROTA = '/api/inteligencia/relatos';
 
@@ -12,10 +12,12 @@ export function lerArquivoComoDataUrl(arquivo) {
 }
 
 // `anexos`: [{ nome, dados }] com `dados` em data URL. O servidor revalida tudo e oculta dados sensíveis.
-export function enviarRelato(sessao, { titulo, descricao, contexto, cliente, anexos = [], navegador = {} }, { signal } = {}) {
+export function enviarRelato(sessao, { tipo = 'problema', prioridade, titulo, descricao, contexto, cliente, anexos = [], navegador = {} }, { signal } = {}) {
   return request(ROTA, {
     method: 'POST', token: sessao.token, signal, timeoutMs: 90000,
     body: {
+      tipo,
+      prioridade,
       titulo: titulo || undefined,
       descricao,
       usuario: sessao.usuario || undefined,

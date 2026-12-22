@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ErroActo } from '../acto.js';
 import {
-  EXTENSOES_ANEXO, LIMITES, MODULO_RELATOS, SIGLA_MODULO, extensaoDe, limparTexto, ocultarSensiveis,
+  EXTENSOES_ANEXO, LIMITES, MODULO_RELATOS, PRIORIDADES_RELATO, SIGLA_MODULO, TIPOS_RELATO, extensaoDe, limparTexto, ocultarSensiveis, rotuloPrioridade,
 } from '../../src/features/Modulos/automacao-documentos/inteligencia-organizacional/lib/relatos.js';
 
 // Rotas /api/inteligencia/relatos (Reportar problema). Os relatos ficam em arquivo local, sem banco:
@@ -95,9 +95,13 @@ function urlSemSegredos(valor) {
 // (tela, estrutura, navegador) é só contexto e passa por limpeza e ocultação de dados sensíveis.
 export function validarRelato(corpo, sessao = {}) {
   if (!corpo || typeof corpo !== 'object' || Array.isArray(corpo)) throw new ErroActo('Corpo do relato inválido.', 400);
-  if (typeof corpo.descricao !== 'string') throw new ErroActo('Descreva o problema.', 400);
+  const tipo = corpo.tipo === undefined ? 'problema' : corpo.tipo;
+  if (!TIPOS_RELATO.includes(tipo)) throw new ErroActo('Tipo de relato inválido.', 400);
+  const prioridade = corpo.prioridade === undefined ? null : corpo.prioridade;
+  if (corpo.prioridade !== undefined && !PRIORIDADES_RELATO.some(([valor]) => valor === prioridade)) throw new ErroActo('Prioridade inválida.', 400);
+  if (typeof corpo.descricao !== 'string') throw new ErroActo(tipo === 'melhoria' ? 'Descreva a melhoria.' : 'Descreva o problema.', 400);
   const descricaoBruta = limparTexto(corpo.descricao, { multilinha: true });
-  if (!descricaoBruta) throw new ErroActo('Descreva o problema.', 400);
+  if (!descricaoBruta) throw new ErroActo(tipo === 'melhoria' ? 'Descreva a melhoria.' : 'Descreva o problema.', 400);
   if (descricaoBruta.length > LIMITES.descricao) throw new ErroActo(`Descrição muito longa (máx. ${LIMITES.descricao} caracteres).`, 400);
   if (typeof corpo.titulo === 'string' && limparTexto(corpo.titulo).length > LIMITES.titulo) {
     throw new ErroActo(`Título muito longo (máx. ${LIMITES.titulo} caracteres).`, 400);
@@ -120,6 +124,8 @@ export function validarRelato(corpo, sessao = {}) {
   const viewport = typeof corpo.viewport === 'string' && /^\d{2,5}x\d{2,5}$/.test(corpo.viewport) ? corpo.viewport : '';
 
   return {
+    tipo,
+    prioridade,
     titulo,
     descricao,
     ocultados,
@@ -273,6 +279,8 @@ export function gravarRelato(dir, dados, { dono, agora = new Date() } = {}) {
 export function resumirRelato(relato) {
   return {
     id: relato.id,
+    tipo: relato.tipo ?? 'problema',
+    prioridade: relato.prioridade ?? null,
     titulo: String(relato.titulo || ''),
     criadoEm: relato.criadoEm,
     tela: String(relato.tela || ''),
@@ -286,7 +294,8 @@ export function resumirRelato(relato) {
 export async function notificarWebhook(relato, { url = process.env.IACTO_RELATOS_WEBHOOK_URL, fetchImpl = fetch } = {}) {
   if (!url || !/^https:\/\//i.test(url.trim())) return false;
   const linhas = [
-    `${relato.id} — problema reportado em ${relato.modulo}`,
+    `${relato.id} — ${relato.tipo === 'melhoria' ? 'melhoria reportada' : 'problema reportado'} em ${relato.modulo}`,
+    `Prioridade: ${rotuloPrioridade(relato.prioridade)}`,
     `Tela: ${relato.tela || '—'} · Cliente: ${relato.cliente?.nome || '—'} · Usuário: ${relato.usuario || '—'}`,
     relato.titulo,
     String(relato.descricao).slice(0, 500),

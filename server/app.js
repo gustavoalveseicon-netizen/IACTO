@@ -5,7 +5,10 @@ import { tratarVerificacao } from './verificacaoCadastro/rotas.js';
 import { criarAcoesLote } from './acoesLote/rotas.js';
 import { criarPainel } from './painel/rotas.js';
 import { criarQaFluxo } from './qaFluxo/rotas.js';
-import { corpoConsulta } from '../src/features/Modulos/monitoracao-saude-ambiente/acompanhamento-os/utils/consulta.js';
+import { criarRotasAviso } from './avisoPrevio/rotas.js';
+import { criarRotasRelatos } from './reportarProblema/rotas.js';
+import { criarDocumentacaoProcesso } from './documentacaoProcesso/rotas.js';
+import { corpoConsulta } from '../src/shared/utils/consulta.js';
 import { statusOs } from '../src/features/Modulos/automacao-documentos/automacao/verificacao-os-duplicada/statusOs.js';
 
 const DURACAO_SESSAO = 8 * 60 * 60 * 1000;
@@ -16,13 +19,16 @@ async function lerJson(req, limite = 32768) {
   if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || '')) {
     throw new ErroActo('A requisição deve conter JSON.', 415);
   }
-  let texto = '';
+  const partes = [];
+  let tamanho = 0;
   for await (const parte of req) {
-    texto += parte;
-    if (Buffer.byteLength(texto) > limite) throw new ErroActo('Requisição muito grande.', 413);
+    const bytes = Buffer.isBuffer(parte) ? parte : Buffer.from(parte);
+    tamanho += bytes.length;
+    if (tamanho > limite) throw new ErroActo('Requisição muito grande.', 413);
+    partes.push(bytes);
   }
   try {
-    const dados = JSON.parse(texto);
+    const dados = JSON.parse(Buffer.concat(partes).toString('utf8'));
     if (!dados || typeof dados !== 'object' || Array.isArray(dados)) throw new Error('objeto esperado');
     return dados;
   } catch {
@@ -58,6 +64,9 @@ export function criarApp({ acto = criarActo(), acoesLote: opcoesLote = {}, paine
   const acoesLote = criarAcoesLote({ ...opcoesLote, acto, obterSessao: token => sessoes.get(token) });
   const painel = criarPainel({ ...opcoesPainel, acto });
   const qaFluxo = criarQaFluxo({ ...opcoesQa, acto });
+  const avisoPrevio = criarRotasAviso();
+  const relatos = criarRotasRelatos();
+  const documentacaoProcesso = criarDocumentacaoProcesso({ acto });
 
   const handler = async (req, res) => {
     try {
@@ -65,6 +74,13 @@ export function criarApp({ acto = criarActo(), acoesLote: opcoesLote = {}, paine
       const agora = Date.now();
       for (const [token, sessao] of sessoes) if (sessao.expira <= agora) sessoes.delete(token);
       for (const [ip, registro] of tentativas) if (registro.ate <= agora) tentativas.delete(ip);
+
+      if (url.pathname.startsWith('/api/aviso-previo/')) {
+        return await avisoPrevio({ req, res, url, lerJson, enviar });
+      }
+      if (url.pathname.startsWith('/api/reportar-problema/')) {
+        return await relatos({ req, res, url, lerJson, enviar });
+      }
 
       if (req.method === 'POST' && url.pathname === '/api/auth/login') {
         const ip = req.socket.remoteAddress || 'local';
@@ -116,6 +132,9 @@ export function criarApp({ acto = criarActo(), acoesLote: opcoesLote = {}, paine
       }
       if (url.pathname.startsWith('/api/qa-fluxo/')) {
         return await qaFluxo.tratar({ req, res, url, sessao, lerJson, enviar });
+      }
+      if (url.pathname.startsWith('/api/documentacao-processo/')) {
+        return await documentacaoProcesso({ req, res, url, sessao, lerJson, enviar });
       }
       if (url.pathname.startsWith('/api/inteligencia/')) {
         if (await tratarInteligencia({ req, res, url, token, sessao, acto, lerJson, enviar })) return;

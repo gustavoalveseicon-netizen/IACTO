@@ -1,5 +1,5 @@
 import { Bot, ClipboardCheck, Info, Layers3, SlidersHorizontal } from 'lucide-react';
-import CategoriaModulos from '../../components/CategoriaModulos.jsx';
+import CategoriaModulos from '../../../../shared/components/CategoriaModulos.jsx';
 
 function IlustracaoQualidade() {
   return (
@@ -25,17 +25,21 @@ function IlustracaoQualidade() {
 }
 
 const modules = [
-  { name: 'Auditoria', description: 'Auditoria da configuração dos serviços e geração de relatórios.', icon: ClipboardCheck, color: 'blue' },
-  { name: 'Implantação IA', description: 'Planejamento e edição de formulários com assistência de IA.', icon: Bot, color: 'purple' },
+  { id: 'auditoria', name: 'Auditoria', description: 'Auditoria da configuração dos serviços e geração de relatórios.', icon: ClipboardCheck, color: 'blue' },
+  { id: 'implantacao', name: 'Implantação IA', description: 'Planejamento e edição de formulários com assistência de IA.', icon: Bot, color: 'purple' },
 ];
 
-export default function QualidadeConfiguracaoPage({ onOpenModule }) {
+export default function QualidadeConfiguracaoPage({ onOpenModule, modulosPermitidos }) {
+  const modulosVisiveis = modulosPermitidos
+    ? modules.filter((modulo) => modulosPermitidos.includes(modulo.id))
+    : modules;
+
   return (
     <CategoriaModulos
       title="Qualidade & Configuração"
       description="Ferramentas para revisar e configurar os serviços do ACTO."
       icon={SlidersHorizontal}
-      modules={modules}
+      modules={modulosVisiveis}
       onOpenModule={onOpenModule}
       className="categoria-destaque categoria-tres-colunas categoria-colorida"
       headingDecoration={<IlustracaoQualidade />}

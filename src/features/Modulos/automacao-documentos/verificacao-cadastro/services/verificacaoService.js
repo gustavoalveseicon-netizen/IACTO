@@ -1,4 +1,4 @@
-import { ErroApi, request } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { ErroApi, request } from '../../../../../shared/api/acompanhamentoService.js';
 
 const SILENCIO_MS = 120000;
 

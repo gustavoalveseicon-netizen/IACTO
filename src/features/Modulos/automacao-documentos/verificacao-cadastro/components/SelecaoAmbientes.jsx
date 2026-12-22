@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowLeft, Play } from 'lucide-react';
-import { ambientes as AMBIENTES } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { ambientes as AMBIENTES } from '../../../../../shared/api/acompanhamentoService.js';
 
 // Mostra o que o login automático descobriu: acesso recusado, indisponível ou quantos clientes serão consultados.
 function textoAcesso(acesso, padrao) {

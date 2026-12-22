@@ -1,6 +1,6 @@
 // USUÁRIOS DE TESTE · contas fictícias usadas na tela de login (não há senha nem servidor de autenticação ainda).
 // Para ligar o login real do IACTO no futuro, troque a origem desta lista pelo usuário autenticado e mantenha o formato:
-//   { id, nome, usuario, email, papel }
+//   { id, nome, usuario, email, papel, abas?, modulos? }
 // O `id` é a identidade usada nos dados (por exemplo, participante de um quadro de tarefas).
 export const USUARIOS_TESTE = [
   // `admin: true` mostra o botão e a aba Administração.
@@ -8,6 +8,7 @@ export const USUARIOS_TESTE = [
   { id: 'isis-almeida', nome: 'Isis Almeida', usuario: 'isis.almeida', email: 'isis.almeida@teste.iacto', papel: 'Usuário de teste · administradora', admin: true },
   // `abas` limita o menu lateral (ver acessoAbas.js); sem `abas` o usuário vê todas as abas.
   { id: 'douglas', nome: 'Douglas', usuario: 'douglas', email: 'douglas@teste.iacto', papel: 'Acesso: Home e Automação & Documentos', abas: ['Home', 'Automação & Documentos'] },
+  { id: 'matheus-arsenes', nome: 'Matheus Arsenes', usuario: 'matheus.arsenes', email: 'matheus.arsenes@teste.iacto', papel: 'Acesso de teste: Auditoria', abas: ['Qualidade & Configuração'], modulos: ['auditoria'] },
 ];
 
 export const usuarioPorId = (id) => USUARIOS_TESTE.find((usuario) => usuario.id === id) || null;

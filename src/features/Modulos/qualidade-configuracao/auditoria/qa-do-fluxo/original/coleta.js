@@ -1,4 +1,6 @@
 import { normTxt, QA_TIPO_CAMPO, qaTipoCampo, qaFlagOn, qaObrigatorio, QA_CR_IGUAL_A, qaCriterioDataIgualA, qaTemPreenchimentoAutomatico, qaAnalisar } from './analise.js';
+const COLECOES_ETAPA = ['estruturasAdm', 'estruturasExe', 'estruturasInteiroTeor', 'GruposAdm', 'GruposExe', 'EtapaAcoes'];
+
 export function lista(json) {
       const d = (json && json.data !== undefined) ? json.data : json;
       if (Array.isArray(d)) return d;
@@ -30,6 +32,15 @@ async function qaCarregarEtapa(codFluxo, et, alertasEventos) {
         { headers: { 'Accept': 'application/json' } })).json();
       const detalhe = (jd && (jd.data || jd)) || {};
       const codFormulario = parseInt(detalhe.codFormulario, 10) || et.codFormulario || 0;
+      const colecoesEtapa = Object.fromEntries(COLECOES_ETAPA.map((nome) => {
+        const colecao = detalhe[nome];
+        return [nome, {
+          encontrada: Array.isArray(colecao),
+          nomes: Array.isArray(colecao)
+            ? colecao.map((item) => item?.nome || item?.descricao || item?.label || '(sem nome)')
+            : [],
+        }];
+      }));
 
       let nomeFormulario = '';
       let campos = [];
@@ -71,7 +82,11 @@ async function qaCarregarEtapa(codFluxo, et, alertasEventos) {
             // autopreenchimento; por isso o valor do configMode prevalece aqui.
             // "propriedade" carrega os critérios de data (modal "Critérios do campo"),
             // usados para detectar o critério "Igual a" como autopreenchimento.
-            ['tipoObterValor', 'tipoValorInicial', 'valorInicial', 'valorPadrao', 'propriedade'].forEach(k => {
+            [
+              'tipoObterValor', 'tipoValorInicial', 'valorInicial', 'valorPadrao', 'propriedade',
+              'mask', 'minlength', 'minLength', 'maxlength', 'maxLength', 'ocultarPdf',
+              'habilitado', 'ordenacao', 'codFormularioCampoPai', 'tipo', 'tipoCampo',
+            ].forEach(k => {
               if (Object.hasOwn(cfg, k)) c[k] = cfg[k];
             });
           });
@@ -110,6 +125,7 @@ async function qaCarregarEtapa(codFluxo, et, alertasEventos) {
       return {
         codEtapa: et.codEtapa, nome: et.nome, sequencia: et.sequencia,
         codFormulario, nomeFormulario, campos, integracoes, acoes, alertas, eventos,
+        colecoesEtapa,
         // Adm=1, Exe=2, Con(Acompanhamento)=3 — selecionarTipoEstrutura (app172.js). Na RESPOSTA
         // do Etapa/Carregar a coleção de Acompanhamento chega como estruturasInteiroTeor (é a
         // chave registrada nos snapshots da Monitoração de API e deste próprio módulo);

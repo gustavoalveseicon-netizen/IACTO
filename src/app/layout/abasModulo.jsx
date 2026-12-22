@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
 // Permite que um módulo ofereça seus próprios painéis nas abas laterais "!" (reportar problema) e "?" (assistente).
-// Sem registro, as abas mostram a mensagem padrão "em desenvolvimento".
+// Sem registro, as abas usam os painéis gerais do IACTO.
 const RegistroContext = createContext({ registro: null, registrar: () => {} });
 
 export function AbasModuloProvider({ children }) {

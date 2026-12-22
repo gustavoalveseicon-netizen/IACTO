@@ -1,4 +1,4 @@
-import { ErroApi, request } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { ErroApi, request } from '../../../../../shared/api/acompanhamentoService.js';
 
 export const apiPainel = (sessao, caminho, opcoes = {}) =>
   request(`/api/painel${caminho}`, { ...opcoes, token: sessao.token });

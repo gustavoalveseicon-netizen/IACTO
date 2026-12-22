@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { EyeOff, Headset, LockKeyhole } from 'lucide-react';
+import { Headset, LockKeyhole, LogIn } from 'lucide-react';
 import logo from '../../../assets/logo-acto.svg';
 import './entrada.css';
 
@@ -26,9 +26,9 @@ export default function EntradaLogin({ abrirManual }) {
               <span className="entrada-login-microsoft-logo" aria-hidden="true"><i /><i /><i /><i /></span>
               Entrar com a Microsoft
             </button>
-            <p className="entrada-login-aviso" role="status">{aviso && 'Microsoft ID em desenvolvimento. Entre pelo login a mão.'}</p>
+            <p className="entrada-login-aviso" role="status">{aviso && 'Microsoft ID em desenvolvimento. Entre pelo login.'}</p>
             <div className="entrada-login-divisor" aria-hidden="true"><span />ou<span /></div>
-            <button type="button" className="entrada-login-manual" onClick={abrirManual}><EyeOff size={23} aria-hidden="true" />Login a mão</button>
+            <button type="button" className="entrada-login-manual" onClick={abrirManual}><LogIn size={23} aria-hidden="true" />Login</button>
           </div>
         </div>
       </section>

@@ -1,5 +1,5 @@
 import { Activity, AppWindow, Clock3, ShieldAlert, UsersRound, Wifi } from 'lucide-react';
-import { AvatarAdm, AvisoVisual, Indicador, Painel, Selo } from '../components/blocos.jsx';
+import { AvatarAdm, AvisoVisual, Indicador, Painel, Selo } from '../components/Blocos.jsx';
 import '../styles/visao-geral.css';
 
 const ONLINE = [
@@ -27,7 +27,7 @@ const ATENCAO = [
 export default function VisaoGeral() {
   return (
     <div className="adm-secao">
-      <div className="adm-grade adm-grade--4">
+      <div className="adm-grade adm-grade--4 adm-grade--indicadores">
         <Indicador icone={Wifi} rotulo="Online agora" valor="4" detalhe="de 10 ativos" tom="verde" />
         <Indicador icone={UsersRound} rotulo="Usuários ativos" valor="10" detalhe="12 cadastrados · 2 inativos" tom="azul" />
         <Indicador icone={AppWindow} rotulo="Módulos ativos" valor="12" detalhe="de 14 no catálogo" tom="roxo" />

@@ -1,15 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { abasDoUsuario, podeAbrir } from '../src/app/autenticacao/acessoAbas.js';
+import { abasDoUsuario, paginaInicialDoUsuario, podeAbrir } from '../src/app/autenticacao/acessoAbas.js';
 import { usuarioPorId, exigeSenha, senhaConfere } from '../src/app/autenticacao/usuariosTeste.js';
 
-test('Gustavo e Isis pedem a senha de teste; Douglas entra sem senha', () => {
+test('Gustavo e Isis pedem senha; Douglas e Matheus entram sem senha de teste', () => {
   assert.equal(exigeSenha('gustavo-berreto') && exigeSenha('isis-almeida'), true);
   assert.equal(senhaConfere('gustavo-berreto', '4321'), true);
   assert.equal(senhaConfere('isis-almeida', '1234'), false);
   assert.equal(senhaConfere('isis-almeida', ''), false);
   assert.equal(exigeSenha('douglas'), false);
   assert.equal(senhaConfere('douglas', ''), true);
+  assert.equal(exigeSenha('matheus-arsenes'), false);
+  assert.equal(senhaConfere('matheus-arsenes', ''), true);
 });
 
 test('Douglas vê só Home e Automação & Documentos; os demais usuários veem todas as abas', () => {
@@ -23,4 +25,20 @@ test('Douglas vê só Home e Automação & Documentos; os demais usuários veem 
   assert.equal(podeAbrir(usuarioPorId('isis-almeida'), 'Organização de Tarefas'), true);
   assert.equal(podeAbrir(usuarioPorId('gustavo-berreto'), 'Administração'), true);
   assert.equal(podeAbrir(douglas, 'Administração'), false);
+});
+
+test('Matheus só acessa Auditoria e suas telas internas', () => {
+  const matheus = usuarioPorId('matheus-arsenes');
+  assert.deepEqual(abasDoUsuario(matheus).map((aba) => aba.label), ['Qualidade & Configuração']);
+  assert.deepEqual(paginaInicialDoUsuario(matheus), {
+    current: 'Auditoria',
+    parentCategory: 'Qualidade & Configuração',
+  });
+  assert.equal(podeAbrir(matheus, 'Auditoria'), true);
+  assert.equal(podeAbrir(matheus, 'QA do fluxo'), true);
+  assert.equal(podeAbrir(matheus, 'Qualidade & Configuração'), true);
+  assert.equal(podeAbrir(matheus, 'Implantação IA'), false);
+  assert.equal(podeAbrir(matheus, 'Home'), false);
+  assert.equal(podeAbrir(matheus, 'Solicitações'), false);
+  assert.equal(podeAbrir(matheus, 'Configuração da conta'), false);
 });

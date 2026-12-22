@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ErroApi } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { ErroApi } from '../../../../../shared/api/acompanhamentoService.js';
 import { resultadoDoAmbiente } from '../lib/agregacao.js';
 import { consultarAmbiente } from '../services/verificacaoService.js';
 

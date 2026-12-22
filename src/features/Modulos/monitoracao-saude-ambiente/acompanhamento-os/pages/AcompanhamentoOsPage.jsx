@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ClipboardCheck, LogOut, Search } from 'lucide-react';
-import { ambientes, entrar, ErroApi, listarServicos, sair, selecionarCliente } from '../services/acompanhamentoService.js';
-import { filtrarServicos } from '../utils/servicos.js';
+import { ambientes, entrar, ErroApi, listarServicos, sair, selecionarCliente } from '../../../../../shared/api/acompanhamentoService.js';
+import { filtrarServicos } from '../../../../../shared/utils/servicos.js';
 import PainelAcompanhamento from '../components/PainelAcompanhamento.jsx';
 import PainelDuplicadas from '../../../automacao-documentos/automacao/verificacao-os-duplicada/PainelDuplicadas.jsx';
 import '../styles/acompanhamento.css';

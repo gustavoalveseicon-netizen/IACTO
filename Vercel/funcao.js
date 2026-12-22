@@ -32,6 +32,12 @@ export function criarFuncaoVercel(app = criarAppTemporario()) {
       res.writeHead(404, { 'Content-Type': 'application/json' }).end(JSON.stringify({ error: 'Rota não encontrada.' }));
       return;
     }
+    if (url.pathname.startsWith('/api/aviso-previo/') || url.pathname.startsWith('/api/reportar-problema/')) {
+      res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify({
+        error: 'Indisponível na Vercel: os dados temporários não são compartilhados entre instâncias.',
+      }));
+      return;
+    }
     if (url.pathname.startsWith('/api/acoes-lote/') &&
         !['/api/acoes-lote/servicos', '/api/acoes-lote/consultar'].includes(url.pathname) ||
         url.pathname.startsWith('/api/painel/alertas') ||

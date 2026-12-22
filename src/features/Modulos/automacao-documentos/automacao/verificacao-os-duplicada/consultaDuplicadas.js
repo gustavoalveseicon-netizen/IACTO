@@ -1,4 +1,4 @@
-import { request } from '../../../monitoracao-saude-ambiente/acompanhamento-os/services/acompanhamentoService.js';
+import { request } from '../../../../../shared/api/acompanhamentoService.js';
 
 const TAMANHO_PAGINA = 100;
 const CAMPOS_PADRAO = [
