@@ -19,7 +19,7 @@ import OrganizacaoTarefasPage from '../features/organizacao-tarefas/pages/Organi
 import AdministracaoPage from '../features/administracao/pages/AdministracaoPage.jsx';
 import ContaPage from '../features/conta/pages/ContaPage.jsx';
 import AuditoriaPage from '../features/Modulos/qualidade-configuracao/auditoria/pages/AuditoriaPage.jsx';
-import { AbasModuloProvider } from './layout/AbasModulo.jsx';
+import { AbasModuloProvider } from './layout/abasModulo.jsx';
 import { useTema } from './tema/TemaProvider.jsx';
 import { paginaTemTema, temaAplicadoNaPagina } from './tema/paginasComTema.js';
 import { VISUAL_BASICO, VISUAL_ESCURO_CLASSICO } from './tema/visuais.js';
