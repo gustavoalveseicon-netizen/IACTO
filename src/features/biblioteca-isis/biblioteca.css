@@ -1,0 +1,26 @@
+.biblioteca-isis { border: 1px solid var(--t-borda, #d6e2f0); border-radius: 10px; background: var(--t-superficie, #fff); padding: 0 18px; min-width: 0; }
+.biblioteca-isis > summary { cursor: pointer; padding: 14px 0; font-weight: 700; }
+.biblioteca-isis[open] { padding-bottom: 18px; }
+.biblioteca-isis h3 { margin: 18px 0 8px; font-size: 1rem; }
+.biblioteca-isis ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; max-height: 320px; overflow: auto; }
+.biblioteca-isis li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 10px; border: 1px solid var(--t-borda, #d6e2f0); border-radius: 8px; }
+.biblioteca-isis li span { min-width: 0; overflow-wrap: anywhere; }
+.biblioteca-isis li small { display: block; color: var(--t-texto-2, #42526e); }
+.biblioteca-enviar, .biblioteca-orientar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.biblioteca-orientar textarea { flex: 1 1 320px; }
+.biblioteca-isis textarea, .biblioteca-correcao textarea { border: 1px solid var(--t-borda, #d6e2f0); border-radius: 8px; padding: 10px; background: var(--t-superficie, #fff); color: var(--t-texto, #172b4d); font: inherit; resize: vertical; }
+.biblioteca-alerta { border-left: 4px solid #d97706; background: #d9770614; padding: 10px 14px; }
+.qa-original .qa-corrigir { border: 1px solid var(--t-borda, #d6e2f0); background: transparent; color: #2563eb; border-radius: 6px; padding: 2px 8px; font-size: .72rem; cursor: pointer; white-space: nowrap; }
+.biblioteca-fundo { position: fixed; inset: 0; z-index: 10000; background: #0f172a80; display: grid; place-items: center; padding: 16px; }
+.biblioteca-correcao { width: min(520px, 100%); max-height: 90vh; overflow: auto; background: var(--t-superficie, #fff); color: var(--t-texto, #172b4d); border-radius: 12px; padding: 22px; display: grid; gap: 12px; }
+.biblioteca-correcao h3, .biblioteca-correcao p { margin: 0; overflow-wrap: anywhere; }
+.biblioteca-correcao label { display: grid; gap: 6px; }
+.biblioteca-correcao .biblioteca-opcao { display: flex; gap: 8px; align-items: center; }
+.biblioteca-correcao > div { display: flex; justify-content: flex-end; gap: 10px; }
+.biblioteca-correcao button, .biblioteca-isis button { border: 1px solid var(--t-borda, #d6e2f0); background: var(--t-superficie, #fff); color: var(--t-texto, #172b4d); border-radius: 8px; padding: 8px 14px; cursor: pointer; font: inherit; }
+.biblioteca-correcao button:disabled, .biblioteca-isis button:disabled { opacity: .6; cursor: default; }
+.biblioteca-ensinar, .biblioteca-ensino button { display: block; margin-top: 8px; border: 1px solid var(--t-borda, #d6e2f0); border-radius: 6px; background: var(--t-superficie, #fff); color: #2563eb; padding: 3px 10px; font: inherit; font-size: .75rem; cursor: pointer; }
+.biblioteca-ensino { display: grid; gap: 6px; margin-top: 8px; }
+.biblioteca-ensino textarea { border: 1px solid var(--t-borda, #d6e2f0); border-radius: 8px; padding: 8px; font: inherit; resize: vertical; background: var(--t-superficie, #fff); color: var(--t-texto, #172b4d); }
+.biblioteca-ensino div { display: flex; gap: 8px; justify-content: flex-end; }
+.biblioteca-ensinado { margin: 8px 0 0; font-size: .75rem; color: #16a34a; }

@@ -19,6 +19,7 @@ const MODULOS_POR_PAGINA = {
   'Inteligência Organizacional': 'inteligencia',
   'Verificação de Cadastro': 'verificacao',
   'Verificação de OS duplicada': 'automacao',
+  'Exclusão de Fluxo em lote': 'automacao',
 };
 const MODULOS_POR_CATEGORIA = {
   Solicitações: ['operacao', 'painel', 'lote'],

@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills da Ísis — ACTO AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+  :root {
+    --n900:#000000; --n800:#222529; --n700:#676767; --n600:#7b7b7b; --n500:#949494; --n400:#b3b3b3;
+    --n300:#cfcfcf; --n200:#e3e3e3; --n100:#f1f1f1; --n50:#f9f9f9; --n0:#ffffff;
+    --acento:#0097b2; --acento-acao:#00768b; --acento-hover:#005e6e; --acento-light:#e6f5f7; --acento-mid:#cceaf0;
+    --navy:#000000; --text:#222529; --text-2:#676767; --text-3:#949494;
+    --border:#e3e3e3; --border-2:#cfcfcf; --bg:#f9f9f9; --surface:#fff; --surface-2:#fbfbfb;
+    --danger:#c0392b; --danger-bg:#fff0f0; --danger-bd:#f5c6c6;
+    --success:#2d7a2d; --success-bg:#f0f7f0; --warn:#b7791f; --warn-bg:#fff8e6;
+    --radius:8px; --radius-lg:12px;
+    --shadow:0 1px 4px rgba(0,0,0,.08), 0 0 0 .5px rgba(0,0,0,.06);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body { font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); font-size:14px; display:flex; flex-direction:column; }
+
+  /* ── TOPBAR ── visual do hub (public/landing.html): branca e com desfoque,
+     troca o fundo preto (--navy) que era o padrão até 28/09/2026, igual ao
+     mesmo padrão aplicado em Auditoria/auditoria.html. ──────────────────── */
+  .topbar {
+    background: rgba(255,255,255,.92); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border); color: var(--text);
+    height:64px; padding:0 24px; display:flex; align-items:center; gap:16px; flex-shrink:0;
+  }
+  .topbar .home { color: var(--text-2); text-decoration:none; font-size:13px; }
+  .topbar .home:hover { color: var(--text); }
+  .topbar .brand { font-weight:700; font-size:15px; color: var(--text); }
+  .topbar .spacer { flex:1; }
+  .topbar .user { color: var(--text-2); font-size:13px; }
+  .btn-ghost-top {
+    background:#fff; border:1px solid var(--border-2); color: var(--text-2);
+    padding:6px 12px; border-radius:var(--radius); font-size:13px; cursor:pointer;
+  }
+  .btn-ghost-top:hover { background: var(--surface-2); color: var(--text); }
+
+  .layout { flex:1; display:grid; grid-template-columns:320px 1fr; min-height:0; }
+  @media (max-width: 860px) { .layout { grid-template-columns:1fr; } .painel-lista { max-height:40vh; } }
+
+  .painel-lista { background:var(--surface); border-right:1px solid var(--border); display:flex; flex-direction:column; min-height:0; }
+  .lista-topo { padding:14px 16px 10px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:10px; }
+  .lista-acoes { display:flex; gap:8px; }
+  .busca { width:100%; padding:8px 10px; border:1px solid var(--border-2); border-radius:var(--radius); font-size:13px; }
+  .busca:focus, textarea:focus, input:focus { outline:none; border-color:var(--acento); box-shadow:0 0 0 3px var(--acento-light); }
+  .lista-rol { flex:1; overflow:auto; }
+  .grupo-tit { padding:10px 16px 4px; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--text-3); display:flex; justify-content:space-between; }
+  .item { display:block; width:100%; text-align:left; background:none; border:0; border-left:3px solid transparent; padding:8px 16px 8px 13px; cursor:pointer; font:inherit; color:var(--text); }
+  .item:hover { background:var(--n50); }
+  .item.ativo { border-left-color:var(--acento); background:var(--acento-light); }
+  .item .nome { font-weight:600; font-size:13px; display:flex; align-items:center; gap:6px; }
+  .item .tit { font-size:12px; color:var(--text-2); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tag { font-size:10px; padding:1px 6px; border-radius:10px; border:1px solid var(--border-2); color:var(--text-2); font-weight:500; }
+  .tag.seed { background:var(--n100); }
+  .tag.local { background:var(--acento-light); border-color:var(--acento-mid); color:var(--acento-acao); }
+  .tag.prop { background:var(--warn-bg); border-color:#f0d9a8; color:var(--warn); }
+  .vazio { padding:24px 16px; color:var(--text-3); font-size:13px; text-align:center; }
+
+  .painel-editor { display:flex; flex-direction:column; min-height:0; padding:18px 22px; gap:12px; }
+  .dash-hero { margin-bottom: 4px; }
+  .dash-hero-eyebrow {
+    display: block; font-size: .72rem; font-weight: 700; letter-spacing: .6px;
+    color: var(--acento-acao); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .dash-hero h2 {
+    font-size: 1.4rem; font-weight: 800; letter-spacing: -.02em; color: var(--text);
+    margin-bottom: 6px;
+  }
+  .dash-hero h2 span {
+    background: linear-gradient(135deg, var(--acento-acao), var(--acento-hover));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .dash-hero p { color: var(--text-2); font-size: .88rem; }
+  .panel-icon {
+    width: 34px; height: 34px; border-radius: 50%; flex: 0 0 34px;
+    display: grid; place-items: center; font-size: .95rem;
+    background: #e5f3f5; color: var(--acento-acao);
+  }
+  .editor-topo { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .editor-topo h1 { font-size:18px; font-weight:700; }
+  .editor-topo .sub { color:var(--text-2); font-size:13px; }
+  .editor-topo .spacer { flex:1; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow); }
+  .editor-grid { flex:1; display:grid; grid-template-columns:1fr 300px; gap:12px; min-height:0; }
+  @media (max-width: 1100px) { .editor-grid { grid-template-columns:1fr; } .ajuda { max-height:260px; } }
+  .editor-card { display:flex; flex-direction:column; min-height:0; }
+  .editor-card .cab { padding:10px 14px; border-bottom:1px solid var(--border); display:flex; gap:10px; align-items:center; }
+  .editor-card .cab label { font-size:12px; color:var(--text-2); }
+  .editor-card .cab input { padding:6px 9px; border:1px solid var(--border-2); border-radius:var(--radius); font-size:13px; font-family:ui-monospace,Menlo,monospace; width:280px; }
+  .editor-card .cab input:disabled { background:var(--n50); color:var(--text-2); }
+  textarea#texto { flex:1; min-height:320px; width:100%; border:0; resize:none; padding:14px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; line-height:1.5; color:var(--text); background:var(--surface); tab-size:2; }
+  textarea#texto:focus { box-shadow:none; }
+  .rodape { padding:10px 14px; border-top:1px solid var(--border); display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .rodape .info { font-size:12px; color:var(--text-3); }
+  .rodape .spacer { flex:1; }
+
+  .ajuda { overflow:auto; padding:14px; font-size:12.5px; display:flex; flex-direction:column; gap:12px; }
+  .ajuda h3 { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-3); margin-bottom:6px; }
+  .ajuda dl { display:grid; grid-template-columns:auto 1fr; gap:3px 8px; }
+  .ajuda dt { color:var(--text-2); }
+  .ajuda dd { word-break:break-word; }
+  .ajuda code, .lista-code code { font-family:ui-monospace,Menlo,monospace; font-size:11.5px; background:var(--n100); padding:1px 5px; border-radius:4px; }
+  .lista-code { display:flex; flex-wrap:wrap; gap:4px; }
+  .lista-code button { background:var(--n100); border:1px solid var(--border); border-radius:4px; padding:2px 6px; font-family:ui-monospace,Menlo,monospace; font-size:11.5px; cursor:pointer; color:var(--text); }
+  .lista-code button:hover { border-color:var(--acento); color:var(--acento-acao); }
+  .lista-code button.usada { background:var(--acento-light); border-color:var(--acento-mid); color:var(--acento-acao); }
+  .check-ok { color:var(--success); } .check-erro { color:var(--danger); }
+
+  .btn { padding:8px 14px; border-radius:var(--radius); font-size:13px; font-weight:600; border:1px solid transparent; cursor:pointer; font-family:inherit; }
+  .btn:disabled { opacity:.55; cursor:default; }
+  .btn-primary { background:var(--acento-acao); color:#fff; }
+  .btn-primary:hover:not(:disabled) { background:var(--acento-hover); }
+  .btn-ghost { background:var(--surface); color:var(--text); border-color:var(--border-2); }
+  .btn-ghost:hover:not(:disabled) { background:var(--n50); }
+  .btn-danger { background:var(--danger); color:#fff; }
+  .btn-sm { padding:5px 10px; font-size:12px; }
+
+  .alert { display:none; padding:10px 14px; border-radius:var(--radius); font-size:13px; border:1px solid; }
+  .alert.on { display:block; }
+  .alert-error { background:var(--danger-bg); border-color:var(--danger-bd); color:var(--danger); }
+  .alert-success { background:var(--success-bg); border-color:#c9e3c9; color:var(--success); }
+  .alert-warn { background:var(--warn-bg); border-color:#f0d9a8; color:var(--warn); }
+
+  .modal-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:50; align-items:center; justify-content:center; padding:16px; }
+  .modal-bg.on { display:flex; }
+  .modal { background:var(--surface); border-radius:var(--radius-lg); box-shadow:0 10px 40px rgba(0,0,0,.25); width:100%; max-width:480px; }
+  .modal .mh { padding:16px 20px; border-bottom:1px solid var(--border); font-weight:700; font-size:15px; }
+  .modal .mb { padding:18px 20px; font-size:13.5px; line-height:1.5; color:var(--text-2); }
+  .modal .mf { padding:12px 20px; border-top:1px solid var(--border); display:flex; gap:8px; justify-content:flex-end; }
+  .sr-only { position:absolute; left:-9999px; }
+</style>
+<script>window.SIGA_MENU = { atual: 'implantacao' };</script>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="home" href="/" onclick="event.preventDefault(); location.href = 'index.html';">&larr; Implantação IA</a>
+  <span class="brand">Skills da Ísis</span>
+  <span class="spacer"></span>
+  <span class="user" id="userLabel"></span>
+  <button class="btn-ghost-top" onclick="doLogout()">Sair</button>
+</div>
+
+<div class="layout">
+  <aside class="painel-lista">
+    <div class="lista-topo">
+      <input class="busca" id="busca" type="search" placeholder="Filtrar por nome, título ou ação…" aria-label="Filtrar skills e agentes">
+      <div class="lista-acoes">
+        <button class="btn btn-primary btn-sm" onclick="novo('skills')">Nova skill</button>
+        <button class="btn btn-ghost btn-sm" onclick="novo('agentes')">Novo agente</button>
+        <span style="flex:1"></span>
+        <button class="btn btn-ghost btn-sm" onclick="carregar()" title="Recarregar do servidor">↻</button>
+      </div>
+    </div>
+    <div class="lista-rol" id="lista"><div class="vazio">Carregando…</div></div>
+  </aside>
+
+  <main class="painel-editor">
+    <div class="dash-hero">
+      <span class="dash-hero-eyebrow">SKILLS DA ÍSIS</span>
+      <h2>Ensine <span>novos truques</span> à assistente do Implantação IA</h2>
+      <p>Crie e edite skills e agentes que a Ísis usa nas conversas — o que você salva aqui vale para todos os usuários.</p>
+    </div>
+    <div class="editor-topo">
+      <span class="panel-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+      <div>
+        <h1 id="tituloEditor">Skills da Ísis</h1>
+        <div class="sub">O que você grava aqui entra no conhecimento da Ísis para todos os usuários do Implantação IA, na próxima conversa.</div>
+      </div>
+      <span class="spacer"></span>
+      <a class="btn btn-ghost btn-sm" href="index.html">Abrir Implantação IA</a>
+    </div>
+    <div class="alert" id="alerta" role="status"></div>
+
+    <div class="editor-grid">
+      <div class="card editor-card">
+        <div class="cab">
+          <label for="nome">Nome</label>
+          <input id="nome" placeholder="minha-skill" autocomplete="off" spellcheck="false">
+          <span id="tipoLabel" class="tag"></span>
+          <span id="origemLabel" class="tag" style="display:none"></span>
+          <span style="flex:1"></span>
+          <span id="pendente" class="tag prop" style="display:none">alterações não salvas</span>
+        </div>
+        <textarea id="texto" spellcheck="false" placeholder="Escolha uma skill na lista ou clique em “Nova skill”."></textarea>
+        <div class="rodape">
+          <button class="btn btn-danger btn-sm" id="btnExcluir" onclick="excluir()" style="display:none">Excluir</button>
+          <button class="btn btn-ghost btn-sm" id="btnRecusar" onclick="recusarProposta()" style="display:none">Recusar proposta</button>
+          <span class="info" id="tamanho"></span>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost" id="btnReverter" onclick="reverter()" disabled>Descartar</button>
+          <button class="btn btn-primary" id="btnSalvar" onclick="salvar()" disabled>Salvar</button>
+        </div>
+      </div>
+
+      <div class="card ajuda" id="ajuda">
+        <div>
+          <h3>Cabeçalho lido</h3>
+          <dl id="meta"><dt style="grid-column:1/-1;color:var(--text-3)">Nada selecionado.</dt></dl>
+        </div>
+        <div id="blocoChecks">
+          <h3>Conferência</h3>
+          <div id="checks" style="display:flex;flex-direction:column;gap:3px"></div>
+        </div>
+        <div id="blocoAcoes">
+          <h3>Ações que a Ísis executa</h3>
+          <div class="info" style="font-size:11.5px;color:var(--text-3);margin-bottom:6px">Clique para inserir em <code>acoes:</code>. Só estes nomes são aceitos.</div>
+          <div class="lista-code" id="acoesLista"></div>
+        </div>
+        <div id="blocoConsultas">
+          <h3>Consultas (só leitura)</h3>
+          <div class="lista-code" id="consultasLista"></div>
+        </div>
+        <div id="blocoSkills" style="display:none">
+          <h3>Skills existentes</h3>
+          <div class="info" style="font-size:11.5px;color:var(--text-3);margin-bottom:6px">Clique para inserir em <code>skills:</code> do agente.</div>
+          <div class="lista-code" id="skillsLista"></div>
+        </div>
+        <div>
+          <h3>Regras do servidor</h3>
+          <ul style="padding-left:16px;color:var(--text-2);line-height:1.5">
+            <li>nome: 3–40 caracteres, <code>a-z 0-9 -</code></li>
+            <li>título ≤ 80, descrição ≤ 220 caracteres</li>
+            <li>texto da skill ≤ 8 KB</li>
+            <li><code>versao</code> inteiro ≥ 1 — suba ao alterar skill do repositório, senão o seed volta por cima no reinício</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-bg" id="modalConfirma" role="dialog" aria-modal="true" aria-labelledby="mcTitulo">
+  <div class="modal">
+    <div class="mh" id="mcTitulo">Confirmar</div>
+    <div class="mb" id="mcTexto"></div>
+    <div class="alert alert-error" id="mcAlerta" style="margin:0 20px 12px"></div>
+    <div class="mf">
+      <button class="btn btn-ghost" onclick="mcFechar(false)">Cancelar</button>
+      <button class="btn btn-danger" id="mcOk" onclick="mcFechar(true)">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // No IACTO-REACT a identidade é a sessão ACTO aberta na Implantação IA.
+  const SESSION_KEY = 'siga_token';
+  const SIGA_API = location.pathname.split('/implantacao-ia/')[0] + '/api/implantacao-ia';
+  let _token = localStorage.getItem(SESSION_KEY);
+  let _authProvider = 'local';
+  const homeUrl = () => 'index.html';
+
+  const TIPO_LABEL = { skills: 'skill', agentes: 'agente' };
+  const NOME_RE = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
+  const MODELO = {
+    skills: `---
+nome: NOME
+tipo: skill
+titulo: O que esta skill faz, em uma frase
+descricao: Quando a Ísis deve puxar esta skill e o que ela entrega ao usuário.
+gatilhos: [palavra que o usuário costuma dizer, outra palavra]
+acoes: []
+consultas: []
+pre_requisitos: []
+versao: 1
+---
+## Quando usar
+
+## Pré-requisito
+
+## Antes de agir
+
+## Ação
+
+## O que acontece na tela
+
+## Erros comuns
+
+## Exemplo
+`,
+    agentes: `---
+nome: NOME
+tipo: agente
+titulo: Papel que a Ísis assume
+descricao: Para que tipo de pedido este agente serve.
+gatilhos: []
+skills: []
+versao: 1
+---
+## Quem sou
+
+## Como trabalho
+
+## O que não faço
+`,
+  };
+
+  let cardapio = { skills: [], agentes: [] };
+  let propostas = [];
+  let catalogo = { acoes: [], consultas: [] };
+  // edicao: { tipo, nome, novo, seed, proposta, original }
+  let edicao = null;
+
+  const $ = id => document.getElementById(id);
+  function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+  async function api(method, path, body) {
+    const opts = { method, credentials: 'same-origin', headers: { 'Content-Type': 'application/json' } };
+    if (_token) opts.headers.Authorization = 'Bearer ' + _token;
+    if (body !== undefined) opts.body = JSON.stringify(body);
+    const r = await fetch(SIGA_API + path, opts);
+    const data = await r.json().catch(() => ({}));
+    if (r.status === 401) { location.href = homeUrl(); throw new Error('Sessão expirada'); }
+    if (!r.ok) throw Object.assign(new Error(data.error || `Erro ${r.status}`), { status: r.status });
+    return data;
+  }
+
+  function aviso(msg, tipo) {
+    const el = $('alerta');
+    el.className = 'alert on ' + (tipo === 'success' ? 'alert-success' : tipo === 'warn' ? 'alert-warn' : 'alert-error');
+    el.textContent = msg;
+    if (tipo === 'success') setTimeout(() => { if (el.textContent === msg) el.classList.remove('on'); }, 6000);
+  }
+
+  // ── Modal de confirmação (sem confirm()) ──
+  let _mcResolve = null;
+  function confirmarAsync(texto, titulo, rotuloOk) {
+    $('mcTitulo').textContent = titulo || 'Confirmar';
+    $('mcTexto').textContent = texto;
+    $('mcOk').textContent = rotuloOk || 'Confirmar';
+    $('mcAlerta').classList.remove('on');
+    $('modalConfirma').classList.add('on');
+    return new Promise(res => { _mcResolve = res; });
+  }
+  function mcFechar(ok) { $('modalConfirma').classList.remove('on'); if (_mcResolve) { _mcResolve(ok); _mcResolve = null; } }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('modalConfirma').classList.contains('on')) mcFechar(false); });
+
+  // ── Sessão ──
+  async function checkAuth() {
+    try {
+      const configResponse = await fetch(SIGA_API + '/api/siga/auth-config', { cache: 'no-store' });
+      const config = configResponse.ok ? await configResponse.json() : {};
+      _authProvider = config.provider || 'local';
+      // No login Entra a sessão vive só no cookie HttpOnly; não há token no localStorage.
+      if (_authProvider === 'entra') { _token = ''; localStorage.removeItem(SESSION_KEY); }
+      if (!_token && _authProvider !== 'entra') { location.href = homeUrl(); return false; }
+      const me = await api('GET', '/api/siga/me');
+      if (me.role !== 'admin') {
+        alert('As Skills da Ísis só abrem para usuários do ACTO listados na variável ISIS_ADMINS do servidor.');
+        location.href = homeUrl();
+        return false;
+      }
+      $('userLabel').textContent = me.name || me.username;
+      return true;
+    } catch { location.href = homeUrl(); return false; }
+  }
+  async function doLogout() {
+    if (_authProvider === 'entra') { location.assign('/auth/logout'); return; }
+    // Sair desta página só volta ao módulo; a sessão ACTO é encerrada no botão Sair dele.
+    location.href = homeUrl();
+  }
+
+  // ── Carga ──
+  async function carregar(manterSelecao) {
+    try {
+      const [c, p, cat] = await Promise.all([
+        api('GET', '/api/siga/isis/cardapio'),
+        api('GET', '/api/siga/isis/propostas'),
+        catalogo.acoes.length ? Promise.resolve(catalogo) : api('GET', '/api/siga/isis/acoes'),
+      ]);
+      cardapio = c; propostas = p; catalogo = cat;
+    } catch (e) {
+      $('lista').innerHTML = `<div class="vazio">Não consegui ler o cardápio: ${esc(e.message)}. Recarregue a página.</div>`;
+      return;
+    }
+    renderLista();
+    renderCatalogo();
+    if (!manterSelecao && edicao && !edicao.novo) {
+      // item aberto pode ter mudado — reabre a versão gravada
+      const ainda = (cardapio[edicao.tipo] || []).some(i => i.nome === edicao.nome);
+      if (!ainda && !edicao.proposta) fecharEditor();
+    }
+  }
+
+  function renderLista() {
+    const q = ($('busca').value || '').trim().toLowerCase();
+    const bate = it => !q || it.nome.includes(q) || (it.titulo || '').toLowerCase().includes(q)
+      || (it.acoes || []).some(a => a.includes(q)) || (it.skills || []).some(a => a.includes(q));
+    const grupo = (rot, itens, tipo, prop) => {
+      if (!itens.length) return '';
+      return `<div class="grupo-tit"><span>${rot}</span><span>${itens.length}</span></div>` + itens.map(it => {
+        const ativo = edicao && edicao.tipo === tipo && edicao.nome === it.nome && !!edicao.proposta === !!prop;
+        const tag = prop ? '<span class="tag prop">proposta</span>' : it.seed ? '<span class="tag seed">repositório</span>' : '<span class="tag local">criada aqui</span>';
+        return `<button class="item${ativo ? ' ativo' : ''}" data-tipo="${tipo}" data-nome="${esc(it.nome)}" data-prop="${prop ? 1 : 0}">
+          <div class="nome">${esc(it.nome)} ${tag}</div>
+          <div class="tit">${esc(it.titulo || (prop ? 'por ' + (it.autor || '—') : ''))}</div>
+        </button>`;
+      }).join('');
+    };
+    const html = grupo('Propostas para aprovar', propostas.filter(bate), 'skills', true)
+      + grupo('Skills', (cardapio.skills || []).filter(bate), 'skills', false)
+      + grupo('Agentes', (cardapio.agentes || []).filter(bate), 'agentes', false);
+    $('lista').innerHTML = html || `<div class="vazio">Nada bate com “${esc(q)}”.</div>`;
+  }
+  $('busca').addEventListener('input', renderLista);
+  $('lista').addEventListener('click', async e => {
+    const b = e.target.closest('.item'); if (!b) return;
+    if (!(await podeTrocar())) return;
+    if (b.dataset.prop === '1') abrirProposta(b.dataset.nome); else abrir(b.dataset.tipo, b.dataset.nome);
+  });
+
+  function renderCatalogo() {
+    const usadas = metaAtual();
+    const pinta = (id, lista, campo) => {
+      const set = new Set((usadas[campo] || []));
+      $(id).innerHTML = lista.map(a => `<button type="button" class="${set.has(a) ? 'usada' : ''}" data-campo="${campo}" data-valor="${esc(a)}">${esc(a)}</button>`).join('')
+        || '<span style="color:var(--text-3)">—</span>';
+    };
+    pinta('acoesLista', catalogo.acoes || [], 'acoes');
+    pinta('consultasLista', catalogo.consultas || [], 'consultas');
+    pinta('skillsLista', (cardapio.skills || []).map(s => s.nome), 'skills');
+  }
+  $('ajuda').addEventListener('click', e => {
+    const b = e.target.closest('.lista-code button'); if (!b || !edicao) return;
+    inserirNaLista(b.dataset.campo, b.dataset.valor);
+  });
+
+  // Insere/remove um valor na lista YAML inline `campo: [a, b]` do cabeçalho.
+  function inserirNaLista(campo, valor) {
+    const ta = $('texto');
+    const re = new RegExp(`^(${campo}:\\s*)\\[([^\\]]*)\\]\\s*$`, 'm');
+    const m = ta.value.match(re);
+    if (!m) { aviso(`O cabeçalho não tem a linha "${campo}: [...]". Adicione-a entre os "---" e tente de novo.`, 'warn'); return; }
+    let itens = m[2].split(',').map(s => s.trim()).filter(Boolean);
+    itens = itens.includes(valor) ? itens.filter(x => x !== valor) : [...itens, valor];
+    ta.value = ta.value.replace(re, `${m[1]}[${itens.join(', ')}]`);
+    aoDigitar();
+  }
+
+  // ── Editor ──
+  function dirty() { return !!edicao && $('texto').value !== edicao.original; }
+  async function podeTrocar() {
+    if (!dirty()) return true;
+    return confirmarAsync(`"${edicao.nome || 'novo item'}" tem alterações não salvas. Descartar e abrir outro?`, 'Alterações não salvas', 'Descartar');
+  }
+
+  function preencher(tipo, nome, texto, opts) {
+    edicao = { tipo, nome, original: texto, ...opts };
+    $('tituloEditor').textContent = opts.proposta ? 'Proposta: ' + nome : opts.novo ? (tipo === 'skills' ? 'Nova skill' : 'Novo agente') : `${TIPO_LABEL[tipo]} ${nome}`;
+    $('nome').value = nome; $('nome').disabled = !opts.novo;
+    $('texto').value = texto;
+    $('tipoLabel').textContent = TIPO_LABEL[tipo];
+    const o = $('origemLabel');
+    if (opts.proposta) { o.textContent = 'proposta de ' + (opts.autor || '—'); o.className = 'tag prop'; o.style.display = ''; }
+    else if (!opts.novo) { o.textContent = opts.seed ? 'vem do repositório' : 'criada aqui'; o.className = 'tag ' + (opts.seed ? 'seed' : 'local'); o.style.display = ''; }
+    else o.style.display = 'none';
+    $('btnExcluir').style.display = (!opts.novo && !opts.proposta) ? '' : 'none';
+    $('btnRecusar').style.display = opts.proposta ? '' : 'none';
+    $('blocoSkills').style.display = tipo === 'agentes' ? '' : 'none';
+    $('blocoAcoes').style.display = $('blocoConsultas').style.display = tipo === 'skills' ? '' : 'none';
+    $('texto').placeholder = '';
+    renderLista();
+    aoDigitar();
+    if (opts.novo) $('nome').focus(); else $('texto').focus();
+  }
+
+  function fecharEditor() {
+    edicao = null;
+    $('tituloEditor').textContent = 'Skills da Ísis';
+    $('nome').value = ''; $('nome').disabled = true;
+    $('texto').value = ''; $('texto').placeholder = 'Escolha uma skill na lista ou clique em “Nova skill”.';
+    $('tipoLabel').textContent = ''; $('origemLabel').style.display = 'none';
+    $('btnExcluir').style.display = $('btnRecusar').style.display = 'none';
+    $('btnSalvar').disabled = $('btnReverter').disabled = true;
+    $('pendente').style.display = 'none'; $('tamanho').textContent = '';
+    $('meta').innerHTML = '<dt style="grid-column:1/-1;color:var(--text-3)">Nada selecionado.</dt>';
+    $('checks').innerHTML = '';
+    renderLista(); renderCatalogo();
+  }
+
+  function novo(tipo) {
+    podeTrocar().then(ok => { if (ok) preencher(tipo, '', MODELO[tipo], { novo: true }); });
+  }
+
+  async function abrir(tipo, nome) {
+    try {
+      const it = await api('GET', `/api/siga/isis/${tipo}/${encodeURIComponent(nome)}`);
+      preencher(tipo, nome, it.texto || '', { novo: false, seed: !!it.seed });
+    } catch (e) { aviso(`Não consegui abrir "${nome}": ${e.message}. Recarregue a lista (↻) e tente de novo.`); }
+  }
+
+  function abrirProposta(nome) {
+    const p = propostas.find(x => x.nome === nome); if (!p) return;
+    preencher('skills', nome, (p.texto || '').replace(/^autor:.*\r?\n/m, ''), { novo: !p.existe, proposta: true, autor: p.autor });
+    if (p.existe) aviso(`Atenção: já existe a skill "${nome}". Salvar substitui a versão atual.`, 'warn');
+  }
+
+  // Cabeçalho YAML simples (mesmo subconjunto que o servidor lê): chave: valor | [a, b].
+  function parseMeta(texto) {
+    const m = String(texto).match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!m) return null;
+    const meta = {};
+    for (const linha of m[1].split(/\r?\n/)) {
+      const kv = linha.match(/^([a-z_]+):\s*(.*)$/); if (!kv) continue;
+      let v = kv[2].trim();
+      if (/^\[.*\]$/.test(v)) v = v.slice(1, -1).split(',').map(s => s.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+      else if (/^\d+$/.test(v)) v = Number(v);
+      meta[kv[1]] = v;
+    }
+    return meta;
+  }
+  function metaAtual() { return (edicao && parseMeta($('texto').value)) || {}; }
+
+  function aoDigitar() {
+    if (!edicao) return;
+    const texto = $('texto').value;
+    const d = dirty();
+    $('btnSalvar').disabled = !d && !edicao.proposta;
+    $('btnReverter').disabled = !d;
+    $('pendente').style.display = d ? '' : 'none';
+    const bytes = new TextEncoder().encode(texto).length;
+    $('tamanho').textContent = `${(bytes / 1024).toFixed(1)} KB de 8 KB`;
+    $('tamanho').style.color = bytes > 8192 ? 'var(--danger)' : '';
+
+    const meta = parseMeta(texto);
+    const nomeDigitado = edicao.novo ? $('nome').value.trim().toLowerCase() : edicao.nome;
+    const checks = [];
+    const ok = (c, msg) => checks.push(`<span class="${c ? 'check-ok' : 'check-erro'}">${c ? '✓' : '✗'} ${esc(msg)}</span>`);
+    ok(NOME_RE.test(nomeDigitado), nomeDigitado ? `nome "${nomeDigitado}"` : 'nome (3–40 caracteres)');
+    ok(!!meta, 'cabeçalho entre --- e ---');
+    if (meta) {
+      ok(typeof meta.titulo === 'string' && meta.titulo.length > 0 && meta.titulo.length <= 80, `titulo (${(meta.titulo || '').length}/80)`);
+      ok(typeof meta.descricao === 'string' && meta.descricao.length > 0 && meta.descricao.length <= 220, `descricao (${(meta.descricao || '').length}/220)`);
+      ok(Number.isInteger(meta.versao) && meta.versao >= 1, `versao ${meta.versao ?? '—'}`);
+      if (!edicao.novo && edicao.seed) {
+        const viva = (cardapio[edicao.tipo] || []).find(i => i.nome === edicao.nome);
+        if (viva && d) ok(meta.versao > viva.versao, `versao maior que ${viva.versao} (senão o seed volta por cima no reinício)`);
+      }
+      const fora = (lista, cat) => (Array.isArray(lista) ? lista : []).filter(a => !cat.includes(a));
+      if (edicao.tipo === 'skills') {
+        const fa = fora(meta.acoes, catalogo.acoes || []), fc = fora(meta.consultas, catalogo.consultas || []);
+        ok(!fa.length, fa.length ? `ações desconhecidas: ${fa.join(', ')}` : `acoes (${(meta.acoes || []).length})`);
+        ok(!fc.length, fc.length ? `consultas desconhecidas: ${fc.join(', ')}` : `consultas (${(meta.consultas || []).length})`);
+      } else {
+        const fs = fora(meta.skills, (cardapio.skills || []).map(s => s.nome));
+        ok(!fs.length, fs.length ? `skills inexistentes: ${fs.join(', ')}` : `skills (${(meta.skills || []).length})`);
+      }
+    }
+    ok(bytes <= 8192, 'tamanho ≤ 8 KB');
+    $('checks').innerHTML = checks.join('');
+
+    const dl = $('meta');
+    if (!meta) dl.innerHTML = '<dt style="grid-column:1/-1;color:var(--danger)">Cabeçalho não encontrado.</dt>';
+    else dl.innerHTML = Object.entries(meta).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${Array.isArray(v) ? (v.map(x => `<code>${esc(x)}</code>`).join(' ') || '<span style="color:var(--text-3)">vazio</span>') : esc(String(v))}</dd>`).join('');
+    renderCatalogo();
+  }
+  $('texto').addEventListener('input', aoDigitar);
+  $('nome').addEventListener('input', aoDigitar);
+  $('texto').addEventListener('keydown', e => {
+    if (e.key === 'Tab') { e.preventDefault(); const t = e.target, s = t.selectionStart; t.setRangeText('  ', s, t.selectionEnd, 'end'); aoDigitar(); }
+    if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); if (!$('btnSalvar').disabled) salvar(); }
+  });
+
+  function reverter() {
+    if (!edicao) return;
+    $('texto').value = edicao.original;
+    aoDigitar();
+  }
+
+  async function salvar() {
+    if (!edicao) return;
+    const nome = (edicao.novo ? $('nome').value : edicao.nome).trim().toLowerCase();
+    if (!NOME_RE.test(nome)) { aviso('Nome inválido: use de 3 a 40 caracteres entre letras minúsculas, números e hífen, começando e terminando com letra ou número.'); return; }
+    if (edicao.novo && !edicao.proposta && (cardapio[edicao.tipo] || []).some(it => it.nome === nome)) {
+      aviso(`Já existe ${TIPO_LABEL[edicao.tipo]} "${nome}". Abra pela lista para editar.`); return;
+    }
+    // O cabeçalho sempre reflete o nome gravado — vale para o modelo (NOME) e
+    // para proposta renomeada antes de publicar.
+    const texto = $('texto').value.replace(/^nome:.*$/m, 'nome: ' + nome);
+    const btn = $('btnSalvar'); btn.disabled = true;
+    try {
+      await api('PUT', `/api/siga/isis/${edicao.tipo}/${encodeURIComponent(nome)}`, { texto });
+      if (edicao.proposta) {
+        try { await api('DELETE', `/api/siga/isis/propostas/${encodeURIComponent(nome)}`); } catch (_) { /* fila recarrega abaixo */ }
+      }
+      aviso(`${TIPO_LABEL[edicao.tipo]} "${nome}" salva. A Ísis já usa o texto novo na próxima conversa.`, 'success');
+      const tipo = edicao.tipo;
+      await carregar(true);
+      await abrir(tipo, nome);
+    } catch (e) {
+      aviso('O servidor recusou: ' + e.message + ' Corrija e salve de novo.');
+      btn.disabled = false;
+    }
+  }
+
+  async function excluir() {
+    if (!edicao || edicao.novo) return;
+    const rot = TIPO_LABEL[edicao.tipo];
+    const msg = edicao.seed
+      ? `Excluir a ${rot} "${edicao.nome}"? Ela vem do repositório: volta no próximo reinício do servidor. Para tirar de vez, remova do repositório.`
+      : `Excluir a ${rot} "${edicao.nome}"? Ela foi criada aqui e não tem cópia no repositório — não dá para recuperar.`;
+    if (!(await confirmarAsync(msg, 'Excluir ' + rot, 'Excluir'))) return;
+    const { tipo, nome } = edicao;
+    $('btnExcluir').disabled = true;
+    try {
+      const r = await api('DELETE', `/api/siga/isis/${tipo}/${encodeURIComponent(nome)}`);
+      edicao = null;
+      aviso(`${rot} "${nome}" removida` + (r.eraSeed ? ' — volta no próximo reinício, por vir do repositório.' : '.'), 'success');
+      await carregar(true);
+      fecharEditor();
+    } catch (e) { aviso('Não consegui excluir: ' + e.message + ' Recarregue a lista (↻) e tente de novo.'); }
+    finally { $('btnExcluir').disabled = false; }
+  }
+
+  async function recusarProposta() {
+    if (!edicao || !edicao.proposta) return;
+    if (!(await confirmarAsync(`Recusar a proposta "${edicao.nome}"? Ela sai da fila e o autor não é avisado.`, 'Recusar proposta', 'Recusar'))) return;
+    const nome = edicao.nome;
+    $('btnRecusar').disabled = true;
+    try {
+      await api('DELETE', `/api/siga/isis/propostas/${encodeURIComponent(nome)}`);
+      edicao = null;
+      aviso(`Proposta "${nome}" recusada.`, 'success');
+      await carregar(true);
+      fecharEditor();
+    } catch (e) { aviso('Não consegui recusar: ' + e.message + ' Recarregue a lista (↻) e tente de novo.'); }
+    finally { $('btnRecusar').disabled = false; }
+  }
+
+  window.addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+  (async () => {
+    if (!(await checkAuth())) return;
+    await carregar();
+    fecharEditor();
+  })();
+</script>
+</body>
+</html>

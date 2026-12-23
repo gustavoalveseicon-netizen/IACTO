@@ -1,0 +1,213 @@
+/* Implantação IA · painel lateral da Ísis (Copilot)
+   Portado do módulo original do IACTO (Implantação IA/index.html). */
+    /* Paleta e raio vêm das variáveis já existentes no Editor — nenhuma cor
+       nova entra aqui (ver skill siga-identidade-visual). */
+    /* Acima do véu do modal (z-index 500). O painel é o assistente QUE EDITA o
+       rascunho aberto no modal: ficar atrás do véu o deixaria escurecido e
+       fora de alcance justamente durante o ajuste. */
+    /* O painel usava uma paleta própria (tema claro de mensageiro, verde e
+       bege do WhatsApp). Trocado pelos tokens canônicos do SIGA para a janela
+       da Ísis seguir a mesma identidade visual do resto do módulo. */
+    .cop-panel {
+      --cop-bg: var(--bg);
+      --cop-sup: var(--sf2);
+      --cop-bd: var(--bd);
+      --cop-txt: var(--text);
+      --cop-txt2: var(--t2);
+      --cop-eu: var(--blue-l);
+      --cop-ela: var(--sf);
+      position: fixed; top: 0; right: 0; bottom: 0; width: 420px; z-index: 600;
+      display: flex; flex-direction: column;
+      background: var(--cop-sup); color: var(--cop-txt);
+      border-left: 1px solid var(--cop-bd); box-shadow: -2px 0 12px rgba(0, 0, 0, .10);
+    }
+    /* `display:flex` de autor VENCE o `[hidden]{display:none}` da folha do
+       navegador — sem esta linha o painel nasce aberto no Chrome e no Safari,
+       cobrindo o Editor, e só o Firefox (que usa `!important`) o esconde. */
+    .cop-panel[hidden] { display: none; }
+    /* Lingueta fixa do chat com a IA, em qualquer tela do editor (menos o
+       login, onde ainda não há sessão). Fica na mesma coluna das abas "!"
+       (/siga-report.js, top 68px) e "?" (/siga-chat.js, top 112px), com o
+       mesmo passo de 44px entre elas (56px em tela de toque, onde as abas
+       crescem). z-index no teto para seguir clicável com modal aberta. Com o
+       painel aberto ela encosta na borda dele e passa a fechá-lo. */
+    .cop-fab {
+      display: inline-flex; position: fixed; top: 156px; right: 0; z-index: 2147483000;
+      align-items: center; gap: 6px; padding: 8px 12px 8px 10px;
+      border: 0; border-radius: 999px 0 0 999px;
+      background: var(--acento-acao, #00768b); color: #fff; cursor: pointer;
+      font: 600 12px/1 Inter, system-ui, sans-serif;
+      box-shadow: -2px 2px 8px rgba(0, 0, 0, .25);
+    }
+    .cop-fab > span { font-size: 14px; line-height: 1; }
+    body.login-active .cop-fab { display: none; }
+    body.cop-on .cop-fab { right: var(--cop-w, 420px); }
+    .cop-fab:hover { background: var(--acento-hover, #005e6e); }
+    .cop-fab:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+    @media (hover: none) { .cop-fab { top: 180px; padding: 12px 14px 12px 12px; } }
+    @media (max-width: 720px) { body.cop-on .cop-fab { right: 0; } }
+    .cop-grip { position: absolute; left: -3px; top: 0; bottom: 0; width: 6px; cursor: col-resize; }
+    .cop-hd {
+      display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+      border-bottom: 1px solid var(--cop-bd); flex: 0 0 auto; background: var(--cop-ela);
+    }
+    .cop-title { font-weight: 600; font-size: 13px; }
+    .cop-conta { font-size: 11px; color: var(--cop-txt2); margin-left: auto; }
+    .cop-x {
+      border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer;
+      color: var(--cop-txt2); padding: 0 4px;
+    }
+    .cop-logon { padding: 12px; border-bottom: 1px solid var(--cop-bd); flex: 0 0 auto; }
+    .cop-p { font-size: 12px; color: var(--cop-txt2); margin: 0 0 8px; }
+    .cop-erro { font-size: 12px; color: var(--danger); margin: 8px 0 0; }
+    .cop-code {
+      font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 20px; font-weight: 600;
+      letter-spacing: 2px; text-align: center; padding: 8px; margin-bottom: 8px;
+      border: 1px dashed var(--cop-bd); border-radius: var(--r);
+    }
+    .cop-linha { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    /* Cinco botões no rodapé do chat: padding menor para caberem numa linha
+       só na largura padrão do painel (420px). */
+    .cop-linha:has(> #copEnviar) { gap: 6px; }
+    .cop-linha:has(> #copEnviar) > .btn-s,
+    .cop-linha:has(> #copEnviar) > .btn-a { padding: 0 9px; }
+    .cop-linha-modelo { margin-bottom: 8px; }
+    .cop-msgs {
+      flex: 1 1 auto; overflow-y: auto; padding: 14px 12px;
+      background: var(--cop-bg);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    /* Só para leitor de tela: fora da vista, mas ainda na árvore de
+       acessibilidade (`display:none` seria ignorado pelo leitor). */
+    .sr-so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px;
+      padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    /* Cada mensagem é uma coluna que se alinha ao seu lado — o do usuário à
+       direita, o resto à esquerda, como numa conversa de mensageiro. */
+    .cop-msg {
+      font-size: 12.5px; line-height: 1.45;
+      display: flex; flex-direction: column; align-items: flex-start;
+      max-width: 85%;
+    }
+    .cop-msg-user { align-self: flex-end; align-items: flex-end; }
+    .cop-quem { font-size: 10.5px; color: var(--cop-txt2); margin: 0 6px 2px; }
+    .cop-bolha {
+      background: var(--cop-ela); color: var(--cop-txt);
+      border: 1px solid var(--cop-bd); border-radius: var(--r); padding: 7px 10px;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .cop-msg-user .cop-bolha { background: var(--cop-eu); }
+    .cop-msg-nota .cop-bolha { background: var(--warn-bg, #fff6d8); color: var(--warn, #6b5b12); font-style: italic; }
+    .cop-msg-erro .cop-bolha { background: var(--dbg); color: var(--danger); border-color: var(--dbd); }
+    /* Os dois rodapés podem ficar altos (pedido + resposta). Sem teto, a
+       conversa some: o rodapé empurraria `.cop-msgs` até a altura zero. */
+    .cop-ft {
+      flex: 0 0 auto; padding: 10px 12px; border-top: 1px solid var(--cop-bd);
+      max-height: 62%; overflow-y: auto; background: var(--cop-ela);
+    }
+    .cop-lbl { font-size: 11px; color: var(--cop-txt2); }
+    .cop-sel { flex: 1 1 auto; min-width: 0; font-size: 12px; padding: 4px 6px; border: 1px solid var(--cop-bd); border-radius: var(--r); background: var(--cop-ela); color: var(--cop-txt); }
+    .cop-sair { border: 0; background: none; font-size: 11px; color: var(--cop-txt2); cursor: pointer; text-decoration: underline; }
+    .cop-gravando { background: var(--danger) !important; color: #fff !important; border-color: var(--danger) !important; animation: copPulso 1.2s ease-in-out infinite; }
+    @keyframes copPulso { 50% { opacity: .65; } }
+    .cop-input {
+      width: 100%; box-sizing: border-box; resize: vertical; font: inherit; font-size: 12.5px;
+      padding: 9px 10px; border: 1px solid var(--cop-bd); border-radius: var(--r); margin-bottom: 8px;
+      background: var(--cop-ela); color: var(--cop-txt);
+    }
+    .cop-input::placeholder { color: var(--cop-txt2); }
+    /* Caixa de envio no mesmo raio dos demais campos do módulo. */
+    .cop-caixa {
+      display: flex; align-items: flex-end; gap: 6px;
+      background: var(--cop-ela); border: 1px solid var(--cop-bd);
+      border-radius: var(--r); padding: 2px 4px 2px 8px; margin-bottom: 8px;
+    }
+    .cop-caixa .cop-input {
+      border: 0; background: none; margin: 0; border-radius: 0; padding: 8px 4px;
+    }
+    .cop-caixa .cop-input:focus { outline: none; }
+    .cop-dica { font-size: 11px; color: var(--cop-txt2); flex: 1 1 auto; }
+    .cop-enviar { flex: 0 0 auto; }
+    .cop-modo-bar {
+      display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+      border-bottom: 1px solid var(--cop-bd); flex: 0 0 auto; background: var(--cop-ela);
+    }
+    .cop-modo-bar .cop-lbl { flex: 0 0 auto; }
+    .cop-det { margin-bottom: 8px; }
+    .cop-det > summary { cursor: pointer; margin-bottom: 6px; }
+    .cop-mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; }
+    /* `.btn-a` já vem azul (cor de ação do SIGA) do CSS global do módulo —
+       nenhuma cor própria do painel entra aqui. */
+    /* Ditado em curso: vermelho e pulsando — microfone aberto tem de ser óbvio
+       na tela, não algo que o usuário descubra depois. */
+    .cop-mic-on {
+      background: var(--danger, #c0392b) !important;
+      border-color: var(--danger, #c0392b) !important;
+      color: #fff !important;
+      animation: cop-mic-pulse 1.2s ease-in-out infinite;
+    }
+    @keyframes cop-mic-pulse { 50% { opacity: .55; } }
+    @media (prefers-reduced-motion: reduce) { .cop-mic-on { animation: none; } }
+    /* Com o painel aberto, o modal (e o véu) param na borda dele em vez de
+       cobri-lo: assim dá para ler o rascunho e conversar ao mesmo tempo, que é
+       o ponto de ter uma coluna lateral. `--cop-w` é escrita pelo JS ao abrir e
+       ao arrastar. */
+    body.cop-on .modal-bg { right: var(--cop-w, 420px); }
+    /* O véu encolhe, mas os modais declaram a largura INLINE (`width:96vw`,
+       `max-width:1200px`, e um `100vw` de tela cheia) — e estilo inline vence
+       regra de autor sem `!important`. Sem o `!important` aqui a regra é inerte
+       e o modal transborda: parte some atrás do painel (justamente a coluna de
+       botões, que é `justify-content:flex-end`) e parte sai pela esquerda da
+       janela, sem barra de rolagem. */
+    body.cop-on .modal-bg .modal { max-width: 100% !important; }
+    /* Neste módulo a modal ocupa a tela inteira (largura e altura; com o painel
+       da Ísis aberto, o véu para na borda dele e a modal acompanha). Os modais
+       declaram largura/altura INLINE, por isso o `!important`. Cantos retos
+       porque, colada nas bordas, a borda arredondada fica cortada. A confirmação
+       (Sim/Não) continua um diálogo pequeno e centralizado. */
+    .modal-bg:not(#confirmModal) .modal {
+      width: 100% !important;
+      max-width: none !important;
+      height: 100vh !important;
+      max-height: 100vh !important;
+      border-radius: 0 !important;
+    }
+    /* Os painéis roláveis dos modais trazem `max-height:78vh` INLINE (um por
+       modal) — e inline vence regra de autor sem `!important`. Sem isto a
+       moldura cresceria até 100vh com o conteúdo parando em 78%, deixando uma
+       faixa morta embaixo. Passam a crescer junto com a modal. */
+    .modal-bg .modal > div[style*="overflow-y"] {
+      max-height: none !important;
+      flex: 1 1 auto;
+    }
+    /* O painel é `position:fixed` e não empurra nada sozinho: sem este respiro
+       ele engole a direita da topbar — `userPill`, "Trocar cliente", "Tutorial"
+       e "Sair" — e a coluna de propriedades do canvas. Coluna estilo IDE
+       empurra o conteúdo, não o cobre. */
+    body.cop-on .topbar,
+    body.cop-on .main { padding-right: var(--cop-w, 420px); }
+    /* `padding-right` reserva o espaço, mas NÃO contém item flex que se recusa a
+       encolher: entre ~721 e ~1150px os itens da direita da topbar transbordam
+       para dentro do padding e param embaixo do painel (z-index 600 > 200),
+       ficando literalmente inclicáveis — "Sair" e "Trocar cliente" inclusive.
+       Some com o que é enfeite e deixa o resto encolher. */
+    body.cop-on .brand-tag,
+    body.cop-on .bc { display: none; }
+    body.cop-on .topbar > *,
+    body.cop-on .user-pill { min-width: 0; }
+    body.cop-on #userLabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* Em tela estreita o painel ocupa tudo: 420px sobre 360px de viewport
+       deixaria o Editor invisível atrás dele — e aí o modal não tem para onde
+       encolher, então volta a ocupar a tela inteira (o painel fica por cima). */
+    @media (max-width: 720px) {
+      .cop-panel { width: 100%; }
+      body.cop-on .modal-bg { right: 0; }
+      body.cop-on .topbar,
+      body.cop-on .main { padding-right: 0; }
+      /* Em tela baixa (teclado virtual aberto) 62% da altura deixaria dezenas de
+         pixels para a conversa — justamente onde saem as notas "Pedido
+         copiado…". O `<details>` NÃO some: quando o clipboard é negado ele é o
+         único caminho para o texto, e é justamente no celular que a permissão
+         costuma faltar. Fechado ele custa uma linha; aberto, encolhe. */
+      .cop-ft { max-height: 70vh; }
+      .cop-det > #copPedido { max-height: 22vh; }
+    }

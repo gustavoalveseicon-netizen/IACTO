@@ -1,6 +1,8 @@
 import { Readable } from 'node:stream';
 import { criarApp } from '../server/app.js';
 import { criarAutenticacaoIsis } from '../server/qaFluxo/isis/autenticacao.js';
+import { criarBiblioteca } from '../server/bibliotecaIsis/index.js';
+import { criarArmazem } from '../server/bibliotecaIsis/armazem.js';
 
 function criarAppTemporario() {
   let credenciais = [];
@@ -11,8 +13,11 @@ function criarAppTemporario() {
   const armazenamento = { configurado: false };
   return criarApp({
     qaFluxo: { autenticacao: criarAutenticacaoIsis({ cofre }) },
+    implantacaoIa: { cofre },
     acoesLote: { armazenamento },
     painel: { armazenamento },
+    // Sem disco persistente na Vercel: a biblioteca vale só enquanto a instância existir.
+    biblioteca: criarBiblioteca({ armazem: criarArmazem({ memoria: true }) }),
   });
 }
 

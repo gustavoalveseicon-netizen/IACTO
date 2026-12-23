@@ -2,8 +2,9 @@ import { jsPDF } from 'jspdf';
 import { applyPlugin } from 'jspdf-autotable';
 import { normTxt, QA_TIPO_CAMPO, qaTipoCampo, qaFlagOn, qaObrigatorio, QA_CR_IGUAL_A, qaCriterioDataIgualA, qaTemPreenchimentoAutomatico, qaAnalisar, fluxoAchatarServicos } from './analise.js';
 import { criarColetor } from './coleta.js';
+import { aplicarVereditos } from '../isis/revisao.js';
 applyPlugin(jsPDF);
-export function criarQaOriginal({ raiz, sessao, consultar, progresso }) {
+export function criarQaOriginal({ raiz, sessao, consultar, progresso, revisar }) {
 const window = new Proxy(globalThis.window, { get(t,k) { if(k==='jspdf') return { jsPDF }; const v=Reflect.get(t,k); return typeof v==='function'?v.bind(t):v; } });
 const document = new Proxy(globalThis.document, { get(t,k) { if(k==='getElementById') return id=>raiz.querySelector('#'+CSS.escape(id)); if(k==='querySelector'||k==='querySelectorAll') return raiz[k].bind(raiz); const v=Reflect.get(t,k); return typeof v==='function'?v.bind(t):v; } });
 const $ = id => document.getElementById(id);
@@ -18,6 +19,7 @@ const showOv = mensagem => progresso(mensagem);
 const hideOv = () => progresso('');
 const ACTO_ENVS = {
       acto:             { label: 'ACTO (Padrão)',                              backend: 'https://os.acto.net.br' },
+      homolog:          { label: 'ACTO Homologação',                           backend: 'https://app-actoshared-hom-backsitev1.azurewebsites.net' },
       manaus:           { label: 'Prefeitura Municipal de Manaus',             backend: 'https://app-manaus-prd-backsitev1.azurewebsites.net' },
       ribeiraodasneves: { label: 'Prefeitura Municipal de Ribeirão das Neves', backend: 'https://app-ribeiraodasneves-prd-backsitev1.azurewebsites.net' },
       creasp:           { label: 'CREA-SP',                                   backend: 'https://app-crea-prd-backsitev1.azurewebsites.net' },
@@ -80,7 +82,49 @@ async function qaColetarRelatorio(svc, posicao, total) {
 
       showOv(`${prefixo}avaliando as configurações e organizando os apontamentos...`);
       const achados = qaAnalisar(etapas, copias, qaCamposIgnorados);
-      return { svc, etapas, copias, achados, geradoEm: new Date().toISOString(), camposIgnorados: [...qaCamposIgnorados] };
+      const relatorio = { svc, etapas, copias, achados, geradoEm: new Date().toISOString(), camposIgnorados: [...qaCamposIgnorados] };
+      if (!revisar) return relatorio;
+      // Com a Ísis conectada, o resultado só aparece depois da revisão dela, etapa por etapa.
+      showOv(`${prefixo}a Ísis está revisando o resultado, uma etapa por vez...`);
+      return revisar(relatorio);
+    }
+
+function aplicarRevisaoSalva(relatorio) {
+      if (!relatorio.isis?.vereditos || !Array.isArray(relatorio.isis.novos)) return;
+      const { achados, descartados } = aplicarVereditos(relatorio.achados, relatorio.isis);
+      relatorio.achados = achados;
+      relatorio.isis.descartados = descartados;
+    }
+
+function htmlRevisaoIsis(qa) {
+      const isis = qa.isis;
+      if (!isis) return '<p style="font-size:.78rem;color:var(--text-3);margin-bottom:12px">Sem revisão da Ísis. Conecte a Ísis antes de rodar o QA para que ela revise cada etapa.</p>';
+      const etapas = Array.isArray(isis.etapas) ? isis.etapas : [];
+      const descartados = Array.isArray(isis.descartados) ? isis.descartados : [];
+      const incompleta = isis.erro || etapas.some(e => e.naoVerificados || e.falhas?.length);
+      const n = valor => Number(valor) || 0;
+      const manuais = Array.isArray(isis.manuais?.nomes) ? isis.manuais.nomes : [];
+      const parciais = n(isis.manuais?.parciais);
+      const biblioteca = isis.biblioteca || {};
+      const documentos = Array.isArray(biblioteca.documentos) ? biblioteca.documentos : [];
+      const usoBiblioteca = [n(biblioteca.correcoes) && `correções da equipe`, n(biblioteca.historico) && 'auditorias anteriores',
+        documentos.length && `documentos: ${documentos.map(esc).join(', ')}`].filter(Boolean);
+      return `<details class="qa-acc qa-top" id="qa-isis" open>
+        <summary>${incompleta ? 'Revisão da Ísis incompleta' : 'Resultado oficial revisado pela Ísis'}<span class="qa-acc-count">${etapas.length} etapa(s)</span></summary>
+        <div class="qa-acc-body">
+          ${isis.erro ? `<p class="err-box on">A revisão parou: ${esc(isis.erro)}. Os itens sem revisão estão marcados como “Não verificado pela Ísis”.</p>` : ''}
+          <div class="qa-tbl-wrap"><table class="qa-tbl">
+            <tr><th>Etapa</th><th>Confirmados</th><th>Descartados</th><th>A verificar</th><th>Apontados pela Ísis</th><th>Situação</th></tr>
+            ${etapas.map(e => `<tr><td>${esc(e.nome)}</td><td>${n(e.confirmados)}</td><td>${n(e.descartados)}</td><td>${n(e.verificar)}</td><td>${n(e.novos)}</td>
+              <td>${e.naoVerificados || e.falhas?.length ? `<span class="tag pend" title="${esc((e.falhas || []).join(' | '))}">incompleta</span>` : '<span class="tag ok">verificada</span>'}</td></tr>`).join('')}
+          </table></div>
+          ${manuais.length ? `<p style="font-size:.76rem;color:var(--text-2);margin:8px 0 0">Manuais consultados: ${manuais.map(esc).join(', ')}.${parciais ? ` Em ${parciais} chamada(s) o modelo não comportou todas as regras; escolha um modelo maior para usar todas.` : ''}</p>` : ''}
+          ${usoBiblioteca.length ? `<p style="font-size:.76rem;color:var(--text-2);margin:4px 0 0">Biblioteca da Ísis usada: ${usoBiblioteca.join(' · ')}.</p>` : ''}
+          ${biblioteca.aviso ? `<p class="err-box on">${esc(biblioteca.aviso)}</p>` : ''}
+          ${descartados.length ? `<details style="margin-top:8px"><summary style="font-size:.78rem">Descartados pela Ísis (${descartados.length}) — fora do resultado</summary>
+            <ul style="font-size:.76rem;color:var(--text-2);margin:6px 0 0 18px">${descartados.map(a => `<li>${esc(a.mensagem)} <b>Ísis:</b> ${esc(a.isis?.motivo || '')} <button type="button" class="qa-corrigir qa-so-tela" data-corrigir="${esc(a.id)}">Ísis errou?</button></li>`).join('')}</ul></details>` : ''}
+        </div>
+      </details>`;
     }
 
 function qaMostrarPilhaIdx(i) {
@@ -395,6 +439,8 @@ function htmlRelatorioQA(qa) {
           ${etapas.length} etapa(s)
         </p>`;
 
+      h += htmlRevisaoIsis(qa);
+
       h += htmlRastreioFalhas(achados);
 
       h += htmlRegrasQA();
@@ -437,7 +483,7 @@ function htmlRegrasQA() {
         { pilar: 'Integrações (contrato de API)', sev: 'media', titulo: 'Integração sem entrada e/ou saída',
           desc: 'A integração não tem parâmetro de entrada, de saída, ou de ambos.' },
         { pilar: 'Persistência de estado', sev: 'informativa', titulo: 'Cópia de campo a investigar',
-          desc: 'Um campo existe em etapas encadeadas sem cópia direta. Outras cópias, integrações e preenchimento automático são indicados quando encontrados; regras, fórmulas e persistência devem ser investigadas antes de concluir ou corrigir. Campos LBL_ são ignorados.' },
+          desc: 'Um campo existe em etapas encadeadas sem cópia direta. Não é apontado quando o destino tem um textbox “ID” ou “ID do serviço” (que preenche o formulário), preenchimento automático ou saída de integração. Campos LBL_ são ignorados.' },
         { pilar: 'Dicionário de dados', sev: 'media', titulo: 'Campo com tipo inconsistente',
           desc: 'O mesmo campo aparece com tipos diferentes entre as etapas.' },
         { pilar: 'Dicionário de dados', sev: 'baixa', titulo: 'Campo com grafia inconsistente',
@@ -484,7 +530,8 @@ function htmlRastreioFalhas(achados) {
       const linhas = achados.map(a => {
         const pilar = QA_PILARES[a.tipo] || { cod: 'outros', label: QA_ROTULOS[a.tipo] || a.tipo };
         const sev = qaSeveridade(a);
-        return { id: a.id, pilar, sev, etapas: a.etapas || [], mensagem: a.mensagem, relacionados: a.relacionados || [], correcao: a.correcao || null };
+        return { id: a.id, pilar, sev, etapas: a.etapas || [], mensagem: a.mensagem, relacionados: a.relacionados || [], correcao: a.correcao || null,
+          revisado: Boolean(a.isis && a.isis.veredito !== 'nao-verificado') };
       });
       if (!linhas.length) {
         return `<details class="qa-acc qa-top" id="qa-achados" open>
@@ -507,7 +554,7 @@ function htmlRastreioFalhas(achados) {
           <td>${l.etapas.length
             ? l.etapas.map(e => `<a href="#qa-et-${e.codEtapa}" class="qa-link">${esc(e.nome)}</a>`).join(', ')
             : '<span class="snap-vazio">—</span>'}</td>
-          <td>${qaLinkarEtapas(l.mensagem, l.etapas)}</td>
+          <td>${qaLinkarEtapas(l.mensagem, l.etapas)}${l.revisado ? ` <button type="button" class="qa-corrigir qa-so-tela" data-corrigir="${esc(l.id)}">Ísis errou?</button>` : ''}</td>
           <td>${l.relacionados.length
             ? l.relacionados.map(rid => `<a href="#rastreio-${esc(rid)}" class="qa-link mono">${esc(rid)}</a>`).join(' ')
             : '<span class="snap-vazio">—</span>'}</td>
@@ -836,6 +883,15 @@ function gerarPdfRelatorio(relatorio) {
       doc.text(`Críticas: ${totaisSeveridade.critica}  ·  Altas: ${totaisSeveridade.alta}  ·  Médias: ${totaisSeveridade.media}  ·  Baixas: ${totaisSeveridade.baixa}  ·  Informativas: ${totaisSeveridade.informativa}  ·  Achados: ${relatorio.achados.length}`, centro, yCapa, { align: 'center' });
       yCapa += 18;
       doc.text(`Gerado em ${new Date(relatorio.geradoEm).toLocaleString('pt-BR')}`, centro, yCapa, { align: 'center' });
+      if (relatorio.isis) {
+        yCapa += 18;
+        const incompleta = relatorio.isis.erro || relatorio.isis.etapas?.some(e => e.naoVerificados || e.falhas?.length);
+        doc.text(incompleta ? 'Revisão da Ísis incompleta' : 'Resultado oficial revisado pela Ísis, etapa por etapa', centro, yCapa, { align: 'center' });
+        if (relatorio.isis.manuais?.nomes?.length) {
+          yCapa += 18;
+          doc.text('Referência: manuais ACTO da equipe', centro, yCapa, { align: 'center' });
+        }
+      }
 
       doc.setFontSize(8.5); doc.setTextColor(150);
       doc.text('ACTO AI — Sistema de Implantação e Gestão Automatizada', centro, ALTURA_PAGINA - 40, { align: 'center' });
@@ -1202,6 +1258,7 @@ function qaCarregarJson(input) {
                   !Array.isArray(a.destinos) || !Array.isArray(a.regras)))))) throw new Error('Relatório fora do formato do QA.');
             if (!r.erro && Array.isArray(r.etapas)) {
               r.achados = qaAnalisar(r.etapas, r.copias || [], r.camposIgnorados || []);
+              aplicarRevisaoSalva(r);
             }
           });
           qaPilha = rels;
@@ -1999,6 +2056,7 @@ function qaReavaliarIgnorados() {
       document.querySelectorAll('#qaBody .qa-ign-chk:checked').forEach(chk => qaCamposIgnorados.add(chk.value));
       qaAtual.camposIgnorados = [...qaCamposIgnorados];
       qaAtual.achados = qaAnalisar(qaAtual.etapas, qaAtual.copias, qaCamposIgnorados);
+      aplicarRevisaoSalva(qaAtual);
       $('qaBody').innerHTML = htmlRelatorioQA(qaAtual);
     }
 

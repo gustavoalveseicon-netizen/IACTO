@@ -5,6 +5,8 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { criarApp } from '../server/app.js';
+import { criarBiblioteca } from '../server/bibliotecaIsis/index.js';
+import { criarArmazem } from '../server/bibliotecaIsis/armazem.js';
 import { ErroActo } from '../server/acto.js';
 import { criarCofreIsis } from '../server/qaFluxo/isis/cofre.js';
 import { criarAutenticacaoIsis } from '../server/qaFluxo/isis/autenticacao.js';
@@ -46,7 +48,8 @@ function actoFake() {
     } };
 }
 async function servidor(t, autenticacao) {
-  const acto = actoFake(), handler = criarApp({ acto, qaFluxo: { autenticacao } });
+  const acto = actoFake(), handler = criarApp({ acto, qaFluxo: { autenticacao },
+    biblioteca: criarBiblioteca({ armazem: criarArmazem({ memoria: true }) }) });
   const server = createServer(handler);
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(async () => { handler.fechar(); await new Promise(resolve => server.close(resolve)); });
@@ -93,30 +96,36 @@ test('QA não exige entrada obrigatória quando existe preenchimento automático
   const ambos = { Consulta: { parametros: [{ campoNome: 'CBO_ORIGEM', entrada: 1, saida: 1 }] } };
   assert.equal(qaAnalisar([etapa({ integracoes: ambos })], [], []).find(a => a.tipo === 'ambos').severidade, 'informativa');
 });
-test('cópia direta ausente é investigação, com outras origens e sem supor persistência', () => {
+test('cópia ausente só é apontada quando o destino não tem preenchimento garantido', () => {
   const campo = 'TXA_DESCRICAO_SOLICITACAO';
-  const etapas = [
+  const destino = (dados = {}) => [
     etapa({ codEtapa: 1, nome: 'Abertura', sequencia: 1, campos: [{ nome: campo }], acoes: [{ nome: 'Avançar', destinos: [2], regras: [] }] }),
     etapa({ codEtapa: 2, nome: 'Análise prévia', sequencia: 2, campos: [{ nome: campo }], acoes: [{ nome: 'Avançar', destinos: [3], regras: [] }] }),
-    etapa({ codEtapa: 3, nome: 'Comunicação', sequencia: 3, campos: [{ nome: campo, tipoObterValor: 1 }],
-      integracoes: { Consulta: { parametros: [{ campoNome: campo, saida: 1 }] }, Outra: { parametros: [{ campoNome: campo, saida: '0' }] } } }),
+    etapa({ codEtapa: 3, nome: 'Comunicação', sequencia: 3, campos: [{ nome: campo }], ...dados }),
   ];
   const copias = [
     { etapaFonte: 'Abertura', nomeFonte: 'OUTRA_ORIGEM', etapaDestino: 'Comunicação', nomeDestino: campo },
     { etapaFonte: 'Abertura', nomeFonte: campo, etapaDestino: 'Análise prévia', nomeDestino: campo },
     { etapaFonte: 'Abertura', nomeFonte: 'NAO_RELACIONADO', etapaDestino: 'Comunicação', nomeDestino: 'OUTRO_DESTINO' },
   ];
-  const achados = qaAnalisar(etapas, copias, []).filter(a => a.tipo === 'copias');
-  assert.equal(achados.length, 1);
-  assert.equal(achados[0].severidade, 'informativa');
-  assert.match(achados[0].mensagem, /OUTRA_ORIGEM.*Abertura/);
-  assert.match(achados[0].mensagem, /Consulta/);
-  assert.match(achados[0].mensagem, /preenchimento automático/);
-  assert.match(achados[0].mensagem, /necessidade da cópia é inconclusiva/i);
-  assert.doesNotMatch(achados[0].mensagem, /NAO_RELACIONADO|integração "Outra"/);
-  assert.match(achados[0].correcao.rotulo, /após validação/);
-  copias.push({ etapaFonte: 'Análise prévia', nomeFonte: campo, etapaDestino: 'Comunicação', nomeDestino: campo });
-  assert.equal(qaAnalisar(etapas, copias, []).filter(a => a.tipo === 'copias').length, 0);
+  const faltas = etapas => qaAnalisar(etapas, copias, []).filter(a => a.tipo === 'copias');
+  const [achado, ...extras] = faltas(destino());
+  assert.equal(extras.length, 0);
+  assert.equal(achado.severidade, 'informativa');
+  assert.match(achado.mensagem, /OUTRA_ORIGEM.*Abertura/);
+  assert.match(achado.mensagem, /necessidade da cópia é inconclusiva/i);
+  assert.doesNotMatch(achado.mensagem, /NAO_RELACIONADO/);
+  assert.match(achado.correcao.rotulo, /após validação/);
+
+  for (const id of [{ nome: 'ID', codCampo: 2 }, { nome: 'TXT_ID_SERVICO', codCampo: 2 }, { nome: 'TXT_X', legenda: 'ID do Serviço:', codCampo: 2 }]) {
+    assert.equal(faltas(destino({ campos: [id, { nome: campo }] })).length, 0, JSON.stringify(id));
+  }
+  assert.equal(faltas(destino({ campos: [{ nome: 'ID', codCampo: 1 }, { nome: campo }] })).length, 1, 'Label "ID" não preenche');
+  assert.equal(faltas(destino({ campos: [{ nome: 'IDADE', codCampo: 2 }, { nome: campo }] })).length, 1);
+  assert.equal(faltas(destino({ campos: [{ nome: campo, tipoObterValor: 1 }] })).length, 0);
+  const consulta = { parametros: [{ campoNome: 'CPF', entrada: 1 }, { campoNome: campo, saida: 1 }] };
+  assert.equal(faltas(destino({ integracoes: { Consulta: consulta } })).length, 0);
+  assert.equal(faltas(destino({ integracoes: { Eco: { parametros: [{ campoNome: campo, entrada: 1, saida: 1 }] } } })).length, 1);
 });
 test('evidências complementares são incluídas uma vez por fonte e conservam sua etapa', () => {
   const r = relatorio();
@@ -567,11 +576,27 @@ test('falha antes de enviar se um único item e suas referências não cabem', a
     expectativa: 'regra '.repeat(700), autenticacao, dono: 'conta', signal: new AbortController().signal }), /Nenhuma evidência foi descartada nem enviada/);
   assert.equal(chamadas, 0);
 });
-test('API exige Ísis e recusa escritas mesmo após ler os objetos', async t => {
+test('API lê o ACTO sem a Ísis, exige Ísis nas rotas dela e recusa escritas', async t => {
   let conectado = false;
-  const api = await servidor(t, { status: () => ({ conectado }), exigir() { if (!conectado) throw new ErroActo('Conecte Ísis.', 428); } });
-  assert.equal((await api.chamar('/acto', { caminho: '/api/Fluxo/Pesquisar?codFluxo=3' })).status, 428);
+  const api = await servidor(t, { status: () => ({ conectado }), exigir() { if (!conectado) throw new ErroActo('Conecte Ísis.', 428); },
+    modelos: async () => [{ id: 'm', entrada: 100000, saida: 8192 }],
+    conversar: async (_dono, _modelo, mensagens) => {
+      const carga = JSON.parse(mensagens[1].content);
+      return { texto: JSON.stringify({ resultados: carga.apontamentos.map(a => ({ id: a.id, veredito: 'descartado', motivo: 'Correto.' })),
+        novos: [{ tipo: 'campos', severidade: 'media', referencia: 'CBO_ORIGEM', mensagem: 'Real' },
+          { tipo: 'campos', severidade: 'alta', referencia: 'CAMPO_INVENTADO', mensagem: 'Inventado' }] }), uso: { total: 3 } };
+    } });
+  const revisao = { codFluxo: 3, modelo: 'm', carga: { etapa: { nome: 'Abertura', campos: [{ nome: 'CBO_ORIGEM' }] },
+    apontamentos: [{ id: 'CAM-01', tipo: 'campos', severidade: 'media', mensagem: 'Conferir' }], permitirNovos: true } };
+  assert.equal((await api.chamar('/acto', { caminho: '/api/Fluxo/Pesquisar?codFluxo=3' })).status, 200);
+  assert.equal((await api.chamar('/isis/revisar', revisao)).status, 428);
+  assert.equal((await api.chamar('/isis/investigar', { codFluxo: 3, modelo: 'm' })).status, 428);
   conectado = true;
+  assert.equal((await api.chamar('/isis/revisar', { ...revisao, codFluxo: 4 })).status, 403);
+  assert.equal((await api.chamar('/isis/revisar', { ...revisao, carga: { etapa: {} } })).status, 400);
+  const resposta = await (await api.chamar('/isis/revisar', revisao)).json();
+  assert.equal(resposta.resultados[0].veredito, 'descartado');
+  assert.deepEqual(resposta.novos.map(n => n.mensagem), ['Real']);
   assert.equal((await api.chamar('/acto', { caminho: 'https://example.org' })).status, 400);
   assert.equal((await api.chamar('/acto', { caminho: '/api/Usuario/Excluir', metodo: 'POST' })).status, 403);
   const correcao = { caminho: '/api/Formulario/Atualizar', metodo: 'POST', corpo: { formulario: { codFormulario: 10 }, campos: [] } };

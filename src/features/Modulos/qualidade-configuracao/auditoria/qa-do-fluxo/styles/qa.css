@@ -22,6 +22,16 @@
 @keyframes qa-girar { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .qa-progresso-icone { animation: none; } }
 .qa-codigo { display: grid; justify-items: start; gap: 12px; margin-top: 20px; }
+.qa-etapas-isis { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.qa-etapas-isis li { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--t-borda, #d6e2f0); border-left: 4px solid #94a3b8; border-radius: 8px; }
+.qa-etapas-isis li > span { flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--t-superficie-2, #f6f9fd); font-weight: 700; font-size: .8rem; }
+.qa-etapas-isis li div { min-width: 0; }
+.qa-etapas-isis small { display: block; color: var(--t-texto-2, #42526e); overflow-wrap: anywhere; }
+.qa-etapas-isis li[data-estado="auditando"], .qa-etapas-isis li[data-estado="revisando"] { border-left-color: #3b82f6; background: #3b82f60d; }
+.qa-etapas-isis li[data-estado="concluida"] { border-left-color: #16a34a; }
+.qa-etapas-isis li[data-estado="incompleta"] { border-left-color: #d97706; }
+.qa-investigacao > summary { cursor: pointer; padding: 14px 18px; border: 1px solid var(--t-borda, #d6e2f0); border-radius: 10px; background: var(--t-superficie, #fff); font-weight: 700; }
+.qa-investigacao[open] > summary { margin-bottom: 12px; }
 .qa-codigo strong { font-size: 30px; letter-spacing: 4px; }
 .qa-codigo a { color: #3b82f6; }
 .qa-diagnostico { margin-top: 24px; }

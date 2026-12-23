@@ -119,7 +119,7 @@ export function resumirGraficos(linhas, agora = new Date()) {
         etapas: [...locais.values()].sort((a, b) => a.codigo - b.codigo || a.nome.localeCompare(b.nome, 'pt-BR')) };
     }) };
 }
-const origens = { acto: 'https://os.acto.net.br', manaus: 'https://manaus.acto.net.br',
+const origens = { acto: 'https://os.acto.net.br', homolog: 'https://oshomolog.acto.net.br', manaus: 'https://manaus.acto.net.br',
   ribeiraodasneves: 'https://ribeiraodasneves.acto.net.br', creasp: 'https://creasp.acto.net.br', acto_eicon: 'https://eicon.acto.net.br' };
 export function linkOs(os, ambiente) {
   const codigo = os.codCatalogo ?? os.codigoCatalogo ?? os.codFluxo;

@@ -1,10 +1,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { criarApp } from './server/app.js';
+import { implantacaoIaEstaticos } from './src/features/Modulos/qualidade-configuracao/implantacao-ia/servidor/pluginVite.js';
 
 export default defineConfig({
   plugins: [
     react(),
+    implantacaoIaEstaticos(),
     {
       name: 'acto-react-api',
       configureServer(server) {

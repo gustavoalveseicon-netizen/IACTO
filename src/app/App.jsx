@@ -13,6 +13,8 @@ import PainelAcompanhamentoPage from '../features/Modulos/solicitacoes/painel-ac
 import QualidadeConfiguracaoPage from '../features/Modulos/qualidade-configuracao/pages/QualidadeConfiguracaoPage.jsx';
 import AutomacaoDocumentosPage from '../features/Modulos/automacao-documentos/pages/AutomacaoDocumentosPage.jsx';
 import AutomacaoPage from '../features/Modulos/automacao-documentos/automacao/pages/AutomacaoPage.jsx';
+import ExclusaoFluxoLotePage from '../features/Modulos/automacao-documentos/automacao/exclusao-fluxo-lote/ExclusaoFluxoLotePage.jsx';
+import ImplantacaoIaPage from '../features/Modulos/qualidade-configuracao/implantacao-ia/ImplantacaoIaPage.jsx';
 import InteligenciaOrganizacionalPage from '../features/Modulos/automacao-documentos/inteligencia-organizacional/pages/InteligenciaOrganizacionalPage.jsx';
 import VerificacaoCadastroPage from '../features/Modulos/automacao-documentos/verificacao-cadastro/pages/VerificacaoCadastroPage.jsx';
 import OrganizacaoTarefasPage from '../features/organizacao-tarefas/pages/OrganizacaoTarefasPage.jsx';
@@ -109,7 +111,7 @@ export default function App() {
   return (
     <AbasModuloProvider>
     <AvisoGlobal pagina={`${current}:${parentCategory || ''}`} />
-    <div className={`app${basico ? ' app--basico' : ''}${collapsed ? ' app--collapsed' : ''}${foco && current === 'Organização de Tarefas' ? ' app--foco' : ''}${paginasComFundoInicial.has(current) ? ' app--fundo-inicial' : ' app--fundo-paginas'}`} data-tema={temaAplicadoNaPagina(tema, current)}>
+    <div className={`app${basico ? ' app--basico' : ''}${collapsed ? ' app--collapsed' : ''}${current === 'Implantação IA' || (foco && current === 'Organização de Tarefas') ? ' app--foco' : ''}${paginasComFundoInicial.has(current) ? ' app--fundo-inicial' : ' app--fundo-paginas'}`} data-tema={temaAplicadoNaPagina(tema, current)}>
       <AbasLaterais usuario={usuario} modulo={current} onNavegar={navigate} />
       {!basico && cabecalho}
       <Sidebar basico={basico} abas={abasDoUsuario(usuario)} current={parentCategory === 'Auditoria' ? 'Qualidade & Configuração' : current === 'Automação' || parentCategory === 'Automação' ? automationCategory : parentCategory || current} onNavigate={navigate} collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
@@ -128,8 +130,12 @@ export default function App() {
             <AutomacaoPage onBack={() => navigate(automationCategory)} onOpenTool={(label) => navigate(label, 'Automação')} />
           ) : current === 'Verificação de OS duplicada' ? (
             <AcompanhamentoOsPage modoDuplicadas onBack={() => navigate('Automação', automationCategory)} />
+          ) : current === 'Exclusão de Fluxo em lote' ? (
+            <ExclusaoFluxoLotePage onBack={() => navigate('Automação', automationCategory)} />
           ) : current === 'Auditoria' ? (
             <AuditoriaPage onBack={() => navigate('Qualidade & Configuração')} onAbrirQa={() => navigate('QA do fluxo', 'Auditoria')} />
+          ) : current === 'Implantação IA' ? (
+            <ImplantacaoIaPage admin={Boolean(usuario.admin)} onBack={() => navigate('Qualidade & Configuração')} />
           ) : current === 'QA do fluxo' ? (
             <Suspense fallback={<p role="status">Carregando QA do fluxo…</p>}><QaFluxoPage onBack={() => navigate('Auditoria', 'Qualidade & Configuração')} /></Suspense>
           ) : current === 'Organização de Tarefas' ? (

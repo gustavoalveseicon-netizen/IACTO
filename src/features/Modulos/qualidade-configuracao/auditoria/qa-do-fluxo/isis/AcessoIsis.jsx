@@ -26,9 +26,9 @@ export default function AcessoIsis({ sessao, aoConectar }) {
     finally { setOcupado(false); }
   }
   return <section className="qa-caixa qa-login-isis">
-    <span className="eyebrow">ÍSIS QA · CONEXÃO CORPORATIVA</span>
-    <h2>Entre com sua conta da IA</h2>
-    <p>O login da Ísis é obrigatório para acessar este QA. Autorize o Copilot corporativo da Eicon com sua própria conta e licença.</p>
+    <span className="eyebrow">ÍSIS QA · CONEXÃO CORPORATIVA (OPCIONAL)</span>
+    <h2>Conecte a Ísis antes de rodar o QA</h2>
+    <p>Com a Ísis conectada, ela revisa o resultado de cada etapa e o veredito dela é o oficial. Sem conectar, o QA roda sem revisão. Autorize o Copilot corporativo da Eicon com sua própria conta e licença.</p>
     <p>Tokens ficam cifrados no servidor e nunca são exibidos ou salvos no navegador. Sua senha GitHub é informada somente na página corporativa.</p>
     <button disabled={ocupado} onClick={conectar}>{ocupado ? 'Gerando código…' : dispositivo ? 'Gerar outro código' : 'Conectar Ísis QA'}</button>
     {dispositivo && <div role="status" className="qa-codigo">

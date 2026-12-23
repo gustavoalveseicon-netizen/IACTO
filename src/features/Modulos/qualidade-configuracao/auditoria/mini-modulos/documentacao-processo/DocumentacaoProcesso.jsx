@@ -79,17 +79,19 @@ export default function DocumentacaoProcesso() {
     [dados, rascunho.n1],
   );
   const itens = useMemo(() => dados ? itensDoModo(modo, dados) : [], [modo, dados]);
-  const visiveis = useMemo(() => itens.filter((item) => {
-    const busca = normalizarTexto(filtros.busca.trim());
-    const correspondeBusca = !busca || normalizarTexto(item.nome).includes(busca) ||
-      String(item.codCatalogo || item.codFluxo || '').includes(busca) ||
-      (item.servicos || []).some((servico) => normalizarTexto(servico.nome).includes(busca));
-    const correspondeN1 = !filtros.n1 || item.n1?.id === filtros.n1 ||
-      (item.servicos || []).some((servico) => servico.n1?.id === filtros.n1);
-    const correspondeN2 = !filtros.n2 || item.n2?.id === filtros.n2 ||
-      (item.servicos || []).some((servico) => servico.n2?.id === filtros.n2);
-    return correspondeBusca && correspondeN1 && correspondeN2;
-  }), [itens, filtros]);
+  const visiveis = useMemo(() => {
+    const busca = normalizarTexto(rascunho.busca.trim());
+    return itens.filter((item) => {
+      const correspondeBusca = !busca || normalizarTexto(item.nome).includes(busca) ||
+        String(item.codCatalogo || item.codFluxo || '').includes(busca) ||
+        (item.servicos || []).some((servico) => normalizarTexto(servico.nome).includes(busca));
+      const correspondeN1 = !filtros.n1 || item.n1?.id === filtros.n1 ||
+        (item.servicos || []).some((servico) => servico.n1?.id === filtros.n1);
+      const correspondeN2 = !filtros.n2 || item.n2?.id === filtros.n2 ||
+        (item.servicos || []).some((servico) => servico.n2?.id === filtros.n2);
+      return correspondeBusca && correspondeN1 && correspondeN2;
+    });
+  }, [itens, filtros.n1, filtros.n2, rascunho.busca]);
   const grupos = useMemo(() => {
     if (modo !== 'portal') return [{ id: 'todos', titulo: null, itens: visiveis }];
     return n1Disponiveis.map((categoria) => ({
@@ -360,7 +362,7 @@ export default function DocumentacaoProcesso() {
                         ))}
                       </div>
                     ) : (
-                      <Vazio icone={Search} titulo={modo === 'fluxos' ? 'Nenhum fluxo encontrado' : 'Nenhum serviço encontrado'}>Ajuste a categoria ou a busca e clique em “Filtrar”.</Vazio>
+                      <Vazio icone={Search} titulo={modo === 'fluxos' ? 'Nenhum fluxo encontrado' : 'Nenhum serviço encontrado'}>Ajuste a busca ou altere a categoria e clique em “Filtrar”.</Vazio>
                     )}
                   </div>
                 </div>

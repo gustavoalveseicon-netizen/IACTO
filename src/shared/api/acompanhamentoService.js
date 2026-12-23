@@ -3,6 +3,7 @@ import { extrairMenu, normalizarServicos } from '../utils/servicos.js';
 
 export const ambientes = [
   { key: 'acto', label: 'ACTO (Padrão)', backend: 'https://os.acto.net.br' },
+  { key: 'homolog', label: 'ACTO Homologação', backend: 'https://app-actoshared-hom-backsitev1.azurewebsites.net' },
   { key: 'manaus', label: 'Prefeitura Municipal de Manaus', backend: 'https://app-manaus-prd-backsitev1.azurewebsites.net' },
   { key: 'ribeiraodasneves', label: 'Prefeitura Municipal de Ribeirão das Neves', backend: 'https://app-ribeiraodasneves-prd-backsitev1.azurewebsites.net' },
   { key: 'creasp', label: 'CREA-SP', backend: 'https://app-crea-prd-backsitev1.azurewebsites.net' },

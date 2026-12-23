@@ -22,6 +22,7 @@ const ROTULOS_DE_NAVEGACAO = [
   'Inteligência Organizacional',
   'Verificação de Cadastro',
   'Verificação de OS duplicada',
+  'Exclusão de Fluxo em lote',
   'Administração',
   'Configuração da conta',
 ];

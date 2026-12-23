@@ -32,11 +32,19 @@ export async function lerNoActo(acto, sessao, caminho, method, corpo, signal) {
   }
 }
 
-const ambientes = {
+// Ambientes ACTO (login, backend e origem). Também usados pelo proxy da Implantação IA.
+export const ambientes = {
   acto: {
     tokenUrl: 'https://app-shared-prd-apiloginunico-002.codeciphers.com/ccloginunico/v2/token',
     backend: 'https://os.acto.net.br',
     origin: 'https://os.acto.net.br',
+  },
+  // homologação (oshomolog): endereços lidos da própria tela do ACTO; o backend responde sem /api
+  homolog: {
+    tokenUrl: 'https://app-shared-hml-apiloginunico-001.codeciphers.com/CCLoginUnico/v2/token',
+    backend: 'https://app-actoshared-hom-backsitev1.azurewebsites.net',
+    origin: 'https://oshomolog.acto.net.br',
+    stripApiPrefix: true,
   },
   manaus: {
     tokenUrl: 'https://app-manaus-prd-apiloginunico.azurewebsites.net/token',

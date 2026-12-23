@@ -8,6 +8,10 @@ import { criarQaFluxo } from './qaFluxo/rotas.js';
 import { criarRotasAviso } from './avisoPrevio/rotas.js';
 import { criarRotasRelatos } from './reportarProblema/rotas.js';
 import { criarDocumentacaoProcesso } from './documentacaoProcesso/rotas.js';
+import { criarExclusaoFluxo } from './exclusaoFluxo/rotas.js';
+import { criarBiblioteca } from './bibliotecaIsis/index.js';
+import { criarRotasBiblioteca } from './bibliotecaIsis/rotas.js';
+import { criarImplantacaoIa } from '../src/features/Modulos/qualidade-configuracao/implantacao-ia/servidor/rotas.js';
 import { corpoConsulta } from '../src/shared/utils/consulta.js';
 import { statusOs } from '../src/features/Modulos/automacao-documentos/automacao/verificacao-os-duplicada/statusOs.js';
 
@@ -58,19 +62,25 @@ function resumirSolicitacao(item) {
   };
 }
 
-export function criarApp({ acto = criarActo(), acoesLote: opcoesLote = {}, painel: opcoesPainel = {}, qaFluxo: opcoesQa = {} } = {}) {
+export function criarApp({ acto = criarActo(), acoesLote: opcoesLote = {}, painel: opcoesPainel = {}, qaFluxo: opcoesQa = {}, implantacaoIa: opcoesImplantacao = {},
+  biblioteca = criarBiblioteca() } = {}) {
   const sessoes = new Map();
   const tentativas = new Map();
   const acoesLote = criarAcoesLote({ ...opcoesLote, acto, obterSessao: token => sessoes.get(token) });
   const painel = criarPainel({ ...opcoesPainel, acto });
-  const qaFluxo = criarQaFluxo({ ...opcoesQa, acto });
+  const qaFluxo = criarQaFluxo({ ...opcoesQa, acto, biblioteca });
+  const rotasBiblioteca = criarRotasBiblioteca({ biblioteca });
   const avisoPrevio = criarRotasAviso();
   const relatos = criarRotasRelatos();
   const documentacaoProcesso = criarDocumentacaoProcesso({ acto });
+  const exclusaoFluxo = criarExclusaoFluxo({ acto });
+  const implantacaoIa = criarImplantacaoIa({ ...opcoesImplantacao, acto, biblioteca });
 
   const handler = async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');
+      // A tela portada da Implantação IA usa o mesmo login e sessão do servidor.
+      if (url.pathname.startsWith('/api/implantacao-ia/api/auth/')) url.pathname = url.pathname.slice('/api/implantacao-ia'.length);
       const agora = Date.now();
       for (const [token, sessao] of sessoes) if (sessao.expira <= agora) sessoes.delete(token);
       for (const [ip, registro] of tentativas) if (registro.ate <= agora) tentativas.delete(ip);
@@ -105,7 +115,7 @@ export function criarApp({ acto = criarActo(), acoesLote: opcoesLote = {}, paine
 
       if (req.method === 'GET' && url.pathname === '/api/auth/status') {
         return enviar(res, 200, { username: sessao.username, envKey: sessao.ambiente, clientes: sessao.clientes,
-          preScoped: sessao.preScoped, clientId: sessao.clientId });
+          preScoped: sessao.preScoped, clientId: sessao.clientId, hasSession: true, hasClient: Boolean(sessao.clientId) });
       }
       if (req.method === 'POST' && url.pathname === '/api/auth/logout') {
         sessoes.delete(token);
@@ -130,11 +140,20 @@ export function criarApp({ acto = criarActo(), acoesLote: opcoesLote = {}, paine
       if (url.pathname.startsWith('/api/painel/')) {
         return await painel.tratar({ req, res, url, sessao, lerJson, enviar });
       }
+      if (url.pathname.startsWith('/api/biblioteca-isis')) {
+        return await rotasBiblioteca({ req, res, url, sessao, lerJson, enviar });
+      }
       if (url.pathname.startsWith('/api/qa-fluxo/')) {
         return await qaFluxo.tratar({ req, res, url, sessao, lerJson, enviar });
       }
       if (url.pathname.startsWith('/api/documentacao-processo/')) {
         return await documentacaoProcesso({ req, res, url, sessao, lerJson, enviar });
+      }
+      if (url.pathname.startsWith('/api/exclusao-fluxo/')) {
+        return await exclusaoFluxo({ req, res, url, sessao, lerJson, enviar });
+      }
+      if (url.pathname.startsWith('/api/implantacao-ia/')) {
+        return await implantacaoIa({ req, res, url, sessao, lerJson, enviar });
       }
       if (url.pathname.startsWith('/api/inteligencia/')) {
         if (await tratarInteligencia({ req, res, url, token, sessao, acto, lerJson, enviar })) return;

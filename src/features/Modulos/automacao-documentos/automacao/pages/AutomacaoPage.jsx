@@ -1,4 +1,4 @@
-import { ArrowLeft, ClipboardList, Copy, Database, FileInput, FilePlus2, Info, Layers3, Network, Settings2, SlidersHorizontal } from 'lucide-react';
+import { ArrowLeft, ClipboardList, Copy, Database, FileInput, FilePlus2, Info, Layers3, Network, Settings2, SlidersHorizontal, Trash2 } from 'lucide-react';
 import CategoriaModulos from '../../../../../shared/components/CategoriaModulos.jsx';
 import '../../styles/automacao-documentos.css';
 import '../styles/automacao.css';
@@ -10,6 +10,7 @@ const ferramentas = [
   { name: 'Inativação em Lote de BD', description: 'Selecione entidades de negócio para inativação em lote.', icon: Database, color: 'purple' },
   { name: 'Verificação de Duplicados de BD', description: 'Consulte registros duplicados por CPF ou nome.', icon: Copy, color: 'pink' },
   { name: 'Verificação de OS duplicada', description: 'Compare os campos do grid e encontre ordens de serviço duplicadas.', icon: Copy, color: 'teal' },
+  { name: 'Exclusão de Fluxo em lote', description: 'Veja o que acontece com cada fluxo e exclua vários com conferência no ACTO.', icon: Trash2, color: 'pink' },
   { name: 'Gerenciar Rotinas', description: 'Crie e acompanhe rotinas de automação para o cliente e ambiente selecionados.', icon: ClipboardList, color: 'teal' },
   { name: 'Importar Configuração', description: 'Importe uma configuração de API para uma rotina.', icon: FileInput, color: 'blue' },
 ];
@@ -30,7 +31,7 @@ export default function AutomacaoPage({ onBack, onOpenTool }) {
         countLabel="ferramentas"
         sectionIcon={Layers3}
         noteIcon={Info}
-        note="A verificação de OS duplicada está disponível; as demais ferramentas estão em desenvolvimento."
+        note="A verificação de OS duplicada e a exclusão de fluxo em lote estão disponíveis; as demais ferramentas estão em desenvolvimento."
       />
     </div>
   );

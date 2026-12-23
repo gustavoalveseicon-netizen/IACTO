@@ -182,6 +182,7 @@ async function qaLerIntegracoes(codFormulario, campoPorId) {
               campo:     destino ? (destino.legenda || destino.nome || '') : '',
               campoNome: destino ? (destino.nome || '') : '',
               valorFixo: pr.valorFixo || '',
+              origem:    { 1: 'campo do formulário', 2: 'valor fixo', 3: 'estrutura JSON' }[pr.tipoValor],
               entrada:   qaFlagOn(pr.entrada) ? 1 : 0,
               saida:     qaFlagOn(pr.saida) ? 1 : 0,
             };

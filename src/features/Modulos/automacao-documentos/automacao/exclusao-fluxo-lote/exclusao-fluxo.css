@@ -1,0 +1,69 @@
+/* Exclusão de Fluxo em lote (prefixo exf-). Reaproveita as caixas e botões aos-* do acompanhamento. */
+.exf { display: grid; gap: 16px; margin-top: 18px; }
+.exf-corpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; align-items: start; }
+.exf-lista > header, .exf-resultado > header { display: flex; align-items: center; gap: 10px; }
+.exf-lista > header h2, .exf-resultado > header h2 { margin: 0 auto 0 0; }
+.exf-opcoes { display: grid; max-height: 560px; gap: 7px; overflow-y: auto; }
+.exf-opcoes .aos-service-option > span { flex: 1; min-width: 0; }
+.exf-opcoes .aos-service-option strong { overflow-wrap: anywhere; }
+.exf-opcao { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: #467083; }
+.exf-status { flex: 0 0 auto; padding: 3px 9px; border-radius: 999px; color: #1d6b43; background: #e3f4ea; font-size: 11px; font-style: normal; font-weight: 700; }
+.exf-status--inativo { color: #856404; background: #fff3cd; }
+
+.exf-analise { display: grid; gap: 12px; }
+.exf-vazio { display: grid; justify-items: center; gap: 8px; color: #718696; text-align: center; font-size: 13px; }
+.exf-cartao { display: grid; gap: 11px; padding: 16px; border: 1px solid #e0eaf2; border-left: 4px solid #9fb6c6; border-radius: 13px; background: #fff; }
+.exf-cartao--alto { border-left-color: #d64545; }
+.exf-cartao--medio, .exf-cartao--desconhecido { border-left-color: #e0a100; }
+.exf-cartao--baixo { border-left-color: #2e9e5b; }
+.exf-cartao > header { display: flex; align-items: center; gap: 10px; }
+.exf-cartao > header > div { display: grid; flex: 1; min-width: 0; gap: 3px; }
+.exf-cartao > header strong { color: #2c4353; font-size: 14px; overflow-wrap: anywhere; }
+.exf-cartao > header small { color: #8799a6; font-size: 11px; }
+.exf-icone { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid #dce8ee; border-radius: 8px; color: #6a7f8d; background: #fff; }
+.exf-selo { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.exf-selo--alto { color: #9b2c2c; background: #fde8e8; }
+.exf-selo--medio, .exf-selo--desconhecido { color: #805610; background: #fff3d6; }
+.exf-selo--baixo { color: #1d6b43; background: #e3f4ea; }
+.exf-previsao { display: flex; gap: 10px; padding: 12px; border-radius: 10px; color: #1f5f8b; background: #eaf5fd; }
+.exf-previsao--ja-inativo { color: #805610; background: #fff8e7; }
+.exf-previsao strong { font-size: 13px; }
+.exf-previsao p { margin: 3px 0 0; font-size: 12px; }
+.exf-cartao details { font-size: 12px; color: #4f6677; }
+.exf-cartao summary { cursor: pointer; font-weight: 700; color: #008b9e; }
+.exf-cartao details ul, .exf-efeitos ul { display: grid; gap: 6px; margin: 8px 0 0; padding-left: 18px; }
+.exf-origem { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 6px; background: #eef3f6; font-size: 10px; font-weight: 800; }
+.exf-numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.exf-numeros div { padding: 9px 10px; border: 1px solid #e5edf2; border-radius: 9px; background: #f9fcfd; }
+.exf-numeros dt { color: #8496a4; font-size: 10px; font-weight: 700; }
+.exf-numeros dd { margin: 4px 0 0; color: #2c4353; font-size: 18px; font-weight: 800; }
+.exf-servicos { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; font-size: 12px; }
+.exf-servicos li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 10px; border-radius: 8px; background: #f6fafc; }
+.exf-servicos b { color: #467083; font-size: 11px; white-space: nowrap; }
+.exf-efeitos { font-size: 12px; color: #4f6677; }
+.exf-nota { margin: 0; color: #8496a4; font-size: 11px; }
+.exf-carregando { display: flex; align-items: center; gap: 8px; margin: 0; color: #467083; font-size: 12px; }
+.exf-falha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; color: #983d3d; font-size: 12px; }
+
+.exf-confirmar { display: grid; gap: 11px; border-color: #f1c7c7; }
+.exf-confirmar h3 { margin: 0; }
+.exf-confirmar > label:not(.exf-opcao) { display: grid; gap: 6px; color: #42586a; font-size: 12px; font-weight: 700; }
+.exf-confirmar textarea, .exf-confirmar input:not([type="checkbox"]) { width: 100%; padding: 9px 11px; border: 1px solid #dce5eb; border-radius: 9px; color: #273e50; background: #fff; font: inherit; resize: vertical; }
+.exf-confirmar small { color: #8496a4; font-weight: 500; }
+.exf-perigo { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; border: 1px solid #c53030; border-radius: 9px; color: #fff; background: #c53030; font-size: 13px; font-weight: 800; }
+
+.exf-resultado ul { display: grid; gap: 7px; margin: 12px 0 0; padding: 0; list-style: none; }
+.exf-resultado li { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border: 1px solid #e5edf2; border-radius: 10px; }
+.exf-resultado li > div { display: grid; flex: 1; gap: 3px; min-width: 0; font-size: 13px; }
+.exf-resultado li small { color: #718696; font-size: 11px; }
+.exf-resultado li > span { font-size: 11px; font-weight: 800; white-space: nowrap; }
+.exf-item--arquivado, .exf-item--removido, .exf-item--ja-inativo { color: #1d6b43; }
+.exf-item--recusado, .exf-item--erro { color: #9b2c2c; }
+.exf-item--incerto { color: #805610; }
+.exf-gira { animation: exf-gira 1s linear infinite; }
+@keyframes exf-gira { to { transform: rotate(360deg); } }
+
+@media (max-width: 1000px) {
+  .exf-corpo { grid-template-columns: minmax(0, 1fr); }
+  .exf-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

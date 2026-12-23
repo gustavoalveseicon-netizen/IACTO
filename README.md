@@ -34,7 +34,7 @@ Os cálculos e a normalização do catálogo foram reaproveitados do módulo ori
 
 ## Categorias de módulos
 
-O menu apresenta as categorias Solicitações, Qualidade & Configuração, Monitoração & Saúde do Ambiente, Automação & Documentos e Referência. Acompanhamento de OSs, Verificação de OS duplicada e Ações em Lote estão disponíveis; consulte também as seções dos outros módulos implementados abaixo. A documentação e o manual ainda não estão conectados.
+O menu apresenta as categorias Solicitações, Qualidade & Configuração, Monitoração & Saúde do Ambiente, Automação & Documentos e Referência. Acompanhamento de OSs, Verificação de OS duplicada, Exclusão de Fluxo em lote e Ações em Lote estão disponíveis; consulte também as seções dos outros módulos implementados abaixo. A documentação e o manual ainda não estão conectados.
 
 ## Ações em Lote
 
@@ -65,6 +65,14 @@ Configuração somente no ambiente do servidor:
 - SMTP: `SMTP_HOST`, `SMTP_PORT` (587 por padrão), `SMTP_USER`, `SMTP_PASS` e `SMTP_FROM`. Porta 465 usa TLS direto; demais portas exigem STARTTLS. `SMTP_SECURE=true` permite TLS direto em outra porta. Não coloque senhas no frontend, no repositório nem no documento de atividades. Sem SMTP, o painel de leitura funciona e as definições podem ser salvas, mas os envios ficam indisponíveis.
 
 O servidor precisa permanecer ligado. O agendador verifica a cada 20 segundos, executa um alerta por vez e persiste o próximo horário antes de ler/enviar, evitando repetição do mesmo disparo após reinício. Execuções interrompidas não são retomadas; horários vencidos há mais de duas horas são registrados como não executados. Limites: 25 alertas por conta/ambiente/cliente, 200 no servidor, 1.000 serviços por consulta/alerta, 20 destinatários, 24 horários, intervalo de até 10.080 minutos e tempo limite de até 525.600 minutos. Credenciais, OSs e e-mails reais não são usados pelos testes.
+
+## Implantação IA
+
+Em **Qualidade & Configuração → Implantação IA**, crie e edite fluxos e formulários do ACTO com a Ísis. É a portagem do módulo do IACTO original. Estrutura, variáveis de ambiente e limites em [`README.md` do módulo](src/features/Modulos/qualidade-configuracao/implantacao-ia/README.md).
+
+## Exclusão de Fluxo em lote
+
+Em **Automação & Documentos → Automação → Exclusão de Fluxo em lote**, selecione fluxos para ver o que acontece antes de excluir (previsão de arquivamento e o porquê, serviços, OSs abertas, alertas e cópias de campo), informe o motivo, confirme e o resultado é conferido no ACTO (arquivado, excluído, recusado ou não confirmado). Detalhes e proteções em [`README.md` da ferramenta](src/features/Modulos/automacao-documentos/automacao/exclusao-fluxo-lote/README.md).
 
 ## Verificação de OS duplicada
 
@@ -133,9 +141,11 @@ A aba **Organização de Tarefas** (`src/features/organizacao-tarefas/`, README 
 
 ## QA do fluxo + Ísis QA
 
-Em **Qualidade & Configuração → Auditoria → QA do fluxo**, ou `/qualidade&configuracao/auditoria/qa-do-fluxo`, entre no ACTO, escolha cliente/ambiente e conecte a conta corporativa da Ísis. O login da IA é obrigatório. O motor completo do QA original foi preservado: seleção de serviços, coleta, regras, rastreio de falhas, filtros, campos ignorados, reauditoria, JSON e ZIP com PDF/XLSX por serviço, além dos editores de estruturas, ações, condições e correções confirmadas.
+Em **Qualidade & Configuração → Auditoria → QA do fluxo**, ou `/qualidade&configuracao/auditoria/qa-do-fluxo`, entre no ACTO e escolha cliente/ambiente. A Ísis é opcional: conectada antes de rodar o QA, revisa o resultado etapa por etapa. O motor completo do QA original foi preservado: seleção de serviços, coleta, regras, rastreio de falhas, filtros, campos ignorados, reauditoria, JSON e ZIP com PDF/XLSX por serviço, além dos editores de estruturas, ações, condições e correções confirmadas.
 
-A Ísis faz uma **nova coleta somente leitura**, verifica o vínculo serviço/fluxo, investiga formulários, campos, integrações, ações, condições e cópias e compara regras/documentos informados. O relatório separa defeitos confirmados, itens a investigar, falsos positivos, configurações corretas e inconclusivos, com evidência, rastreio, impacto e orientação. A confirmação de envio ao Copilot corporativo é explícita; credenciais e dados pessoais são ocultados. A IA nunca aplica correções. As ferramentas clássicas de correção **podem alterar configurações reais**, sempre com confirmação.
+A **Biblioteca da Ísis** (na mesma tela) junta documentos enviados, correções da equipe (botão **Ísis errou?**) e o aprendizado das auditorias; todas as Ísis do IACTO React usam esse conhecimento, junto com os manuais e os READMEs liberados. Os dados ficam em `data/biblioteca-isis/` (ou sob `IACTO_DADOS_DIR`). Detalhes no [README do QA do fluxo](src/features/Modulos/qualidade-configuracao/auditoria/qa-do-fluxo/README.md).
+
+Na investigação aprofundada, a Ísis faz uma **nova coleta somente leitura**, verifica o vínculo serviço/fluxo, investiga formulários, campos, integrações, ações, condições e cópias e compara regras/documentos informados. O relatório separa defeitos confirmados, itens a investigar, falsos positivos, configurações corretas e inconclusivos, com evidência, rastreio, impacto e orientação. A confirmação de envio ao Copilot corporativo é explícita; credenciais e dados pessoais são ocultados. A IA nunca aplica correções. As ferramentas clássicas de correção **podem alterar configurações reais**, sempre com confirmação.
 
 Os modelos são atualizados da conta corporativa; o seletor mostra o multiplicador quando fornecido pelo serviço, e o resultado mostra tokens informados pelo Copilot e número de chamadas. Não há cálculo de preço sem dados da licença. O sistema divide lotes conforme o limite de entrada e a janela total, sem descartar evidências; um item que não couber nem sozinho é informado antes do envio.
 

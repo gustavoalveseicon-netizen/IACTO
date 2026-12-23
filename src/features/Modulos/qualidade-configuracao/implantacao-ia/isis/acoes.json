@@ -1,0 +1,56 @@
+{
+  "_comentario": "Fonte única do que a Ísis pode disparar. As skills só podem citar nomes daqui: o servidor recusa gravar skill que aponte para ação ou consulta inexistente, e o front só executa o que está em COP_ACOES/COP_CONSULTAS. Mudou uma das duas listas no index.html? Atualize aqui no mesmo commit.",
+  "acoes": [
+    "clicar_elemento",
+    "preencher_campo",
+    "executar_sequencia",
+    "mapear_integracao_entidade",
+    "clonar_formulario_cliente",
+    "configurar_entidade_composta",
+    "definir_invisibilidade",
+    "clonar_formulario_ambiente",
+    "criar_alerta_email",
+    "gerar_bpmn",
+    "criar_copia_campo",
+    "editar_etapas",
+    "configurar_integracao",
+    "definir_itens_campo",
+    "editar_estruturas_etapa",
+    "editar_acoes_etapa",
+    "configurar_pdf_etapa",
+    "gerar_planejamento",
+    "ajustar_planejamento",
+    "implantar_servico_planejado",
+    "criar_servico_catalogo"
+  ],
+  "formatos": [
+    "campos",
+    "plano",
+    "mensagem"
+  ],
+  "consultas": [
+    "skill",
+    "agente",
+    "detalhe_da_chamada",
+    "formulario_atual",
+    "campos_do_subformulario",
+    "formulario_padrao",
+    "carta_do_servico",
+    "copias_de_campo",
+    "integracoes_do_formulario",
+    "regras_de_invisibilidade",
+    "etapas_do_fluxo",
+    "entidades_de_negocio",
+    "estruturas_da_etapa",
+    "acoes_da_etapa",
+    "alertas_da_etapa",
+    "planejamento_atual"
+  ],
+  "pre_requisitos": [
+    "cliente_selecionado",
+    "fluxo_aberto",
+    "formulario_aberto",
+    "formulario_salvo",
+    "ambiente_autenticado"
+  ]
+}

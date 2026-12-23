@@ -46,6 +46,23 @@ const qaTemPreenchimentoAutomatico = c => {
       return false;
     };
 
+// Textbox "ID" / "ID do serviço": ao ser informado, o ACTO preenche os demais campos do
+// formulário, então eles não precisam de cópia de campo.
+const qaCampoId = c => {
+      const tipo = Number(c?.codCampo);
+      if (tipo && tipo !== 2) return false;
+      if (!tipo && c?.tipo && !/text|caixa/.test(normTxt(c.tipo))) return false;
+      return [c?.nome, c?.legenda].some(v => /^(id|idservico|iddoservico)$/.test(
+        normTxt(v).replace(/^(txt|tb)[_\s-]+/, '').replace(/[^a-z0-9]/g, '')));
+    };
+
+// Saída de uma integração que tem outra entrada (ex.: o ID) para ser disparada.
+const qaPreenchidoPorIntegracao = (etapa, chave) => Object.values(etapa.integracoes || {}).some(ig => {
+      const parametros = ig.parametros || [];
+      return parametros.some(p => qaFlagOn(p.saida) && normTxt(p.campoNome) === chave) &&
+        parametros.some(p => qaFlagOn(p.entrada) && normTxt(p.campoNome) !== chave);
+    });
+
 function qaAnalisar(etapas, copias, camposIgnorados) {
       const achados = [];
       const ignorados = camposIgnorados instanceof Set ? camposIgnorados : new Set(camposIgnorados || []);
@@ -259,24 +276,22 @@ function qaAnalisar(etapas, copias, camposIgnorados) {
           const k = de.nome + '|' + para.nome + '|' + chave;
           if (vistos.has(k) || copiaExiste(de.nome, c.nome, para.nome, c.nome)) return;
           vistos.add(k);
+          // Preenchimento garantido no destino: não é apontado, nem como informativo.
+          if (qaTemPreenchimentoAutomatico(c)) return;
+          if (!qaCampoId(c) && para.campos.some(x => x !== c && qaCampoId(x))) return;
+          if (qaPreenchidoPorIntegracao(para, chave)) return;
           const campoFonte = de.campos.find(x => normTxt(x.nome) === chave);
           const alternativas = [];
           (copias || []).filter(cp => normTxt(cp.etapaDestino) === normTxt(para.nome) &&
             normTxt(cp.nomeDestino) === chave).forEach(cp => {
             alternativas.push(`cópia configurada de "${cp.nomeFonte || '?'}" em "${cp.etapaFonte || '?'}"`);
           });
-          Object.entries(para.integracoes || {}).forEach(([nome, integracao]) => {
-            if ((integracao.parametros || []).some(p => qaFlagOn(p.saida) && normTxt(p.campoNome) === chave)) {
-              alternativas.push(`saída da integração "${nome}"`);
-            }
-          });
-          if (qaTemPreenchimentoAutomatico(c)) alternativas.push('preenchimento automático configurado');
           const contexto = alternativas.length
             ? ` Possíveis origens no destino: ${alternativas.join('; ')}.`
             : '';
           add('copias', 'informativa', [ref(de), ref(para)],
             `O campo "${c.nome}" existe em "${de.nome}" e "${para.nome}", mas não há cópia direta entre elas.${contexto} ` +
-            'A necessidade da cópia é inconclusiva: verifique regras, fórmulas, outras origens e se alterações da etapa anterior chegam ao destino antes de corrigir.',
+            'A necessidade da cópia é inconclusiva: verifique regras, fórmulas e se alterações da etapa anterior chegam ao destino antes de corrigir.',
             { copia: { deNome: de.nome, deCod: de.codEtapa, paraNome: para.nome, paraCod: para.codEtapa, campo: c.nome, alternativas },
               correcao: { tipo: 'copia', rotulo: `Criar cópia de "${c.nome}" (${de.nome} → ${para.nome}) após validação`, deCod: de.codEtapa, deNome: de.nome, paraCod: para.codEtapa, paraNome: para.nome, campo: c.nome, idFonte: campoFonte && campoFonte.codFormularioCampo, idDestino: c.codFormularioCampo } });
         });
@@ -308,7 +323,7 @@ function qaAnalisar(etapas, copias, camposIgnorados) {
 
       return achados;
     }
-export { normTxt, QA_TIPO_CAMPO, qaTipoCampo, qaFlagOn, qaObrigatorio, QA_CR_IGUAL_A, qaCriterioDataIgualA, qaTemPreenchimentoAutomatico, qaAnalisar };
+export { normTxt, QA_TIPO_CAMPO, qaTipoCampo, qaFlagOn, qaObrigatorio, QA_CR_IGUAL_A, qaCriterioDataIgualA, qaTemPreenchimentoAutomatico, qaCampoId, qaAnalisar };
 
 export function fluxoAchatarServicos(bruto) {
   return (Array.isArray(bruto) ? bruto : []).map(f => ({

@@ -6,7 +6,7 @@ Tela própria: **Qualidade & Configuração → Auditoria → QA do fluxo**, na 
 
 | Pasta | Responsabilidade |
 | --- | --- |
-| `pages/` | Tela, sessão ACTO, cliente e conexão obrigatória da Ísis |
+| `pages/` | Tela, sessão ACTO, cliente e conexão opcional da Ísis |
 | `components/` | Adaptador React do QA clássico, requisições e cancelamento |
 | `services/` | Acesso à API local |
 | `styles/` | Layout, quatro visuais existentes, responsividade e impressão |
@@ -19,13 +19,46 @@ O QA original de `iACTO/Auditoria/auditoria.html` foi separado por suas dependê
 ## Operação
 
 1. Entre com a conta ACTO e selecione cliente/ambiente.
-2. Conecte a Ísis: abra o endereço corporativo exibido e informe o código público. A autorização e a licença são verificadas antes de salvar a conexão.
+2. (Opcional) Conecte a Ísis **antes** de rodar o QA: abra o endereço corporativo exibido e informe o código público. Escolha o modelo da revisão.
 3. Em **Escolher serviços e rodar QA**, marque um ou vários serviços. O motor clássico coleta cada um em sequência.
 4. Use relatório, filtros de severidade/pilar/texto, campos ignorados e reauditoria. **Salvar JSON** preserva os relatórios; é possível importar os JSONs clássicos. **Baixar relatório(s)** gera ZIP com PDF e XLSX reais por serviço.
-5. Informe lógica esperada e documentos, ou importe TXT/MD/JSON. Confirme o envio sanitizado ao Copilot corporativo e inicie a investigação.
+5. Investigação aprofundada (opcional, separada): informe lógica esperada e documentos, ou importe TXT/MD/JSON. Confirme o envio sanitizado ao Copilot corporativo e inicie a investigação.
 6. Revise as cinco categorias, evidências citadas, rastreamento, impacto e orientação. Exporte JSON ou imprima o diagnóstico em PDF.
 
-Durante a execução, o QA informa a etapa e o que está sendo coletado. A investigação exibe as fases efetivamente informadas pelo servidor, incluindo a análise da Ísis e o lote atual; não estima porcentagem nem tempo restante. Se o acompanhamento falhar, a tela avisa e tenta atualizá-lo novamente.
+## Revisão da Ísis no Rodar QA
+
+Com a Ísis conectada, o relatório só aparece depois que ela revisa o resultado, **uma etapa por vez** (`isis/revisao.js` + `POST /isis/revisar`). Sem conexão, o QA clássico roda como antes, sem revisão.
+
+- Etapa sem apontamentos: a Ísis confere a etapa inteira numa chamada.
+- Etapa com apontamentos: é quebrada em blocos (ações e direcionamento, estruturas, integrações, campos, cópias) e depois um bloco com o restante da configuração.
+- Cada apontamento recebe **confirmado**, **descartado** (sai do resultado oficial e fica só na lista de descartados) ou **verificar**. A severidade da Ísis prevalece. Cópia nova sugerida por ela é ignorada; outros pontos novos precisam citar algo existente na etapa e só entram se confirmados em um bloco próprio.
+- Falha num bloco (resposta cortada, fora do formato ou grande demais): o bloco é dividido e reenviado. O que não puder ser revisado aparece como **Não verificado pela Ísis** e a revisão é marcada como incompleta.
+- PDF, XLSX e JSON usam o resultado revisado.
+
+### Manuais usados pela Ísis
+
+As regras resumidas de [manuais.js](../../../../../../server/qaFluxo/isis/manuais.js) vão em cada chamada da revisão, só as do assunto do bloco. Quando uma regra fundamenta o veredito, a Ísis cita o manual no motivo; os dados lidos do ACTO prevalecem. A investigação aprofundada não usa essa base.
+
+Fontes: Manual ACTO completo (equipe, v7), Manual de construção de processos no ACTO, Primeiros passos ACTO, Propriedades por tipo de campo, Integração de CEP (e o exemplo de retorno), Acessos - Configuração e Manual do Usuário IACTO. Os arquivos originais não são copiados para o repositório; ao mudar uma regra importante, revise `manuais.js`.
+
+### Biblioteca da Ísis
+
+[server/bibliotecaIsis/](../../../../../../server/bibliotecaIsis/) guarda o que se soma às regras. Tudo entra direto (sem aprovação) e pode ser removido em **Biblioteca da Ísis**, na própria tela:
+
+- **Documentos** (PDF, DOCX, TXT, MD até 30 MB): divididos em trechos; vão os 3 mais relevantes para cada bloco. O formato `.doc` antigo precisa ser salvo como `.docx`.
+- **Aprendizado das auditorias**: cada veredito vira um padrão (sem os nomes entre aspas) com a contagem de confirmados e descartados.
+- **Correções e orientações**: o botão **Ísis errou?** no relatório grava a correção. No mesmo fluxo e apontamento, ela é aplicada mesmo que o modelo discorde; nos demais, orienta a Ísis. Orientações livres valem para qualquer fluxo.
+- **Novidades do sistema**: os READMEs do IACTO React são lidos pelos chats, respeitando as abas liberadas ao usuário.
+
+**Onde é usada:** revisão do QA, investigação aprofundada, chat do Assistente, chat da Inteligência Organizacional e Ísis da Implantação IA (só nas chamadas ao Copilot corporativo; nunca vai para Gemini ou OpenAI). Nos chats, **Corrigir ou ensinar a Ísis** grava uma orientação na hora. Conclusões confirmadas ou refutadas da investigação também viram aprendizado.
+
+Prioridade no pedido ao modelo: correções e orientações (as do assunto primeiro), regras dos manuais, histórico e trechos, dentro do limite do modelo. O arquivo fica em `data/biblioteca-isis/biblioteca.json` (ou `IACTO_DADOS_DIR`), fora do Git. Na Vercel fica só em memória e pode se perder. A Implantação IA também mantém as skills próprias dela.
+
+## Cópia de campo
+
+A falta de cópia não é apontada quando o destino tem preenchimento garantido: textbox **ID** ou **ID do serviço** (preenche o formulário), preenchimento automático (`tipoObterValor`, valor inicial/padrão, data “Igual a”) ou saída de integração disparada por outro campo.
+
+Durante a execução, o QA informa a etapa e o que está sendo coletado, e mostra cada etapa como aguardando, em análise pela Ísis, concluída ou incompleta. A investigação aprofundada exibe as fases informadas pelo servidor, incluindo o lote atual; não estima porcentagem nem tempo restante.
 
 O QA clássico classifica os apontamentos em **Crítica** (possível impedimento do serviço ou perda grave de dados), **Alta** (impacto importante em etapas, direcionamentos, integrações ou dados essenciais), **Média** (possível falha em determinadas situações), **Baixa** (problema pontual de baixo impacto) e **Informativa** (observação ou melhoria que não prova erro). A severidade é uma indicação inicial das regras automáticas, não uma confirmação do impacto em execução. Cópia direta ausente e parâmetro bidirecional, por exemplo, são informativos; etapa sem ação é crítica. JSONs clássicos importados são reavaliados com as regras atuais.
 
@@ -68,9 +101,10 @@ Todas as rotas usam `/api/qa-fluxo` e exigem sessão ACTO:
 | `GET /isis/modelos` | Modelos disponíveis à conta/licença |
 | `GET /isis/progresso?id=...` | Fase da investigação ativa desta sessão e identificador |
 | `POST /acto` | Proxy restrito aos métodos/caminhos do QA original |
+| `POST /isis/revisar` | Revisão de um bloco de uma etapa do QA |
 | `POST /isis/investigar` | Nova coleta e diagnóstico estruturado |
 
-Modelos, proxy e investigação exigem IA conectada (`428` quando ausente). O proxy só aceita leituras dos caminhos permitidos e não é um acesso genérico à API ACTO. Leituras ACTO renovam autorização recusada uma vez, usando o helper compartilhado com o Painel.
+Modelos, revisão e investigação exigem IA conectada (`428` quando ausente); a leitura `POST /acto` não exige, para o QA clássico rodar sem a Ísis. O proxy só aceita leituras dos caminhos permitidos e não é um acesso genérico à API ACTO. Leituras ACTO renovam autorização recusada uma vez, usando o helper compartilhado com o Painel.
 
 ## Conta corporativa e tokens
 

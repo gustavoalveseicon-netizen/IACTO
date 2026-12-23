@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Link2, Minus, Send, Sparkles, X } from 'lucide-react';
-import { podeAbrir } from '../../app/autenticacao/acessoAbas.js';
+import { abasDoUsuario, podeAbrir } from '../../app/autenticacao/acessoAbas.js';
 import SessaoActo from '../../shared/components/SessaoActo.jsx';
 import PainelIsis from '../Modulos/automacao-documentos/inteligencia-organizacional/isis/PainelIsis.jsx';
 import { montarGuiaIacto } from './conhecimento.js';
@@ -112,6 +112,7 @@ export default function Assistente({ usuario, modulo, painelModulo, onNavegar, o
         {solicitacao && <div className="assistente-isis" hidden={vista !== 'isis'}>
           <SessaoActo titulo="Conectar Ísis" eyebrow="ACESSO PESSOAL" descricao="Entre no ACTO e autorize sua conta corporativa para usar a Ísis." icone={Sparkles} onBack={() => setVista('chat')} rotuloVoltar="Voltar à conversa" exigirCliente={false} compacto>
             {({ session, expirar }) => <PainelIsis key={solicitacao.id} sessao={session} onExpirou={expirar} onEstadoConexao={setConectadoIsis} modoGeral guiaGeral={montarGuiaIacto(usuario)} perguntaInicial={solicitacao.pergunta}
+              areasBiblioteca={{ areas: abasDoUsuario(usuario).map(a => a.label), admin: Boolean(usuario.admin) }}
               podeSugerirDestino={destino => (!destino.aba || podeAbrir(usuario, destino.aba)) && podeAbrir(usuario, destino.atual)} onAbrirDestino={navegarDestino} />}
           </SessaoActo>
         </div>}

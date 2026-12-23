@@ -1,0 +1,128 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   ACTO AI — Tela de login ACTO padrão
+
+   Mesmo cartão de duas colunas do Ações em Lote (public/assets/css/
+   acoes-lote.css): hero com a marca à esquerda, formulário à direita e o
+   botão redondo de voltar ao hub no canto inferior esquerdo.
+
+   Tudo sob `#screenLogin.sl-wrap`: as telas de módulo têm `.login-card`,
+   `.loader`, `.btn-primary` próprios, e o id garante que este desenho vence
+   sem tocar no CSS de cada uma. O cartão é uma camada de tela inteira, então
+   não depende do layout da página por baixo (topbar, grid, menu lateral).
+   O JS de cada tela continua mostrando/ocultando com `style.display`.
+   ────────────────────────────────────────────────────────────────── */
+#screenLogin.sl-wrap {
+  /* Acima do menu lateral (25/30) e abaixo das modais e overlays de "carregando"
+     das telas (50+), que às vezes aparecem por cima do login. Tela cujo login
+     é opcional e cobre a página em uso redefine --sl-z. */
+  position: fixed; inset: 0; z-index: var(--sl-z, 45);
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 24px; overflow-y: auto;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  background-color: var(--bg);
+  background-image: url("background.webp"),
+                    url("/iacto/assets/images/background.webp");
+  background-size: cover; background-position: center top; background-repeat: no-repeat;
+}
+body.login-active .topbar { display: none; }
+
+#screenLogin .sl-box {
+  width: 100%; max-width: 960px; min-height: 560px; margin: auto;
+  display: grid; grid-template-columns: 1.05fr .95fr; overflow: hidden;
+  border: 1px solid var(--border); border-radius: 28px; background: #fff;
+  box-shadow: 0 28px 80px rgba(16,24,40,.13);
+}
+#screenLogin .sl-hero {
+  display: flex; align-items: center; justify-content: center;
+  padding: 42px; position: relative; overflow: hidden; text-align: center;
+  background: radial-gradient(circle at 24% 18%, rgba(255, 255, 255, .19), transparent 18rem), linear-gradient(145deg, #4c7fff 0%, #00469f 58%, #7f00b6 100%);
+}
+#screenLogin .sl-hero::before {
+  content: "Sistema de Implanta\00e7\00e3o e Gest\00e3o Automatizada";
+  position: absolute; left: 46px; right: 46px; bottom: 48px;
+  color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.5;
+}
+#screenLogin .sl-hero::after {
+  content: ""; position: absolute; width: 360px; height: 360px;
+  right: -150px; bottom: -170px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow: 0 0 0 42px rgba(255,255,255,.035), 0 0 0 84px rgba(255,255,255,.025);
+}
+#screenLogin .sl-hero-logo { display: block; width: 320px; max-width: 80%; height: auto; margin: 0 auto; }
+
+#screenLogin .sl-card {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 58px 54px; background: #fff; text-align: left;
+}
+#screenLogin .sl-title {
+  margin: 0 0 8px; color: var(--text);
+  font-size: 28px; font-weight: 800; letter-spacing: -.04em; line-height: 1.2;
+}
+#screenLogin .sl-sub { margin: 0 0 28px; color: var(--text-2); font-size: 14px; line-height: 1.5; }
+#screenLogin .sl-card label {
+  display: block; margin: 0 0 8px; color: var(--text);
+  font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0;
+}
+#screenLogin .sl-card input,
+#screenLogin .sl-card select {
+  width: 100%; height: auto; min-height: 48px; margin: 0 0 18px; padding: 0 14px;
+  border: 1px solid var(--border-2); border-radius: 12px; background: #fff;
+  color: var(--text); font-family: inherit; font-size: 14px; font-weight: 400;
+  outline: none; box-shadow: none; transition: .15s;
+}
+#screenLogin .sl-card select { appearance: auto; -webkit-appearance: auto; background-image: none; }
+#screenLogin .sl-card input:focus,
+#screenLogin .sl-card select:focus {
+  border-color: var(--acento); box-shadow: 0 0 0 4px rgba(0,151,178,.12);
+}
+#screenLogin .sl-pass { position: relative; }
+#screenLogin .sl-pass input { padding-right: 46px; }
+#screenLogin .sl-eye {
+  position: absolute; right: 12px; top: 30px; width: 34px; height: 34px;
+  display: grid; place-items: center; padding: 0; border: 0; background: transparent;
+  color: var(--text-2); cursor: pointer; transform: none;
+}
+#screenLogin .sl-eye:hover { color: var(--acento-acao); }
+
+#screenLogin .sl-btn {
+  width: 100%; height: auto; min-height: 48px; margin: 6px 0 0; padding: 0 16px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; border-radius: 12px; color: #fff; cursor: pointer;
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  background: linear-gradient(135deg, var(--acento-acao), var(--acento));
+  box-shadow: 0 9px 22px rgba(0,118,139,.22); transition: .15s;
+}
+#screenLogin .sl-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--acento-hover), var(--acento-acao));
+}
+#screenLogin .sl-btn:disabled { opacity: .55; cursor: default; }
+#screenLogin .sl-sec {
+  width: 100%; min-height: 44px; margin: 10px 0 0; padding: 0 16px;
+  border: 1px solid var(--border); border-radius: 12px; background: #fff;
+  color: var(--text-2); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+#screenLogin .sl-sec:hover { background: var(--surface-2, #f7f8fa); color: var(--text); }
+#screenLogin .sl-err { margin: 14px 0 0; }
+
+/* Volta ao hub — só existe enquanto o login está na tela. */
+#screenLogin .sl-voltar {
+  position: fixed; bottom: 20px; left: 20px; z-index: 1;
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--acento), #1570ef);
+  border: 0; color: #fff; text-decoration: none;
+  box-shadow: 0 5px 14px rgba(0, 151, 178, .18); transition: .15s;
+}
+#screenLogin .sl-voltar:hover {
+  background: linear-gradient(135deg, var(--acento-acao), var(--acento));
+  box-shadow: 0 7px 18px rgba(0, 151, 178, .28);
+}
+#screenLogin .sl-voltar:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(0,151,178,.3); }
+
+@media (max-width: 860px) {
+  #screenLogin .sl-box { grid-template-columns: 1fr; min-height: 0; border-radius: 22px; }
+  #screenLogin .sl-hero { min-height: 220px; padding: 28px; }
+  #screenLogin .sl-hero::before { left: 28px; right: 28px; bottom: 26px; font-size: 13px; }
+  #screenLogin .sl-hero-logo { width: 230px; }
+  #screenLogin .sl-card { padding: 36px 28px; }
+}

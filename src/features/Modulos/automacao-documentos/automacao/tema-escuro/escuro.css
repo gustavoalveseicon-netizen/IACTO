@@ -35,3 +35,35 @@
 .app[data-tema="escuro"] .duplicadas-grupo { border-color: var(--t-borda); background: var(--t-fundo-base); }
 .app[data-tema="escuro"] .duplicadas-grupo h3 { color: var(--t-ciano); }
 .app[data-tema="escuro"] .duplicadas-status-badge { border-color: rgba(34, 200, 255, .4); color: var(--t-ciano); background: rgba(34, 200, 255, .12); }
+
+/* ── Exclusão de Fluxo em lote (exf-*) ── */
+.app[data-tema="escuro"] .exf-cartao { border-color: var(--t-borda); border-left-color: var(--t-borda-forte); background: var(--t-superficie); }
+.app[data-tema="escuro"] .exf-cartao--alto { border-left-color: #ff6b6b; }
+.app[data-tema="escuro"] .exf-cartao--medio,
+.app[data-tema="escuro"] .exf-cartao--desconhecido { border-left-color: var(--t-laranja); }
+.app[data-tema="escuro"] .exf-cartao--baixo { border-left-color: #26d6a4; }
+.app[data-tema="escuro"] .exf-cartao > header strong,
+.app[data-tema="escuro"] .exf-numeros dd { color: var(--t-texto); }
+.app[data-tema="escuro"] .exf-opcao,
+.app[data-tema="escuro"] .exf-cartao details,
+.app[data-tema="escuro"] .exf-efeitos,
+.app[data-tema="escuro"] .exf-carregando,
+.app[data-tema="escuro"] .exf-confirmar > label { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .exf-numeros div,
+.app[data-tema="escuro"] .exf-servicos li,
+.app[data-tema="escuro"] .exf-origem { border-color: var(--t-borda); background: var(--t-fundo-base); }
+.app[data-tema="escuro"] .exf-servicos b { color: var(--t-texto-2); }
+.app[data-tema="escuro"] .exf-previsao { color: var(--t-ciano); background: rgba(34, 200, 255, .1); }
+.app[data-tema="escuro"] .exf-previsao--ja-inativo { color: var(--t-laranja); background: rgba(255, 178, 58, .1); }
+.app[data-tema="escuro"] .exf-icone,
+.app[data-tema="escuro"] .exf-confirmar textarea,
+.app[data-tema="escuro"] .exf-confirmar input:not([type="checkbox"]) { border-color: var(--t-borda-forte); color: var(--t-texto); background: var(--t-fundo-base); }
+.app[data-tema="escuro"] .exf-confirmar { border-color: rgba(255, 107, 107, .4); }
+.app[data-tema="escuro"] .exf-resultado li { border-color: var(--t-borda); }
+.app[data-tema="escuro"] .exf-item--arquivado,
+.app[data-tema="escuro"] .exf-item--removido,
+.app[data-tema="escuro"] .exf-item--ja-inativo { color: #4fe0a8; }
+.app[data-tema="escuro"] .exf-item--recusado,
+.app[data-tema="escuro"] .exf-item--erro,
+.app[data-tema="escuro"] .exf-falha { color: #ff8f8f; }
+.app[data-tema="escuro"] .exf-item--incerto { color: var(--t-laranja); }

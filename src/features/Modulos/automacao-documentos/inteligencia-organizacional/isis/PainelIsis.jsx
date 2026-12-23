@@ -5,6 +5,8 @@ import { coletarContexto } from '../lib/contextoIsis.js';
 import { conversar, consultarAutorizacao, consultarStatus, desconectar, iniciarConexao, listarModelos } from '../services/isisService.js';
 import { montarSistemaGeral } from '../../../../assistente/conhecimento.js';
 import { interpretarMensagem } from '../../../../assistente/navegacao.js';
+import { avisarMudanca, requisitarBiblioteca } from '../../../../biblioteca-isis/bibliotecaService.js';
+import EnsinarIsis from '../../../../biblioteca-isis/EnsinarIsis.jsx';
 import '../styles/isis.css';
 
 // Corpo do painel lateral da Ísis (o painel das abas já tem cabeçalho e botão de fechar). Conexão pela conta GitHub
@@ -40,7 +42,7 @@ function hostDe(endereco) {
   try { return new URL(endereco).host; } catch { return 'eicon.ghe.com'; }
 }
 
-export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoGeral = false, guiaGeral = '', perguntaInicial = '', onEstadoConexao, podeSugerirDestino, onAbrirDestino }) {
+export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoGeral = false, guiaGeral = '', perguntaInicial = '', onEstadoConexao, podeSugerirDestino, onAbrirDestino, areasBiblioteca }) {
   const mem = memoriaDe(`${sessao.token}|${cliente?.id ?? cliente?.valor ?? ''}`, modoGeral);
   const [fase, setFase] = useState('verificando');
   const [login, setLogin] = useState('');
@@ -242,7 +244,11 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoG
     mem.turnos = limitarTurnos([...mem.turnos, { role: 'user', content: texto }]);
     const controlador = new AbortController();
     pedido.current = controlador;
-    const sistema = modoGeral ? montarSistemaGeral(guiaGeral) : montarSistema(dadosTela);
+    // A biblioteca é um reforço: se falhar, a pergunta segue só com o guia ou a tela.
+    const pergunta = mem.turnos.filter((t) => t.role === 'user').slice(-2).map((t) => t.content).join('\n').slice(-4000);
+    const biblioteca = await requisitarBiblioteca(sessao, '/conversa', { signal: controlador.signal,
+      corpo: { pergunta, ...(areasBiblioteca || { areas: ['Automação & Documentos'] }) } }).then((d) => d.texto, () => '');
+    const sistema = modoGeral ? montarSistemaGeral(guiaGeral, biblioteca) : montarSistema(dadosTela, biblioteca);
     const turnos = limitarCaracteres(mem.turnos, MAX_CARACTERES_PEDIDO - sistema.length);
     try {
       const r = await conversar(sessao, { model: modelo, messages: [{ role: 'system', content: sistema }, ...turnos] }, {
@@ -325,6 +331,10 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoG
           <div key={m.id} className={`io-isis-msg io-isis-msg--${m.tipo}`}>
             <span className="io-isis-quem">{m.quem}</span>
             <div className="io-isis-bolha">{m.texto}
+              {m.tipo === 'isis' && <EnsinarIsis onSalvar={async (explicacao) => {
+                await requisitarBiblioteca(sessao, '/correcoes', { corpo: { explicacao } });
+                avisarMudanca();
+              }} />}
               {m.destino && <div className="io-isis-destino">
                 <p>Quer que eu leve você até lá?</p>
                 <div className="io-isis-linha">
@@ -360,7 +370,7 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoG
               onChange={(evento) => setRascunho(evento.target.value)} onKeyDown={teclar} />
           </div>
           <div className="io-isis-acoes">
-            <span className="io-isis-dica">{modoGeral ? 'A pergunta e um guia de funcionalidades são enviados ao Copilot corporativo. Não inclua dados sensíveis; a tela não é enviada.' : 'Ctrl+Enter envia. A tela é enviada sem CPF, e-mails e senhas.'}</span>
+            <span className="io-isis-dica">{modoGeral ? 'A pergunta, um guia de funcionalidades e trechos da biblioteca da Ísis são enviados ao Copilot corporativo. Não inclua dados sensíveis; a tela não é enviada.' : 'Ctrl+Enter envia. A tela é enviada sem CPF, e-mails e senhas.'}</span>
             <div className="io-isis-botoes">
               {ocupado && <button type="button" className="aos-secondary" onClick={() => pedido.current?.abort()}><Square size={13} aria-hidden="true" />Parar</button>}
               <button type="button" className="aos-primary" onClick={enviar} disabled={ocupado || !rascunho.trim()}><Send size={14} aria-hidden="true" />Enviar</button>
