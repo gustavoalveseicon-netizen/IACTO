@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resolverVisualInicial, VISUAL_BASICO, VISUAL_CLARO_MODERNO, VISUAL_ESCURO_MODERNO, VISUAL_ESCURO_CLASSICO } from '../src/app/tema/visuais.js';
+import { resolverVisualInicial, VISUAL_BASICO, VISUAL_CLARO_MODERNO, VISUAL_ESCURO_MODERNO, VISUAL_ESCURO_CLASSICO } from '../visuais.js';
 
 test('sem escolha explícita o visual inicial é Básico', () => {
   assert.equal(resolverVisualInicial(null), VISUAL_BASICO);

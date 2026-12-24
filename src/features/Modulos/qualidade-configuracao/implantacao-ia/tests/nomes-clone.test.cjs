@@ -22,4 +22,18 @@ assert.deepStrictEqual([...forms[0].etapas], ['Abertura', 'Encerramento']);
 const usados = new Set(['FOR_ABERTURA_CONSTRUCAO_BOCA_LOBO_ZELADORIA']);
 assert.strictEqual(ctx.copNomeNovoFormulario(forms[0], {}, fluxo, usados), 'FOR_ABERTURA_CONSTRUCAO_BOCA_LOBO_ZELADORIA_1');
 assert.strictEqual(ctx.copNomeNovoFormulario(forms[0], { 100: 'MEU_NOME' }, fluxo, usados), 'MEU_NOME');
+
+// organizar nomes: um item por formulário; o que já está certo fica e não colide
+vm.runInContext(ler('30-organizar-nomes.js'), ctx);
+vm.runInContext(`var etapas = [
+    { codFormulario: 1, nome: 'FORM ANTIGO', nomeEtapa: 'Abertura' }, { codFormulario: 1, nome: 'FORM ANTIGO', nomeEtapa: 'Fim' },
+    { codFormulario: 2, nome: 'FOR_FIM_CONSTRUCAO_BOCA_LOBO_ZELADORIA', nomeEtapa: 'Vistoria' }];
+  var fluxoEtapasTodas = [{ codFormulario: 1, nome: 'Abertura' }, { codFormulario: 1, nome: 'Fim' }, { codFormulario: 2, nome: 'Fim' }];`, ctx);
+const itens = ctx.nfMontarItens(fluxo, new Set(['FORM ANTIGO', 'FOR_FIM_CONSTRUCAO_BOCA_LOBO_ZELADORIA',
+  'FOR_ABERTURA_CONSTRUCAO_BOCA_LOBO_ZELADORIA']));
+assert.deepStrictEqual(Array.from(itens, i => [i.cod, i.novo]), [
+  [1, 'FOR_ABERTURA_CONSTRUCAO_BOCA_LOBO_ZELADORIA_1'],
+  [2, 'FOR_FIM_CONSTRUCAO_BOCA_LOBO_ZELADORIA'],
+]);
+assert.deepStrictEqual([...itens[0].etapas], ['Abertura', 'Fim']);
 console.log('nomes dos formulários clonados — OK');

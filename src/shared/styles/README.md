@@ -1,4 +1,4 @@
-# Modo escuro · cartões das categorias
+# Estilos compartilhados · cartões das categorias
 
 Estilos escuros **compartilhados** por todas as abas que mostram cartões de módulos (`CategoriaModulos.jsx`):
 Solicitações, Qualidade & Configuração, Monitoração & Saúde do Ambiente, Automação & Documentos e Referência.

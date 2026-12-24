@@ -7,30 +7,31 @@ gatilhos: [crie um campo, acrescente, remova o campo, monte um formulário, mude
 formatos: [campos]
 consultas: [formulario_atual, campos_do_subformulario, formulario_padrao]
 pre_requisitos: [cliente_selecionado]
-versao: 4
+versao: 5
 ---
 ## Quando usar
 Qualquer pedido que mexa nos CAMPOS de um formulário: criar, acrescentar, remover, renomear legenda, mudar obrigatoriedade, largura ou máscara. Sem formulário aberto, responda mesmo assim: o módulo abre um em branco e coloca os campos nele.
 
-Vale também para o formulário do RASCUNHO do fluxo aberto no editor embutido (o contexto diz "formulário do rascunho"): o mesmo formato 1, só que o resultado vai para o rascunho — nada vai ao ACTO até o usuário criar/alterar o fluxo. Nesse caso os `codFormularioCampo` podem vir como `"iaDraft_N"`; devolva-os iguais. Os campos herdados do cabeçalho/rodapé do formulário padrão são preservados mesmo se omitidos.
+Vale também para o formulário do RASCUNHO do fluxo aberto no editor embutido (o contexto diz "formulário do rascunho"): o mesmo formato 1, só que o resultado vai para o rascunho — nada vai ao ACTO até o usuário criar/alterar o fluxo. Nesse caso os `codFormularioCampo` podem vir como `"iaDraft_N"`; use-os iguais. Os campos herdados do cabeçalho/rodapé do formulário padrão nunca são excluídos.
 
 Não é para: opções de Combo/Radio (`itens-de-campo`), ocultar campo por valor (`regras-de-invisibilidade`), fluxo novo (`plano-de-fluxo`).
 
-## Antes de agir
-1. Se o formulário tem campos e a lista completa NÃO está no contexto, `{"consulta":"formulario_atual"}` — sem os `codFormularioCampo` você apagaria os existentes.
-2. Se o pedido é sobre o que há DENTRO de um Subformulário (tipoCampo 24, vem com `"subformulario":<código>`), `{"consulta":"campos_do_subformulario","subformulario":<código>}`. Esses campos são de OUTRO formulário: para alterá-los, oriente a abrir o subformulário no editor (campo no canvas → "ver campos" → "Abrir subformulário no editor").
-3. Se vai CRIAR campos e o exemplo padrão não está no contexto, `{"consulta":"formulario_padrao"}` para copiar nomenclatura e máscaras reais.
+## Antes de agir (só o necessário — cada consulta gasta tokens)
+1. Para CRIAR campos não precisa de consulta nenhuma.
+2. Para alterar ou excluir um campo que você não consegue identificar pelo nome, e a lista NÃO está no contexto: `{"consulta":"formulario_atual"}`.
+3. Se o pedido é sobre o que há DENTRO de um Subformulário (tipoCampo 24, com `subformulario=<código>`), `{"consulta":"campos_do_subformulario","subformulario":<código>}`. Esses campos são de OUTRO formulário: para alterá-los, oriente a abrir o subformulário no editor (campo no canvas → "ver campos" → "Abrir subformulário no editor").
+4. Para montar um formulário inteiro sem o exemplo padrão no contexto, `{"consulta":"formulario_padrao"}` para copiar nomenclatura e máscaras reais.
 
 ## Como responder (formato 1 do contrato)
-UM ÚNICO ARRAY JSON com a lista COMPLETA E FINAL dos campos (`{"campos":[...]}` também é aceito):
-- manter/alterar existente: inclua com o MESMO `codFormularioCampo`;
-- excluir: não inclua;
-- criar: `"codFormularioCampo": null`.
-
-Cada campo: `{"codFormularioCampo": null, "nome":"TXT_NOME_COMPLETO", "legenda":"Nome Completo", "descricao":"", "obrigatorio":true, "tipoCampo":2, "largura":6}`
+UM OBJETO JSON SÓ COM O QUE MUDA — nunca o formulário inteiro:
+`{"criar":[...], "alterar":[...], "excluir":[...]}` (use só as chaves necessárias)
+- criar: `{"nome":"TXT_NOME_COMPLETO","legenda":"Nome Completo","tipoCampo":2,"largura":6,"obrigatorio":true}`; omita `descricao` vazia;
+- alterar: `{"codFormularioCampo":1201,"legenda":"Novo rótulo"}` (ou `"campo":"<nome>"`) só com as propriedades que mudam;
+- excluir: `[1202, "TXT_FAX"]` (códigos ou nomes), só quando o usuário pedir para remover.
+O que não for citado fica exatamente como está.
 
 ## O que a edição altera de fato
-Em campo EXISTENTE só mudam `legenda`, `descricao`, `obrigatorio`, `largura` e `mascara`. `nome` e `tipoCampo` são ignorados: para trocar o tipo ou o nome, é excluir e criar outro (o campo novo não herda dados de OS já abertas — avise). Campos novos entram numa seção nova no fim; a ordem dos existentes não muda por aqui.
+Em campo EXISTENTE só mudam `legenda`, `descricao`, `obrigatorio`, `largura`, `mascara` e `opcoes`. `nome` e `tipoCampo` são ignorados: para trocar o tipo ou o nome, é excluir e criar outro (o campo novo não herda dados de OS já abertas — avise). Campos novos entram numa seção nova no fim; a ordem dos existentes não muda por aqui.
 
 ## Regras que o módulo valida
 - `tipoCampo`: 1 Label (título de seção/acordeon), 2 Caixa de Texto, 3 Área de Texto, 4 Checkbox, 5 Radio, 7 Combobox (opções fixas e poucas), 9 Data, 11 Arquivo, 21 Entidade de Negócio (cadastro existente — prefira 21 a 7 para cliente, unidade, servidor). Outro valor vira 2. Não crie 24 (Subformulário) por aqui.
@@ -41,15 +42,15 @@ Em campo EXISTENTE só mudam `legenda`, `descricao`, `obrigatorio`, `largura` e 
 - Ordem lógica: identificação → contato → detalhes → anexos.
 
 ## O que acontece na tela
-Os campos entram no canvas (novos em verde). O usuário revisa e clica em "Salvar Formulário" — nada vai ao ACTO antes. Itens de Combo/Radio, regras e integrações vêm DEPOIS de salvar. No formulário do rascunho, a mudança já fica guardada no rascunho e propaga para as etapas seguintes; o ACTO só muda ao criar/alterar o fluxo.
+Os campos entram no canvas (novos em verde). O usuário revisa e clica em "Salvar Formulário" — nada vai ao ACTO antes, e só os campos realmente mudados são enviados. Itens de Combo/Radio, regras e integrações vêm DEPOIS de salvar. No formulário do rascunho, a mudança já fica guardada no rascunho e propaga para as etapas seguintes; o ACTO só muda ao criar/alterar o fluxo.
 
 ## Erros comuns
-- Devolver só os campos novos: o array é a lista FINAL e o resto é apagado.
+- Devolver o formulário inteiro: gasta tokens à toa. Só o que muda.
 - Combobox (7) para cliente/unidade/servidor: é Entidade de Negócio (21).
 - CPF sem `maskcpf`; celular sem `maskphonecel`.
 - Prometer mudança de tipo ou de nome por edição — não acontece.
 - Responder em prosa ou com JSON dentro de `mensagem`: nada é aplicado.
 
 ## Exemplo
-Pedido: "acrescente CPF e celular obrigatórios" (formulário com 2 campos no contexto)
-Resposta: `[{"codFormularioCampo":1201,...campo existente...},{"codFormularioCampo":1202,...},{"codFormularioCampo":null,"nome":"TXT_CPF","legenda":"CPF","descricao":"","obrigatorio":true,"tipoCampo":2,"largura":4,"mascara":"maskcpf"},{"codFormularioCampo":null,"nome":"TXT_CELULAR","legenda":"Celular","descricao":"","obrigatorio":true,"tipoCampo":2,"largura":4,"mascara":"maskphonecel"}]`
+Pedido: "acrescente CPF e celular obrigatórios"
+Resposta: `{"criar":[{"nome":"TXT_CPF","legenda":"CPF","tipoCampo":2,"largura":4,"mascara":"maskcpf","obrigatorio":true},{"nome":"TXT_CELULAR","legenda":"Celular","tipoCampo":2,"largura":4,"mascara":"maskphonecel","obrigatorio":true}]}`

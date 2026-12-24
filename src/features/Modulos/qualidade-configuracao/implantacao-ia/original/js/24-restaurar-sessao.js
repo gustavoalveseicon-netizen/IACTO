@@ -2,6 +2,23 @@
 // Restaura a sessão ao recarregar a página.
 // Portado do módulo original do IACTO; os scripts compartilham o mesmo escopo global, na ordem do index.html.
     // ── restaura sessão (mesmo esquema do Acompanhamento) ───────────────────
+    // Sessão entregue pela Ísis do IACTO (32-isis-rota.js): quem já entrou lá não entra de novo.
+    (function receberSessaoDaRota() {
+      try {
+        const rota = JSON.parse(sessionStorage.getItem('iacto.isis.rota') || 'null');
+        const sessao = rota?.sessao;
+        if (!sessao?.token) return;
+        localStorage.setItem(SIGA_TOKEN_KEY, sessao.token);
+        sessionStorage.setItem('acto_tok', sessao.token);
+        sessionStorage.setItem('acto_user', sessao.username || '');
+        sessionStorage.setItem('acto_envKey', sessao.envKey || 'acto');
+        sessionStorage.setItem('acto_clientes', JSON.stringify(sessao.clientes || []));
+        sessionStorage.removeItem('acto_clientIdx');
+        delete rota.sessao;   // o token não fica no pedido
+        sessionStorage.setItem('iacto.isis.rota', JSON.stringify(rota));
+      } catch (_) { /* pedido inválido: segue o login normal */ }
+    })();
+
     (async function restoreSession() {
       const tok = localStorage.getItem(SIGA_TOKEN_KEY) || sessionStorage.getItem('acto_tok');
       if (!tok) return;

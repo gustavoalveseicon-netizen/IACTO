@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buscarEtapas, buscarTotais, entrar, listarServicos, selecionarCliente } from '../src/shared/api/acompanhamentoService.js';
+import { buscarEtapas, buscarTotais, entrar, listarServicos, selecionarCliente } from '../acompanhamentoService.js';
 
 function responder(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });

@@ -7,7 +7,7 @@
      dialogos.css       → janelas (favoritos e avisos das abas laterais)
      paginas-gerais.css → telas sem aba própria (ex.: "Serviço em desenvolvimento")
    Parte de CADA ABA (fica na pasta da própria aba, em  <aba>/tema-escuro/ ):
-     cartões das categorias → features/Modulos/components/tema-escuro/
+     cartões das categorias → shared/styles/
      Solicitações, Qualidade & Configuração, Monitoração & Saúde, Automação & Documentos,
      Organização de Tarefas e as telas dentro deles → veja os @import abaixo.
    Regra de ouro: TODA regra escura começa com  .app[data-tema="escuro"]  — assim o modo claro nunca muda. */
@@ -19,7 +19,7 @@
 @import './paginas-gerais.css';
 @import './novidades.css';
 
-@import '../../../features/Modulos/components/tema-escuro/categoria.css';
+@import '../../../shared/styles/categoria.css';
 @import '../../../features/Modulos/solicitacoes/tema-escuro/escuro.css';
 @import '../../../features/Modulos/qualidade-configuracao/tema-escuro/escuro.css';
 @import '../../../features/Modulos/qualidade-configuracao/auditoria/tema-escuro/escuro.css';

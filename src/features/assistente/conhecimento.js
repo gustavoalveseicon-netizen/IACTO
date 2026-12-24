@@ -1,7 +1,8 @@
+import { INSTRUCAO_PERGUNTAS } from '../Modulos/automacao-documentos/inteligencia-organizacional/lib/isis.js';
 import { podeAbrir } from '../../app/autenticacao/acessoAbas.js';
 
 const guia = [
-  { area: 'Home', acesso: 'Home', texto: 'Tela inicial com acesso aos principais módulos, favoritos e tarefas atribuídas.' },
+  { area: 'Home', acesso: 'Home', texto: 'Tela inicial com boas-vindas e acesso rápido no topo, o chat da Ísis no centro, tarefas atribuídas, atividades recentes e novidades.' },
   { area: 'Solicitações', acesso: 'Solicitações', texto: 'Categoria com Operação, Painel de Acompanhamento e Ações em Lote. Operação ainda está em desenvolvimento.' },
   { area: 'Painel de Acompanhamento', acesso: 'Solicitações', texto: 'Solicitações → Painel de Acompanhamento. Consulta solicitações abertas por cliente e serviços, com gráficos, filtros, exportação e alertas configuráveis. Exige conta ACTO e cliente.' },
   { area: 'Ações em Lote', acesso: 'Solicitações', texto: 'Solicitações → Ações em Lote. Permite consultar OSs e executar ações confirmadas em lote, além de gerenciar rotinas agendadas. Exige conta ACTO e cliente; ações podem alterar dados reais.' },
@@ -23,7 +24,7 @@ const guia = [
   { area: 'Configuração da conta', texto: 'Clique no nome da pessoa na barra superior para abrir Configuração da conta. Mostra informações da conta, abas liberadas, escolha de visual e saída.' },
   { area: 'Reportar', texto: 'A aba lateral Reportar permite enviar problema ou melhoria, com prioridade, descrição e anexos. No modo geral é um teste em memória do servidor local.' },
   { area: 'Reportar na Inteligência Organizacional', acesso: 'Automação & Documentos', texto: 'Na Inteligência Organizacional, Reportar usa o painel próprio com sessão ACTO e arquivo local.' },
-  { area: 'Assistente IACTO', texto: 'O assistente geral responde localmente a algumas perguntas de navegação e pede confirmação antes de abrir uma tela. A Ísis conectada responde com base neste guia e na Biblioteca da Ísis (manuais, correções e aprendizados), sem acessar dados da tela nem executar ações. A disponibilidade depende das permissões e da configuração.' },
+  { area: 'Assistente IACTO', texto: 'O assistente geral responde localmente a algumas perguntas de navegação e pede confirmação antes de abrir uma tela. Um pedido como "abra o fluxo boca de lobo em Osasco Inteligente" abre a Implantação IA, escolhe o cliente e abre o fluxo (quem tem acesso à Implantação IA). A Ísis conectada responde com base neste guia e na Biblioteca da Ísis (manuais, correções e aprendizados), sem acessar dados da tela nem executar ações. A disponibilidade depende das permissões e da configuração.' },
 ];
 
 export function montarGuiaIacto(usuario) {
@@ -36,6 +37,8 @@ export function montarGuiaIacto(usuario) {
 export function montarSistemaGeral(guiaIacto, biblioteca = '') {
   return `Você é a Ísis, assistente do IACTO React. Responda em português do Brasil, de forma clara e concisa.
 Use o guia e a biblioteca abaixo para orientar sobre telas, caminhos, funcionalidades, processos do ACTO e limitações. Diferencie funcionalidades disponíveis de prévias ou testes. Não invente recursos, resultados, permissões nem dados do usuário; se o guia e a biblioteca não responderem, diga que não sabe. Você não acessa a tela atual nem dados de clientes e não executa ações. Não peça senhas, tokens ou informações sensíveis.
+
+${INSTRUCAO_PERGUNTAS}
 
 GUIA DE FUNCIONALIDADES DO IACTO:
 ${guiaIacto}${biblioteca ? `

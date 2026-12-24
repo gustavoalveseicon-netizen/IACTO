@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MARCA, enderecoAutorizacao, lerLinhasSse, lerResposta, limitarCaracteres, limitarHtml, limitarTurnos, montarSistema, ocultarPii, ocultarSegredos, pareceSegredo, primeiroNome, temPii } from '../src/features/Modulos/automacao-documentos/inteligencia-organizacional/lib/isis.js';
+import { MARCA, enderecoAutorizacao, extrairPerguntas, lerLinhasSse, lerResposta, limitarCaracteres, limitarHtml, limitarTurnos, montarSistema, ocultarPii, ocultarSegredos, pareceSegredo, primeiroNome, temPii } from '../lib/isis.js';
 
 test('CPF e e-mail do texto da tela viram a marca; nomes e números comuns ficam', () => {
   assert.equal(temPii('fale com ana@exemplo.gov.br'), true);
@@ -57,6 +57,14 @@ test('a resposta aceita texto simples, JSON {"mensagem"} e cercas de código', (
   assert.equal(lerResposta('{"outro":1}'), '{"outro":1}');
   assert.equal(lerResposta('{quebrado'), '{quebrado');
   assert.equal(lerResposta(null), '');
+});
+
+test('a dúvida da Ísis sai da resposta como perguntas; texto comum fica como está', () => {
+  const { texto, perguntas } = extrairPerguntas('Preciso saber uma coisa.\n```perguntas\n{"perguntas":[{"titulo":"Cliente","pergunta":"Qual?","opcoes":["Santos",{"rotulo":"Manaus"}]}]}\n```');
+  assert.equal(texto, 'Preciso saber uma coisa.');
+  assert.deepEqual(perguntas[0].opcoes.map((o) => o.rotulo), ['Santos', 'Manaus']);
+  assert.equal(extrairPerguntas('{"mensagem":"Antes, uma dúvida.","perguntas":[{"pergunta":"Qual etapa?"}]}').texto, 'Antes, uma dúvida.');
+  assert.deepEqual(extrairPerguntas('Use ```json\n{"a":1}\n``` assim.'), { texto: 'Use ```json\n{"a":1}\n``` assim.', perguntas: [] });
 });
 
 test('o SSE do servidor é lido por linhas completas, mesmo quando um pedaço da rede parte uma linha', () => {

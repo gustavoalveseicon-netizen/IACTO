@@ -6,7 +6,7 @@ import {
   lerNavegacaoDaUrl,
   lerNavegacaoDoHistorico,
   obterNavegacaoInicial,
-} from '../src/app/navigationHistory.js';
+} from '../../navigationHistory.js';
 
 function criarHistorico(state = null, href = 'http://example.test/') {
   return {

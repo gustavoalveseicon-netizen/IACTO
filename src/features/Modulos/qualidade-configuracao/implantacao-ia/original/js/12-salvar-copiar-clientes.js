@@ -169,11 +169,11 @@
 
     let copCrossEnv = false;
 
-    // Destinos: clientes do ambiente atual e dos outros; ambiente sem login vira opção para entrar.
-    function copListarDestinos(preferido = '') {
+    // Grupos de clientes de destino: os deste ambiente e os dos outros (ou a opção de entrar neles).
+    function copGruposDestino() {
       const opcao = (valor, texto) => `<option value="${esc(valor)}">${esc(texto)}</option>`;
       const grupo = (rotulo, opcoes) => `<optgroup label="${esc(rotulo)}">${opcoes}</optgroup>`;
-      let html = opcao('', 'Escolha o cliente de destino…');
+      let html = '';
       const doAtual = paramClientes.map((c, i) => ({ c, i })).filter(x => x.i !== activeClientIdx)
         .map(x => opcao(String(x.i), x.c.chave + ' (cod ' + x.c.valor + ')')).join('');
       if (doAtual) html += grupo('Neste ambiente (' + ((ACTO_ENVS[activeEnvKey] || {}).label || activeEnvKey) + ')', doAtual);
@@ -184,7 +184,12 @@
           ? clientes.map((c, ci) => opcao(ek + ':' + ci, '[' + env.label + '] ' + c.chave + ' (cod ' + c.valor + ')')).join('')
           : opcao('entrar:' + ek, 'Entrar em ' + env.label + ' para ver os clientes…'));
       }
-      $('copCliente').innerHTML = html;
+      return html;
+    }
+
+    // Destinos: clientes do ambiente atual e dos outros; ambiente sem login vira opção para entrar.
+    function copListarDestinos(preferido = '') {
+      $('copCliente').innerHTML = '<option value="">Escolha o cliente de destino…</option>' + copGruposDestino();
       $('copCliente').value = preferido;
     }
 

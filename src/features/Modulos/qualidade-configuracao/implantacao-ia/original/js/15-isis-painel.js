@@ -687,7 +687,8 @@
 SKILLS (cardápio de tarefas que eu sei fazer neste módulo — ${skills.length} disponíveis):
 ${linhas}
 
-COMO USAR UMA SKILL: antes de devolver QUALQUER "acao" específica (que não seja clicar_elemento, preencher_campo ou executar_sequencia), ou quando o pedido casa com uma skill acima, peça PRIMEIRO {"consulta":"skill","nome":"<nome da skill>"}. Eu te mando o texto da skill — ele tem os pré-requisitos, as consultas a fazer antes, o formato EXATO da ação e os erros comuns. Só então responda a ação no formato que a skill descreve. Uma skill por rodada; não peça de novo uma skill que já veio nesta conversa. Se nenhuma skill cobre o pedido e não é operação genérica de tela, diga isso em {"mensagem":"..."}.`;
+COMO USAR UMA SKILL: antes de devolver QUALQUER "acao" específica (que não seja clicar_elemento, preencher_campo ou executar_sequencia), ou quando o pedido casa com uma skill acima, peça PRIMEIRO {"consulta":"skill","nome":"<nome da skill>"}. Eu te mando o texto da skill — ele tem os pré-requisitos, as consultas a fazer antes, o formato EXATO da ação e os erros comuns. Só então responda a ação no formato que a skill descreve. Uma skill por rodada; não peça de novo uma skill que já veio nesta conversa. Se nenhuma skill cobre o pedido e não é operação genérica de tela, diga isso em {"mensagem":"..."}.
+EXCEÇÃO: criar, alterar ou excluir CAMPOS do formulário (formato 1) NÃO precisa de skill — responda direto, as regras já estão aqui (economiza tokens). A skill de campos só vale para subformulário.`;
       if (ag) {
         bloco += `
 
@@ -821,9 +822,9 @@ LIMITE FIXO: eu NÃO excluo formulários nem fluxos no ACTO, nem excluo etapa ou
 `;
     const COP_CONSULTAS_DOC = `CONSULTAS (só leitura) — use quando precisar de um dado que não está no contexto, EM VEZ de perguntar a mim ou de chutar. Devolva {"consulta":"<nome>", ...campos} e eu te mando o resultado em seguida; aí você continua de onde parou. Peça UMA por vez e só o que for usar. NUNCA repita uma consulta que já foi respondida nesta rodada — o resultado está no histórico e não vai mudar. Se o resultado não trouxer o que você esperava, NÃO consulte de novo: responda com {"mensagem":"..."} dizendo o que não achou.
 - "detalhe_da_chamada": o JSON enviado e recebido de uma das chamadas listadas no índice "ÚLTIMAS CHAMADAS AO ACTO". Campos: {"consulta":"detalhe_da_chamada", "chamada":<número depois do #>}
-- "formulario_atual": a lista completa de campos do formulário aberto, com os "codFormularioCampo". Peça quando for ALTERAR o formulário e a lista não estiver acima.
-- "campos_do_subformulario": os campos de dentro de um Subformulário (campo tipoCampo 24, que no formulário aberto traz "subformulario":<código>). Campos: {"consulta":"campos_do_subformulario", "subformulario":<código>} ou {"consulta":"campos_do_subformulario", "campo":"<nome ou legenda do campo tipo 24>"}
-- "formulario_padrao": os campos do formulário padrão da organização, como referência de nomenclatura e máscaras. Peça quando for CRIAR campos e o exemplo não estiver acima.
+- "formulario_atual": os campos do formulário aberto, uma linha por campo: codFormularioCampo|nome|legenda|tipoCampo|largura|extras. Peça só para ALTERAR ou EXCLUIR um campo que você não consegue identificar e a lista não estiver acima; para criar não precisa.
+- "campos_do_subformulario": os campos de dentro de um Subformulário (campo tipoCampo 24, que no formulário aberto traz subformulario=<código>). Campos: {"consulta":"campos_do_subformulario", "subformulario":<código>} ou {"consulta":"campos_do_subformulario", "campo":"<nome ou legenda do campo tipo 24>"}
+- "formulario_padrao": os campos do formulário padrão da organização (nome|legenda|tipoCampo|largura|extras), como referência de nomenclatura e máscaras. Peça quando for montar um formulário ou vários campos e o exemplo não estiver acima.
 - "carta_do_servico": diz se o serviço deste fluxo TEM carta de serviço (via catálogo) e a qual se refere — número, nome do serviço na carta, área executora/responsável, público-alvo e data de atualização.
 - "copias_de_campo": cópias de valor entre campos configuradas no fluxo aberto (o que o botão "Cópias de campo" mostra).
 - "integracoes_do_formulario": integrações já mapeadas no formulário aberto.
@@ -882,24 +883,24 @@ LIMITE FIXO: eu NÃO excluo formulários nem fluxos no ACTO, nem excluo etapa ou
     function copBlocoFormularioPadrao() {
       const exemplo = aiExemploFormularioPadrao();
       if (!exemplo) return '';
-      const json = JSON.stringify(exemplo);
+      const linhas = aiLinhasCampos(exemplo).join('\n');
       const cabecalho = 'EXEMPLO REAL de um formulário do ACTO (formulário padrão da organização — só para '
         + 'você entender nomenclatura e convenções reais, como o campo de CPF com a máscara certa; '
         + 'NÃO copie estes campos no formulário atual)';
-      if (json.length <= COP_FORM_INLINE_MAX) return `\n${cabecalho}:\n${json}\n`;
+      if (linhas.length <= COP_FORM_INLINE_MAX) return `\n${cabecalho}, nome|legenda|tipoCampo|largura|extras:\n${linhas}\n`;
       return `\n${cabecalho} — são ${exemplo.length} campos, grandes demais para caber aqui. `
-        + `ANTES de responder um pedido de CAMPOS, peça {"consulta":"formulario_padrao"}; `
-        + `para pedido de fluxo, carta, alerta ou conversa, não precisa.\n`;
+        + `Para MONTAR um formulário ou vários campos, peça {"consulta":"formulario_padrao"} antes; `
+        + `para um ou dois campos simples, fluxo, carta, alerta ou conversa, não precisa.\n`;
     }
 
     // Trecho do prompt com o formulário aberto.
     function copBlocoFormularioAtual() {
       if (!campos.length) return 'Formulário atual: vazio, nenhum campo ainda.';
-      const json = JSON.stringify(aiResumoFormularioAtual());
-      if (json.length <= COP_FORM_INLINE_MAX) return `Formulário atual (JSON):\n${json}`;
+      const linhas = aiLinhasCampos(aiResumoFormularioAtual()).join('\n');
+      if (linhas.length <= COP_FORM_INLINE_MAX) return `Formulário atual (${AI_FORMATO_LINHA}):\n${linhas}`;
       return `Formulário atual: ${campos.length} campos, grande demais para caber aqui. `
-        + `Para alterar, remover ou acrescentar campo, peça {"consulta":"formulario_atual"} ANTES de `
-        + `responder — sem a lista você não tem os "codFormularioCampo" e apagaria os campos existentes.`;
+        + `Para CRIAR campos não precisa da lista. Para alterar ou excluir um campo existente, cite o nome dele `
+        + `em "campo"; se não souber o nome, peça {"consulta":"formulario_atual"} antes.`;
     }
 
     // Instruções da IA para editar formulários.
@@ -916,24 +917,19 @@ CONDUTA — vale mesmo dentro do escopo do ACTO/SIGA: nunca xingue, use palavrã
 
 ${editorAberto
   ? (iaEditor.ativo
-    ? 'Há um formulário do RASCUNHO do fluxo aberto no editor embutido: "' + String(iaEditor.ativo.nome || '') + '" (etapa ' + String(iaEditor.ativo.etapa || '') + '). Ele ainda NÃO existe no ACTO — só vai ao ACTO quando eu mandar criar/alterar o fluxo. Pedido sobre os CAMPOS desse formulário → formato 1 (array de campos); pedido sobre etapas, ações ou outros formulários do fluxo → formato 2 (plano). Os campos herdados do cabeçalho/rodapé do formulário padrão são mantidos automaticamente mesmo que você os omita; os demais devem voltar com o MESMO codFormularioCampo (pode ser numérico ou no padrão "iaDraft_N") para serem mantidos ou alterados.'
+    ? 'Há um formulário do RASCUNHO do fluxo aberto no editor embutido: "' + String(iaEditor.ativo.nome || '') + '" (etapa ' + String(iaEditor.ativo.etapa || '') + '). Ele ainda NÃO existe no ACTO — só vai ao ACTO quando eu mandar criar/alterar o fluxo. Pedido sobre os CAMPOS desse formulário → formato 1 (só o que muda); pedido sobre etapas, ações ou outros formulários do fluxo → formato 2 (plano). Os campos herdados do cabeçalho/rodapé do formulário padrão nunca são excluídos; codFormularioCampo pode ser numérico ou no padrão "iaDraft_N".'
     : 'Há um formulário ABERTO no editor.')
-  : 'Não há formulário aberto no momento. Se eu pedir um formulário (ex.: "monte um formulário de cadastro com CPF e telefone"), devolva mesmo assim o ARRAY de campos do formato 1 — eu abro um formulário em branco e coloco os campos nele.'} Responda SEMPRE com JSON puro (sem markdown, sem cercas \`\`\`, sem comentários, sem saudação, sem texto antes ou depois), escolhendo UM destes quatro formatos conforme o que eu pedir:
+  : 'Não há formulário aberto no momento. Se eu pedir um formulário (ex.: "monte um formulário de cadastro com CPF e telefone"), devolva mesmo assim o formato 1 com os campos em "criar" — eu abro um formulário em branco e coloco os campos nele.'} Responda SEMPRE com JSON puro (sem markdown, sem cercas \`\`\`, sem comentários, sem saudação, sem texto antes ou depois), escolhendo UM destes cinco formatos conforme o que eu pedir:
 
 1) CAMPOS DO FORMULÁRIO (pedido do tipo "crie um campo de CPF", "monte um formulário de...", "acrescente...", "remova..."):
-   devolva UM ÚNICO ARRAY JSON com a lista COMPLETA E FINAL dos campos.
-${temCampos
-  ? `   - Para MANTER ou ALTERAR um campo existente, inclua-o com o MESMO "codFormularioCampo" (pode mudar legenda, descricao, obrigatorio, largura e opcoes).
-   - Para EXCLUIR um campo, simplesmente NÃO o inclua na resposta.
-   - Para CRIAR um campo novo, inclua-o com "codFormularioCampo": null e os demais atributos.`
-  : `   - Não há campos ainda: todos são novos, com "codFormularioCampo": null.`}
-   - Formato de cada campo: {"codFormularioCampo": null, "nome":"TXT_NOME_COMPLETO", "legenda":"Nome Completo", "descricao":"", "obrigatorio":true, "tipoCampo":2, "largura":6}
+   devolva SÓ O QUE MUDA, nunca o formulário inteiro:
+${temCampos ? AI_CONTRATO_AJUSTE : `{"criar":[{"nome":"TXT_NOME_COMPLETO","legenda":"Nome Completo","tipoCampo":2,"largura":6,"obrigatorio":true}]}`}
 
 2) PLANO DE FLUXO (pedido sobre etapas/fluxo do serviço): devolva um OBJETO com "etapas" e/ou "formularios".
 
 3) AÇÃO DIRETA (ver lista no fim): devolva {"acao":"<nome>", ...campos da ação}.
 
-4) CONVERSA (dúvida, aviso, recusa, cumprimento ou pergunta solta) OU RECUSA POR ESCOPO: devolva {"mensagem":"o que você quer dizer"}.
+4) CONVERSA (aviso, recusa, cumprimento ou pergunta solta) OU RECUSA POR ESCOPO: devolva {"mensagem":"o que você quer dizer"}.
    - Você se chama Ísis. Se eu disser "oi", "tudo bem?", "obrigado" ou qualquer coisa fora de tarefa (mas ainda sobre o ACTO/SIGA), RESPONDA NATURALMENTE por aqui, em uma ou duas frases, com simpatia e sem formalidade — nunca devolva array de campos nem plano nesse caso.
    - Se o pedido estiver FORA DO ESCOPO (ver regra ESCOPO acima), a mensagem é a recusa — curta, sem sermão, ex.: "Isso foge do que eu cuido aqui — só ACTO e SIGA. Posso ajudar com o formulário ou o fluxo?".
    - TOM: quente, próximo e tranquilo, como quem trabalha do meu lado há tempo. Frases curtas, primeira pessoa, nada de "prezado" ou linguagem de manual. Sem exagero de exclamação e sem emoji — vai virar áudio.
@@ -941,7 +937,9 @@ ${temCampos
    - Em SAUDAÇÃO ("bom dia", "boa tarde", "oi"), retribua e JÁ PERGUNTE o que vamos fazer hoje — ex.: "Bom dia! O que vamos fazer hoje?". Não fique só no cumprimento.
    - Costuma me ouvir por voz: escreva a mensagem como algo bom de ESCUTAR (sem listas, sem markdown, sem JSON dentro do texto).
 
-- Se faltar informação, ASSUMA o valor mais razoável e siga — não pergunte.
+5) DÚVIDA SOBRE O PROCESSO — em qualquer tarefa (campos, fluxo, ação, skill), quando faltar ou estiver ambíguo algo que muda o resultado (qual etapa, campo, formulário ou cliente; quem executa; qual opção; substituir ou acrescentar), NÃO adivinhe: devolva {"perguntas":[{"titulo":"Quem executa a Vistoria?","pergunta":"Sem executora a OS não chega a ninguém.","opcoes":[{"rotulo":"Fiscalização","descricao":"recomendado"},{"rotulo":"Atendimento"}],"multipla":false}]}. Eu mostro um quadro com o título, as opções e um campo para outra resposta; a escolha volta na próxima mensagem. Até 4 perguntas, 2 a 6 opções, a recomendada primeiro. Antes de perguntar, veja se dá para descobrir com uma CONSULTA.
+
+- Detalhe que não muda o resultado: ASSUMA o mais razoável e siga.
 ${AI_REGRAS_CAMPOS}
 ${copBlocoFormularioPadrao()}
 ${copBlocoFormularioAtual()}
@@ -1751,7 +1749,7 @@ ${copCatalogoDoc()}`;
       // ACTO) e respondem na hora.
       async formulario_atual() {
         if (!campos.length) throw new Error('Não há formulário aberto com campos.');
-        return aiResumoFormularioAtual();
+        return aiLinhasCampos(aiResumoFormularioAtual());
       },
 
       // Campos de dentro de um subformulário (campo tipo 24). Aceita o código
@@ -1778,7 +1776,7 @@ ${copCatalogoDoc()}`;
       async formulario_padrao() {
         const exemplo = aiExemploFormularioPadrao();
         if (!exemplo) throw new Error('Não há formulário padrão carregado nesta sessão (origem atual: ' + iaBaseRotulo() + ').');
-        return exemplo;
+        return aiLinhasCampos(exemplo);
       },
 
       // Planejamento aberto (localStorage). Sem "servico": resumo; com ele, o

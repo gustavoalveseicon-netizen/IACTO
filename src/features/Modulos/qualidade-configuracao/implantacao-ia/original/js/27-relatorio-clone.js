@@ -3,7 +3,7 @@
 // e como resolver, mais a comparação do JSON da origem com o do destino.
 
     // chaves que mudam naturalmente de um cliente/ambiente para outro (IDs, datas, usuários)
-    const RC_IGNORAR = /^(id|guid|ok|checked|selecionadoDesc|campoNovoIA|_children|subformTipo|nomeFormulario|codIntegracao|seqEtapa|seqFluxo|data\w*(Cadastro|Criacao|Atualizacao|Alteracao|Inclusao)|usuario\w*|cod(FormularioCampo|Formulario|Etapa|Fluxo|Catalogo|ConfigAlerta|Grupo|Fonte|DomProcesso|EntidadeNegocio|EntNeg|Cliente|Sla|SLA|Mapeamento|Condicao|Anexo|Estrutura|Servico|Usuario)\w*)$/;
+    const RC_IGNORAR = /^(id|guid|ok|seq|selected|checked|selecionadoDesc|campoNovoIA|_children|subformTipo|nomeFormulario|codIntegracao|seqEtapa|seqFluxo|data\w*(Cadastro|Criacao|Atualizacao|Alteracao|Inclusao)|usuario\w*|cod(FormularioCampo|Formulario|Etapa|Fluxo|Catalogo|ConfigAlerta|Grupo|Fonte|DomProcesso|EntidadeNegocio|EntNeg|Cliente|Sla|SLA|Mapeamento|Condicao|Anexo|Estrutura|Servico|Usuario)\w*)$/;
 
     const rcNk = s => String(s ?? '').trim().toUpperCase();
     const rcVazio = v => v === undefined || v === null || v === '' || (typeof v === 'object' && !Object.keys(v).length);
@@ -249,11 +249,12 @@
       const etapasD = Object.fromEntries((await etapasDoFluxo(codFluxo)).map(e => [e.codEtapa, e.nome]));
       const lista = await cnListar(codFluxo);
       const condicoes = {};
-      for (const [grupo, rotulo, eh] of [['alertas', 'Alertas', cnEhAlerta], ['eventos', 'Eventos', cnEhEvento]]) {
+      for (const [grupo, rotulo, eh] of [['alertas', 'Alertas', cnEhAlerta], ['eventos', 'Eventos', cnTipoEvento]]) {
         const livres = lista.filter(eh);
         for (const item of coleta[grupo]) {
           const etapa = rcNk(etapasO[item.codEtapa]);
-          const i = livres.findIndex(a => rcNk(a.nome) === rcNk(item.nome) && (!a.codEtapa || rcNk(etapasD[a.codEtapa]) === etapa));
+          const i = livres.findIndex(a => rcNk(a.nome) === rcNk(item.nome) && (item.doFluxo ? cnDoFluxo(a)
+            : !cnDoFluxo(a) && (!a.codEtapa || rcNk(etapasD[a.codEtapa]) === etapa)));
           if (i < 0) {
             if (!rcJaRelatado(rel, rotulo, item.nome)) rcFalha(rel, rotulo, item.nome, 'não está no fluxo novo');
             continue;

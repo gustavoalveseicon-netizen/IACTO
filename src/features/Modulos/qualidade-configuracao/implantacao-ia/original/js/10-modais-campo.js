@@ -867,6 +867,31 @@
     // Fecha a janela de salvar formulário.
     function fecharSalvarModal() { $('salvarFormModal').classList.remove('on'); }
 
+    // Payload do Formulario/Atualizar no formato do editor nativo do ACTO (formatarCampos do app.js):
+    //   { formulario: <PesquisarFormularioCodigo.data>, campos: [<campos>] }
+    // com codFormulario em cada campo e propriedade como string JSON (ou null).
+    function montarPayloadFormulario(formulario, lista) {
+      const codFormulario = formulario.codFormulario;
+      return {
+        formulario,
+        campos: lista.map(c => {
+          const copy = { ...c };
+          delete copy._children;
+          delete copy.campoNovoIA;   // marca de UI (destaque verde), não é campo do ACTO
+          if (codFormulario) copy.codFormulario = codFormulario;
+          let prop = copy.propriedade;
+          if (prop && typeof prop === 'object') prop = JSON.stringify(prop);
+          if (prop === '{}' || prop === '[]' || !prop) prop = null;
+          copy.propriedade = prop;
+          // o ACTO grava o estilo da legenda em "style" (string JSON) —
+          // mesmo comportamento do formatarCampos
+          if (copy.estilo && typeof copy.estilo === 'object') copy.style = JSON.stringify(copy.estilo);
+          if (copy.estiloConteudo && typeof copy.estiloConteudo === 'object') copy.estiloConteudo = JSON.stringify(copy.estiloConteudo);
+          return copy;
+        })
+      };
+    }
+
     // Salva o formulário atual ou como novo.
     async function confirmarSalvarForm(comoNovo = false) {
       if (!formRaw) return;
@@ -885,28 +910,8 @@
       formRaw.nome = nome;
       fecharSalvarModal();
 
-      // Payload no formato do editor nativo do ACTO (formatarCampos do app.js):
-      //   { formulario: <PesquisarFormularioCodigo.data>, campos: [<campos>] }
-      // com codFormulario em cada campo e propriedade como string JSON (ou null).
       const codFormulario = formRaw.codFormulario;
-      const payload = {
-        formulario: formRaw,
-        campos: campos.map(c => {
-          const copy = { ...c };
-          delete copy._children;
-          delete copy.campoNovoIA;   // marca de UI (destaque verde), não é campo do ACTO
-          if (codFormulario) copy.codFormulario = codFormulario;
-          let prop = copy.propriedade;
-          if (prop && typeof prop === 'object') prop = JSON.stringify(prop);
-          if (prop === '{}' || prop === '[]' || !prop) prop = null;
-          copy.propriedade = prop;
-          // o ACTO grava o estilo da legenda em "style" (string JSON) —
-          // mesmo comportamento do formatarCampos
-          if (copy.estilo && typeof copy.estilo === 'object') copy.style = JSON.stringify(copy.estilo);
-          if (copy.estiloConteudo && typeof copy.estiloConteudo === 'object') copy.estiloConteudo = JSON.stringify(copy.estiloConteudo);
-          return copy;
-        })
-      };
+      const payload = montarPayloadFormulario(formRaw, campos);
 
       showOv('Salvando formulário...');
       try {

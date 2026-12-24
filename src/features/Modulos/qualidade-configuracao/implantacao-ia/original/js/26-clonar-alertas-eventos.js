@@ -12,6 +12,12 @@
     const cnTroca = (v, mapa) => (mapa[v] === undefined ? v : typeof v === 'string' ? String(mapa[v]) : mapa[v]);
     const cnEhEvento = a => Number(a.qtdEventoEtapa) > 0 || Number(a.qtdEventoFluxo) > 0;
     const cnEhAlerta = a => Number(a.qtdAlertaEtapa) > 0 || Number(a.qtdAlertaFluxo) > 0;
+    // o que aparece na lista de alertas do ACTO é alerta, mesmo numa etapa que também tem eventos
+    const cnTipoEvento = a => cnEhEvento(a) && !cnEhAlerta(a);
+    // alerta do fluxo (não de etapa): a tela da etapa não o mostra e o ACTO o grava sem codEtapa
+    const cnDoFluxo = a => Number(a.qtdAlertaFluxo) > 0 && !(Number(a.qtdAlertaEtapa) > 0);
+    // nomes iguais sem diferenciar acento e espaço
+    const cnIgual = s => cnNk(s).normalize('NFD').replace(/[\u0300-\u036f\s]/g, '');
 
     // Lê um JSON do ACTO.
     async function cnJson(caminho, opcoes) {
@@ -35,12 +41,16 @@
       for (const e of etapas) {
         if (!(e.codFormulario > 0) || vistos.has(e.codFormulario)) continue;
         vistos.add(e.codFormulario);
+        const onde = { etapa: e.nome, codEtapa: e.codEtapa };
         for (const c of await ler(e.codFormulario)) {
           if (!c.codFormularioCampo) continue;
-          campos.push({ etapa: e.nome, nome: c.nome || '', id: c.codFormularioCampo });
+          campos.push({ ...onde, codFormulario: e.codFormulario, nome: c.nome || '', id: c.codFormularioCampo, tipo: Number(c.codCampo) || 0 });
           if (!(c.codFormularioSub > 0)) continue;
           for (const s of await ler(c.codFormularioSub)) {
-            if (s.codFormularioCampo) campos.push({ etapa: e.nome, nome: (c.nome || '') + '/' + (s.nome || ''), id: s.codFormularioCampo });
+            if (s.codFormularioCampo) {
+              campos.push({ ...onde, codFormulario: c.codFormularioSub, nome: (c.nome || '') + '/' + (s.nome || ''),
+                id: s.codFormularioCampo, tipo: Number(s.codCampo) || 0 });
+            }
           }
         }
       }
@@ -59,22 +69,24 @@
       const coleta = { codFluxo, alertas: [], eventos: [], falhas: [], etapas: [], campos: [], servicos: [], camposAnexo: [], nomesServicos: {} };
       let lista;
       try {
-        lista = (await cnListar(codFluxo)).filter(a => (opcoes.alertas && cnEhAlerta(a)) || (opcoes.eventos && cnEhEvento(a)));
+        lista = (await cnListar(codFluxo)).filter(a => (opcoes.alertas && cnEhAlerta(a)) || (opcoes.eventos && cnTipoEvento(a)));
         if (!lista.length) return coleta;
         Object.assign(coleta, await cnCampos(codFluxo));
         coleta.servicos = (await cnJson('/api/Fluxo/Pesquisar?codFluxo=' + codFluxo)).data?.servicos || [];
       } catch (e) { coleta.falhas.push('alertas/eventos do fluxo (' + e.message + ')'); return coleta; }
       try { coleta.camposAnexo = await jsonArr(ACTO + '/api/ConfiguracaoAlerta/ObterCamposAnexoAlerta?codFluxo=' + codFluxo); }
       catch (e) { coleta.falhas.push('campos anexados aos alertas (' + e.message + ')'); }
+      try { coleta.tags = await cnTagsDoFluxo(codFluxo); } catch (_) { /* sem a lista: valem os formulários */ }
 
       for (const a of lista) {
-        const evento = cnEhEvento(a);
+        const evento = cnTipoEvento(a);
         try {
           const dados = (await cnJson('/api/ConfiguracaoAlerta/Pesquisar?codConfigAlerta=' + a.codConfigAlerta)).data || {};
+          const doFluxo = !evento && cnDoFluxo(a);
           const item = { nome: dados.nome || a.nome || '?', codConfigAlerta: a.codConfigAlerta, dados, condicoes: [], valores: [], slas: {},
-            codEtapa: Number(a.codEtapa || dados.codEtapa) || coleta.etapas[0]?.codEtapa };
+            doFluxo, codEtapa: doFluxo ? 0 : Number(a.codEtapa || dados.codEtapa) || coleta.etapas[0]?.codEtapa };
           for (const d of dados.detalhesEnvio || []) {
-            if (Number(d.codSla) > 0) {
+            if (Number(d.codSla) > 0 && item.codEtapa) {
               item.slas[d.codSla] = (await cnSlas(item.codEtapa, codFluxo)).find(s => String(s.codSLA) === String(d.codSla))?.nome || '';
             }
             if (evento && Number(d.preencherValores) > 0) {
@@ -89,13 +101,22 @@
       }
 
       const itens = [...coleta.alertas, ...coleta.eventos];
-      for (const codEtapa of new Set(itens.map(i => i.codEtapa))) {
+      for (const codEtapa of new Set(itens.map(i => i.codEtapa).filter(Boolean))) {
         try {
           const condicoes = await jsonArr(ACTO + '/api/ConfiguracaoAlerta/ObterCondicoesAlerta?codEtapa=' + codEtapa);
           for (const i of itens.filter(x => x.codEtapa === codEtapa)) {
             i.condicoes = condicoes.filter(c => c.codConfigAlerta === i.codConfigAlerta);
           }
         } catch (_) { itens.filter(x => x.codEtapa === codEtapa).forEach(i => { i.semCondicoes = true; }); }
+      }
+      // condição de lista sem descrição: guarda a da origem para achar a opção no destino
+      const tipoDe = Object.fromEntries(coleta.campos.map(c => [c.id, c.tipo]));
+      for (const c of itens.flatMap(i => i.condicoes)) {
+        if (c.valorDescricao || ![5, 7].includes(tipoDe[c.codFormularioCampo])) continue;
+        try {
+          const opcao = (await cnOpcoes(c.codFormularioCampo)).find(o => String(o.valor ?? o.id) === String(c.valor));
+          if (opcao) c.valorDescricao = opcao.descricao ?? opcao.nome;
+        } catch (_) { /* sem opções: o destino usa o valor gravado */ }
       }
       // evento em outro serviço: guarda o nome para achá-lo no outro cliente
       if (coleta.eventos.some(i => (i.dados.detalhesEnvio || []).some(d => d.codCatalogoDestino))) {
@@ -105,26 +126,49 @@
       return coleta;
     }
 
+    // Campos pela lista de tags do fluxo (a mesma da pesquisa de campos do ACTO): traz os que
+    // a leitura dos formulários não alcança.
+    function cnCamposDasTags(tags, etapas) {
+      return (tags || []).flatMap(t => {
+        const id = Number(cnIdTag(t.descricao)) || 0;
+        if (!id || !t.campo) return [];
+        const e = etapas.find(x => cnIgual(x.nome) === cnIgual(t.origem));
+        return [{ etapa: e?.nome || t.origem || '', codEtapa: e?.codEtapa || 0, codFormulario: e?.codFormulario || 0,
+          nome: t.campo, id, tipo: /\((COMBOBOX|RADIO\w*)\)/.test(t.descricao) ? 5 : 0 }];
+      });
+    }
+
     // Mapas origem → destino, por nome de etapa e de campo.
     function cnMapas(coleta, destino, novoCodFluxo, ctx) {
       const etapa = {}, form = {}, campo = {}, semPar = {};
-      const etapaNova = new Map(destino.etapas.map(e => [cnNk(e.nome), e]));
+      const etapaNova = new Map(destino.etapas.map(e => [cnIgual(e.nome), e]));
       for (const e of coleta.etapas) {
-        const nova = etapaNova.get(cnNk(e.nome));
+        const nova = etapaNova.get(cnIgual(e.nome));
         if (!nova) continue;
         etapa[e.codEtapa] = nova.codEtapa;
         if (e.codFormulario > 0 && nova.codFormulario > 0) form[e.codFormulario] = nova.codFormulario;
       }
-      const porChave = new Map(), porNome = new Map();
-      for (const c of destino.campos) {
-        porChave.set(cnNk(c.etapa) + '|' + cnNk(c.nome), c.id);
-        porNome.set(cnNk(c.nome), [...(porNome.get(cnNk(c.nome)) || []), c.id]);
-      }
-      for (const c of coleta.campos) {
-        const mesmoNome = porNome.get(cnNk(c.nome)) || [];
-        const novo = porChave.get(cnNk(c.etapa) + '|' + cnNk(c.nome)) || (mesmoNome.length === 1 ? mesmoNome[0] : undefined);
+      const chave = c => cnIgual(c.etapa) + '|' + cnIgual(c.nome);
+      const porTag = cnCamposDasTags(ctx.tags, destino.etapas);
+      const lidos = new Set(destino.campos.map(c => c.id));
+      const doDestino = [...destino.campos, ...porTag.filter(c => !lidos.has(c.id))];
+      // os formulários entram por último e têm prioridade sobre a lista de tags
+      const porChave = new Map([...porTag, ...destino.campos].map(c => [chave(c), c.id]));
+      const porNome = new Map();
+      for (const c of doDestino) porNome.set(cnIgual(c.nome), (porNome.get(cnIgual(c.nome)) || new Set()).add(c.id));
+
+      const tagsOrigem = cnCamposDasTags(coleta.tags, coleta.etapas);
+      const tagDe = new Map(tagsOrigem.map(c => [c.id, c]));
+      const naOrigem = new Set(coleta.campos.map(c => c.id));
+      const origem = [...coleta.campos, ...tagsOrigem.filter(c => !naOrigem.has(c.id))];
+      for (const c of origem) {
+        const t = tagDe.get(c.id);
+        const mesmoNome = [...(porNome.get(cnIgual(c.nome)) || [])];
+        const novo = porChave.get(chave(c)) || (t && porChave.get(chave(t)))
+          || (mesmoNome.length === 1 ? mesmoNome[0] : undefined);
         if (novo) campo[c.id] = novo;
-        else semPar[c.id] = c.etapa + '.' + c.nome;
+        // campo só da lista de tags e sem par: a ligação pelo texto ainda tenta resolver
+        else if (naOrigem.has(c.id)) semPar[c.id] = c.etapa + '.' + c.nome;
       }
       const escolhidos = ctx.servicos || [];
       const catalogo = {};
@@ -132,20 +176,22 @@
         const novo = escolhidos.find(x => cnNk(x.nome) === cnNk(s.nome)) || escolhidos[0];
         if (novo?.codCatalogo) catalogo[s.codCatalogo] = novo.codCatalogo;
       }
-      return { etapa, form, campo, semPar, catalogo, fluxo: { [coleta.codFluxo]: Number(novoCodFluxo) } };
+      return { etapa, form, campo, semPar, origem, catalogo, fluxo: { [coleta.codFluxo]: Number(novoCodFluxo) },
+        info: Object.fromEntries(doDestino.map(c => [c.id, c])) };
     }
 
     // Troca os IDs em qualquer nível do registro (chaves de código, tags "ID123" e JSON em texto).
-    function cnRemapear(valor, mapa, chave = '') {
+    // manter: atualização de item existente, que conserva os próprios códigos.
+    function cnRemapear(valor, mapa, chave = '', manter = false) {
       if (CN_BINARIOS.test(chave)) return valor;
-      if (Array.isArray(valor)) return valor.map(v => cnRemapear(v, mapa, chave));
+      if (Array.isArray(valor)) return valor.map(v => cnRemapear(v, mapa, chave, manter));
       if (valor && typeof valor === 'object') {
         const saida = {};
-        for (const [k, v] of Object.entries(valor)) if (!CN_DESCARTAR.has(k)) saida[k] = cnRemapear(v, mapa, k);
+        for (const [k, v] of Object.entries(valor)) if (manter || !CN_DESCARTAR.has(k)) saida[k] = cnRemapear(v, mapa, k, manter);
         return saida;
       }
       if (valor === null || valor === undefined || valor === '') return valor;
-      if (chave === 'codConfigAlertaDetalhe') return 0;
+      if (chave === 'codConfigAlertaDetalhe') return manter ? valor : 0;
       if (/^codFormularioCampo/i.test(chave)) return cnTroca(valor, mapa.campo);
       if (chave === 'codEtapa') return cnTroca(valor, mapa.etapa);
       if (chave === 'codFormulario' || chave === 'codFormularioSub') return cnTroca(valor, mapa.form);
@@ -153,17 +199,18 @@
       if (chave === 'codCatalogo') return cnTroca(valor, mapa.catalogo);
       if (typeof valor !== 'string') return valor;
       if (/^\s*[[{]/.test(valor)) {
-        try { return JSON.stringify(cnRemapear(JSON.parse(valor), mapa, chave)); } catch (_) { /* texto comum */ }
+        try { return JSON.stringify(cnRemapear(JSON.parse(valor), mapa, chave, manter)); } catch (_) { /* texto comum */ }
       }
       return iaRemapIdsTexto(valor, mapa.campo);
     }
 
+    const cnTexto = registro => JSON.stringify(registro, (k, v) => (CN_BINARIOS.test(k) ? undefined : v));
+    const cnCita = (texto, id) => new RegExp('(ID|-|codFormularioCampo\\w*\\\\?":\\\\?"?)' + id + '(?![0-9])').test(texto);
+
     // Campos da origem citados no registro e sem correspondente no destino.
     function cnCitadosSemPar(registro, mapa) {
-      const texto = JSON.stringify(registro, (k, v) => (CN_BINARIOS.test(k) ? undefined : v));
-      return Object.entries(mapa.semPar)
-        .filter(([id]) => new RegExp('(ID|-|codFormularioCampo\\w*\\\\?":\\\\?"?)' + id + '(?![0-9])').test(texto))
-        .map(([, nome]) => nome);
+      const texto = cnTexto(registro);
+      return Object.entries(mapa.semPar).filter(([id]) => cnCita(texto, id)).map(([, nome]) => nome);
     }
 
     // Detalhes de envio no formato que as telas do ACTO gravam.
@@ -230,8 +277,8 @@
 
     // Monta o registro novo (InserirAlerta / InserirEvento) já com os IDs do destino.
     async function cnMontar(item, tipo, coleta, mapa, novoCodFluxo, ctx) {
-      const codEtapa = mapa.etapa[item.codEtapa];
-      if (!codEtapa) throw new Error('a etapa de origem não existe no fluxo novo');
+      const codEtapa = item.doFluxo ? 0 : mapa.etapa[item.codEtapa];
+      if (!codEtapa && !item.doFluxo) throw new Error('a etapa de origem não existe no fluxo novo');
       const d = item.dados;
       const original = tipo === 'alerta'
         ? { detalhesEnvio: cnDetalhes(item, coleta), emailDestinatarios: d.emailDestinatarios || [],
@@ -240,6 +287,15 @@
       const faltam = cnCitadosSemPar(original, mapa);
       if (faltam.length) throw new Error('campo(s) sem correspondente no fluxo novo: ' + [...new Set(faltam)].join(', '));
       const corpo = cnRemapear(original, mapa);
+      // garante que as tags do texto fiquem ligadas aos campos do fluxo novo
+      item.tagsSemCampo = [];
+      if (ctx.tags?.length) {
+        corpo.detalhesEnvio = corpo.detalhesEnvio.map(ch => {
+          const ligado = cnLigarTags(ch, ctx.tags);
+          item.tagsSemCampo.push(...ligado.semCampo);
+          return ligado.canal;
+        });
+      }
 
       // SLA é cadastro da etapa: casa pelo nome
       for (const ch of corpo.detalhesEnvio) {
@@ -252,7 +308,8 @@
 
       if (tipo === 'alerta') {
         if (!corpo.alertaCriterio.length) delete corpo.alertaCriterio;
-        return { codEtapa: String(codEtapa), codFluxo: String(novoCodFluxo), nome: item.nome, detalhesForm: [], ...corpo, anexo: cnAnexo(d, mapa) };
+        return { ...(codEtapa ? { codEtapa: String(codEtapa) } : {}), codFluxo: String(novoCodFluxo), nome: item.nome,
+          detalhesForm: [], ...corpo, anexo: cnAnexo(d, mapa) };
       }
 
       const detalhe = corpo.detalhesEnvio[0] || {};
@@ -271,11 +328,87 @@
         detalhesEnvio: corpo.detalhesEnvio, detalhesForm, alertaCriterio: corpo.alertaCriterio, ativo: 1 };
     }
 
-    // Condição de um alerta/evento com os IDs do destino.
-    function cnCondicao(c, mapa) {
+    // Opções de um campo de lista (a condição grava o "valor" da opção).
+    async function cnOpcoes(codFormularioCampo) {
+      const d = (await cnJson('/api/Formulario/ObterValorComponete?codFormularioCampo=' + codFormularioCampo)).data || {};
+      return Array.isArray(d.dominios) ? d.dominios : [];
+    }
+
+    // ── Tags {ETAPA/CAMPO:(TIPO)(IDn)} do texto. O ACTO só liga o campo quando a tag do fluxo
+    //    aparece no texto E está em tagsFormCampo; sem isso fica só a escrita, sem o ID. ──
+    const CN_SEQ_TAG = { 1: 'alertaEmail', 2: 'alertaApp', 3: 'alertaAplicacao' };
+    const cnLimpaTag = t => String(t || '').replace(/<[^>]*>|&nbsp;|&gt;/g, '').replace(/\u00a0/g, ' ');
+    const cnNormTag = t => cnNk(cnLimpaTag(t).replace(/\s+/g, ''));
+    const cnTags = texto => [...new Set(String(texto || '').match(/\{[^{}]+\}/g) || [])]
+      .filter(t => /\/.*\}$/.test(cnLimpaTag(t)) && !cnLimpaTag(t).includes(';'));
+    // "ETAPA/CAMPO", sem tipo e ID.
+    const cnChaveTag = t => cnNormTag(t).replace(/[{}:]/g, '').replace(/\((ID)?[\d-]+\)|\([A-Z_]+\)/g, '')
+      .split('/').filter(Boolean).join('/');
+    const cnIdTag = t => (cnLimpaTag(t).match(/\((?:ID)?(\d+)/i) || [])[1];
+    const cnTagsDoFluxo = async codFluxo => (await jsonArr(ACTO + '/api/Formulario/listarFormularioTag?codFluxo=' + codFluxo))
+      .filter(t => t && t.descricao);
+
+    // Tag do fluxo de destino para o texto: igual, mesma etapa/campo ou campo de nome único.
+    function cnAcharTag(texto, tags) {
+      const exata = tags.find(t => cnNormTag(t.descricao) === cnNormTag(texto));
+      if (exata) return exata;
+      const chave = cnChaveTag(texto);
+      let achadas = tags.filter(t => cnChaveTag(t.descricao) === chave);
+      if (!achadas.length) {
+        const campo = chave.split('/').pop();
+        achadas = tags.filter(t => cnChaveTag(t.descricao).split('/').pop() === campo);
+      }
+      return achadas.length === 1 ? achadas[0] : null;
+    }
+
+    // Tags do canal que não estão ligadas: sem ID, com ID errado ou fora de tagsFormCampo.
+    // No assunto o ACTO não preenche tagsFormCampo; vale o texto com o ID certo.
+    function cnTagsSoltas(canal, tags) {
+      const ligadas = canal.tagsFormCampo || [];
+      return ['assunto', 'corpo'].flatMap(onde => cnTags(canal[onde]).map(texto => {
+        const alvo = cnAcharTag(texto, tags);
+        const certa = alvo && cnNormTag(alvo.descricao) === cnNormTag(texto) && (onde === 'assunto' || ligadas.some(l =>
+          cnNormTag(l.descricao) === cnNormTag(alvo.descricao) && Number(l.codFormularioCampo || 0) === Number(alvo.codFormularioCampo || 0)));
+        return certa ? null : { onde, texto, alvo };
+      }).filter(Boolean));
+    }
+
+    // Liga o canal ao fluxo de destino: troca o texto pela tag certa e refaz tagsFormCampo.
+    function cnLigarTags(canal, tags) {
+      const saida = { ...canal };
+      const semCampo = [];
+      if (!tags.length) return { canal: saida, semCampo };
+      for (const { texto, alvo } of cnTagsSoltas(canal, tags)) {
+        if (!alvo) { semCampo.push(cnLimpaTag(texto)); continue; }
+        for (const k of ['assunto', 'corpo', 'valorTagForm']) {
+          if (typeof saida[k] === 'string') saida[k] = saida[k].split(texto).join(alvo.descricao);
+        }
+      }
+      const usadas = [...new Set([...cnTags(saida.corpo), ...cnTags(saida.assunto)])];
+      if (usadas.length) {
+        saida.tagsFormCampo = usadas.map(t => tags.find(x => cnNormTag(x.descricao) === cnNormTag(t))).filter(Boolean)
+          .map(t => ({ ...t, seq: CN_SEQ_TAG[canal.tipoEnvio] || t.seq, selected: 0, checked: true }));
+      }
+      return { canal: saida, semCampo };
+    }
+
+    // Condição ("Gerenciar condições") ligada ao campo, à etapa, ao formulário e à opção do fluxo novo.
+    async function cnCondicao(c, mapa, ctx = {}) {
       if (mapa.semPar[c.codFormularioCampo]) throw new Error('a condição usa o campo "' + mapa.semPar[c.codFormularioCampo] + '", que não existe no fluxo novo');
-      return cnRemapear({ codEtapa: c.codEtapa, codFormulario: c.codFormulario, codFormularioCampo: c.codFormularioCampo,
-        valor: c.valor, nomeCampo: c.nomeCampo, condicao: c.condicao, valorDescricao: c.valorDescricao }, mapa);
+      const campo = mapa.campo[c.codFormularioCampo];
+      if (!campo) throw new Error('a condição usa o campo "' + (c.nomeCampo || c.codFormularioCampo) + '", que não está nos formulários do fluxo novo');
+      const info = mapa.info[campo];
+      let valor = c.valor;
+      if ([5, 7].includes(info.tipo) && String(valor) !== '-1' && c.valorDescricao) {
+        const opcoes = await cnOpcoes(campo);
+        const opcao = opcoes.find(o => cnNk(o.descricao ?? o.nome) === cnNk(c.valorDescricao));
+        if (opcao) valor = String(opcao.valor ?? opcao.id);
+        else if (opcoes.length || ctx.outroCliente) {
+          throw new Error('a condição usa a opção "' + c.valorDescricao + '", que não existe no campo "' + info.nome + '" do fluxo novo');
+        }
+      }
+      return { codEtapa: mapa.etapa[c.codEtapa] ?? info.codEtapa, codFormulario: mapa.form[c.codFormulario] ?? info.codFormulario,
+        codFormularioCampo: campo, valor, nomeCampo: c.nomeCampo, condicao: c.condicao, valorDescricao: c.valorDescricao };
     }
 
     // Código do registro recém-criado (a resposta do ACTO nem sempre traz).
@@ -306,6 +439,9 @@
       };
       if (!res.alertas.total && !res.eventos.total) return res;
       const lerMapa = async () => cnMapas(coleta, await cnCampos(novoCodFluxo), novoCodFluxo, ctx);
+      let tags = [];
+      try { tags = await cnTagsDoFluxo(novoCodFluxo); } catch (_) { /* sem a lista: vale a troca de IDs */ }
+      ctx = { ...ctx, tags };
       let mapa = await pgItem('Alertas e eventos — ler o fluxo novo', lerMapa, { peso: 0 });
       const conhecidos = await pgItem('Alertas e eventos — ler os existentes',
         async () => new Set((await cnListar(novoCodFluxo)).map(a => a.codConfigAlerta)), { peso: 0 });
@@ -321,7 +457,8 @@
                 await cnRemoverSobras(novoCodFluxo, conhecidos, item.nome);
               }
               if (item.semCondicoes) throw new Error('as condições não puderam ser lidas na origem; sem elas o ' + tipo + ' dispararia sempre');
-              const condicoes = item.condicoes.map(c => cnCondicao(c, mapa));
+              const condicoes = [];
+              for (const c of item.condicoes) condicoes.push(await cnCondicao(c, mapa, ctx));
               const registro = await cnMontar(item, tipo, coleta, mapa, novoCodFluxo, ctx);
               const resposta = await cnPost('/api/ConfiguracaoAlerta/' + (tipo === 'alerta' ? 'InserirAlerta' : 'InserirEvento'), registro);
               const novo = await cnNovoCodigo(novoCodFluxo, conhecidos, resposta, item.nome);
@@ -339,6 +476,9 @@
               }
             }, { peso: 3 });
             res[grupo].ok++;
+            if (item.tagsSemCampo?.length) {
+              res[grupo].falhas.push(item.nome + ': criado, mas estas tags não têm campo no fluxo novo: ' + item.tagsSemCampo.join(', '));
+            }
           } catch (e) {
             if (e.pgParada) throw e;
             res[grupo].falhas.push(item.nome + ': ' + e.message);

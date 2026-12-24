@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { deslocarMes, diaLocal, rotuloDia, tempoRelativo, tituloDiaLongo, tituloMes } from '../src/features/organizacao-tarefas/components/quadro/tempo.js';
+import { deslocarMes, diaLocal, rotuloDia, tempoRelativo, tituloDiaLongo, tituloMes } from '../components/quadro/tempo.js';
 
 const agora = new Date(2026, 11, 16, 14, 30, 0);
 const antes = (ms) => new Date(agora.getTime() - ms).toISOString();

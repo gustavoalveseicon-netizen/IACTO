@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { calcularTotais, contarLinhas, limparCache, limparCacheVinculos, listarEstruturas } from '../src/features/Modulos/automacao-documentos/inteligencia-organizacional/services/estruturasService.js';
-import { montarIndice } from '../src/features/Modulos/automacao-documentos/inteligencia-organizacional/services/vinculosService.js';
-import { normalizarEstrutura, filtrar, ordenar, paginar, janelaPaginas } from '../src/features/Modulos/automacao-documentos/inteligencia-organizacional/lib/estruturas.js';
-import { descreverIndicadores, textoAvisoParcial } from '../src/features/Modulos/automacao-documentos/inteligencia-organizacional/estruturas/indicadores.js';
-import { montarCaminhos, pesquisar, estruturasDoIntegrante, resumirRegistros, termoValido } from '../src/features/Modulos/automacao-documentos/inteligencia-organizacional/lib/vinculos.js';
+import { calcularTotais, contarLinhas, limparCache, limparCacheVinculos, listarEstruturas } from '../services/estruturasService.js';
+import { montarIndice } from '../services/vinculosService.js';
+import { normalizarEstrutura, filtrar, ordenar, paginar, janelaPaginas } from '../lib/estruturas.js';
+import { descreverIndicadores, textoAvisoParcial } from '../estruturas/indicadores.js';
+import { montarCaminhos, pesquisar, estruturasDoIntegrante, resumirRegistros, termoValido } from '../lib/vinculos.js';
 
 const sessao = { ambiente: 'acto', token: 't' };
 const cliente = { id: 'teste' };

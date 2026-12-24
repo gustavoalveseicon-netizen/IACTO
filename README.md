@@ -6,10 +6,11 @@ Projeto independente com interface React e servidor próprio para comunicação 
 
 - `src/app/`: composição da aplicação, autenticação, layout e tema.
 - `src/features/`: áreas independentes da interface e seus módulos de domínio.
-- `src/shared/`: componentes, API e utilidades usados por mais de um módulo.
+- `src/shared/`: componentes, API, estilos e utilidades usados por mais de um módulo.
 - `src/features/Modulos/`: interfaces organizadas por categoria e módulo.
+- `tests/`: testes de integração da aplicação; testes unitários de domínio ficam em `tests/` junto ao módulo.
 - `server/`, `api/` e `Vercel/`: integração e publicação do backend próprio.
-- `.env.example`: modelo das configurações públicas. Credenciais e chaves permanecem no servidor.
+- `.env.example`: referência a variáveis opcionais do servidor; valores são definidos no ambiente de execução, nunca no frontend.
 
 ## Executar
 

@@ -221,6 +221,8 @@
       if (!raiz) return '';
       const clone = raiz.cloneNode(true);
       clone.querySelectorAll('script, style, svg, noscript, link').forEach(n => n.remove());
+      // O canvas e a paleta repetem a lista de campos e de botões já enviada, e eram a maior parte do prompt.
+      clone.querySelectorAll('#formCanvas, #ctrlTypes').forEach(n => { n.textContent = '(omitido: ver campos e elementos acima)'; });
       const it = document.createNodeIterator(clone, NodeFilter.SHOW_COMMENT);
       const comentarios = [];
       for (let n = it.nextNode(); n; n = it.nextNode()) comentarios.push(n);
@@ -1013,6 +1015,16 @@
         return;
       }
 
+      // Dúvida da Ísis: quadro com título e opções; a resposta continua a conversa.
+      const perguntas = copLerPerguntas(raiz);
+      if (perguntas.length && !raiz.etapas && !raiz.formularios && !raiz.acao) {
+        if (!copAberto()) copAbrir();
+        if (typeof raiz.mensagem === 'string' && raiz.mensagem.trim()) copBolha('Ísis', raiz.mensagem);
+        copPerguntar(perguntas);
+        if (copVoz.porVoz) copFalar(perguntas.map(p => p.pergunta || p.titulo).join(' '), copVozReabrirParaResposta);
+        return;
+      }
+
       // Despacho pelo FORMATO da resposta, não por `cop.destino`: o mesmo
       // painel atende campos, plano de fluxo, ação e conversa, e o usuário
       // troca de assunto sem avisar. Preso ao destino, um pedido de fluxo
@@ -1022,15 +1034,21 @@
         && (c.tipoCampo !== undefined || c.nome !== undefined || c.legenda !== undefined);
       const listaCampos = Array.isArray(raiz) ? raiz
         : (raiz && Array.isArray(raiz.campos) ? raiz.campos : null);
-      if (listaCampos && listaCampos.length && listaCampos.every(ehCampo)) {
+      const ajuste = aiEhAjuste(raiz) ? raiz : null;
+      if (ajuste || (listaCampos && listaCampos.length && listaCampos.every(ehCampo))) {
         try {
           // Pedido de formulário feito fora do editor: abre um em branco antes
           // de aplicar, senão os campos não teriam onde entrar.
           const editorAberto = $('screenEditor').style.display !== 'none';
           const rascunho = iaEditor.ativo;   // formulário do rascunho no editor embutido
-          if (!editorAberto && !rascunho) novoFormularioEmBranco();
+          if (!editorAberto && !rascunho) {
+            if (ajuste && (ajuste.alterar?.length || ajuste.excluir?.length)) {
+              throw new Error('Abra o formulário antes de alterar ou excluir campos.');
+            }
+            novoFormularioEmBranco();
+          }
           const protegidos = rascunho ? (iaEditor.formularios.get(rascunho) || {}).baseIds : null;
-          const msg = aiAplicarCampos(listaCampos, campos.length > 0, protegidos);
+          const msg = aiAplicarCampos(ajuste || listaCampos, campos.length > 0, protegidos);
           if (rascunho) iaGuardarEditor();   // leva ao plano e propaga às etapas seguintes
           const novos = campos.filter(c => c.campoNovoIA).length;
           copBolha('Ísis', msg

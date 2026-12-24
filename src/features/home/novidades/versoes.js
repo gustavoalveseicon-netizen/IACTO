@@ -3,6 +3,17 @@
 // `publicadoEm` fica em AAAA-MM-DD e é mostrado como DD/MM/AAAA.
 export const VERSOES = [
   {
+    versao: '1.22',
+    titulo: 'Ísis no centro da Home',
+    publicadoEm: '2026-12-23',
+    resumo: 'A Home ganhou um chat da Ísis no centro, entre as boas-vindas e os painéis.',
+    itens: [
+      'Pergunte onde fica uma tela e abra direto pelo chat.',
+      'Conecte sua conta à Ísis para perguntas avançadas.',
+      'Toda a Home cabe em uma tela, sem rolagem, em computadores.',
+    ],
+  },
+  {
     versao: '1.21',
     titulo: 'Acesso rápido aos módulos',
     publicadoEm: '2026-12-10',

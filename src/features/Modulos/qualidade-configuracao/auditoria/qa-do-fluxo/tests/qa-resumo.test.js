@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { organizarDiagnostico } from '../src/features/Modulos/qualidade-configuracao/auditoria/qa-do-fluxo/isis/resumo.js';
+import { organizarDiagnostico } from '../isis/resumo.js';
 
 function resultado(classificacao, severidade = null, impactoCliente = null) {
   return { parcial: false, itens: [{ id: 'campo:3:42', titulo: 'Análise / TXT_SERVICO', evidencias: ['E2'] }],

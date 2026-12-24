@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { responderIsis } from '../src/features/organizacao-tarefas/lib/isis.js';
-import { estadoInicial } from '../src/features/organizacao-tarefas/lib/modelo.js';
-import { reduzir } from '../src/features/organizacao-tarefas/lib/reducer.js';
+import { responderIsis } from '../lib/isis.js';
+import { estadoInicial } from '../lib/modelo.js';
+import { reduzir } from '../lib/reducer.js';
 
 const HOJE = '2026-12-16';
 const gustavo = { id: 'gustavo-berreto', nome: 'Gustavo Barreto' };

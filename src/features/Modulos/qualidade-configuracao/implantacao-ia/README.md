@@ -15,7 +15,7 @@ A tela original roda em um quadro (iframe) da mesma origem, para manter telas, e
 | `servidor/rotas.js` | Liga as rotas do módulo à sessão do IACTO-REACT |
 | `servidor/legado/` | Rotas do servidor original: proxy ACTO, Copilot, provedores de IA, skills, planejamento, BPMN e leitura de documentos |
 | `python/` | `extrair-form-padrao.py` |
-| `testes/` | Testes do módulo original e das rotas |
+| `tests/` | Testes do módulo original e das rotas |
 
 ## Rotas
 
@@ -80,6 +80,38 @@ Na clonagem de fluxo, os formulários das etapas recebem o nome `FOR_<ETAPA>_<fl
 
 **Ctrl** (ou Shift) + clique seleciona vários campos; **Ctrl+A** marca todos, **Esc** desmarca e **Delete** exclui (com confirmação). Arrastar um selecionado move o grupo, na mesma ordem. No painel, largura, deslocamento, obrigatório, oculto, habilitado, condição de edição, máscara (caixas de texto) e PDF valem para todos; nome, legenda e dica continuam de cada campo. Legendas, estilo, copiar e excluir ficam na barra abaixo do formulário.
 
+## Ísis e o consumo de tokens
+
+Ao mexer nos campos, a Ísis devolve só o que muda (`{"criar":[],"alterar":[],"excluir":[]}`), não o formulário inteiro. Um campo omitido nunca é apagado, e só os campos realmente alterados são enviados ao salvar. A lista atual vai no pedido em uma linha por campo, o HTML da tela omite o canvas e a paleta, e criar ou alterar campos não exige ler skill antes.
+
+## Só alertas
+
+**Clonar: Só alertas** leva os alertas do fluxo aberto (e, se marcado, os eventos) para um fluxo que já existe, neste ou em outro cliente/ambiente. Etapas e campos são casados pelo nome (sem diferenciar acento e espaço), lendo os formulários e também a lista de tags do fluxo (a mesma pesquisa de campos do ACTO). A prévia mostra todas as etapas, com "Sem alertas" onde não há nenhum, e separa os **Alertas do fluxo**, que não são de etapa e são gravados sem `codEtapa`. Ela é organizada por etapa: cada alerta é um subtítulo ("Alerta 1" + nome) com a tabela de onde cada ID entra (assunto, corpo, anexos do formulário, destinatários, critério de data, condições), mostrando o ID antigo e o novo de cada campo. O relatório segue a mesma organização. Cada etapa tem uma caixa de seleção (e há "Marcar todas"): só as marcadas são clonadas. Um alerta igual no destino (nome, etapa e função de disparo) não é recriado: a prévia avisa que ele já existe e que só os IDs serão conectados.
+
+Cada alerta do destino na etapa é conferido, mesmo sem igual na origem, contra as tags oficiais do fluxo (`Formulario/listarFormularioTag`): texto `{ETAPA/CAMPO}` sem ID, com ID errado ou fora de `tagsFormCampo` é reconhecido e ligado sem trocar o resto do texto. O cabeçalho da etapa mostra quantos há na origem e no destino. Um alerta existente recebe as condições que faltam ("Gerenciar condições") e troca IDs que ainda apontem para a origem (`AtualizarAlerta`). No fim sai o relatório.
+
+Quando o ACTO apaga as `{tags}` e sobram só os rótulos, o texto do destino é comparado com o da origem:
+
+- texto igual, sem os campos: recebe o texto da origem com os IDs do destino;
+- rótulo vazio (`Nome do Serviço:`): o campo é colocado logo depois dele, com o que os outros alertas ensinam sobre cada rótulo;
+- texto diferente: nada é trocado, a menos que você marque **Usar o texto da origem** naquele alerta.
+
+A prévia lista os campos que há no texto da origem e do destino. **Baixar diagnóstico** salva um JSON com os dois textos (sem e-mails e arquivos) para conferir quando a prévia não bater com o ACTO.
+
+Nesta clonagem e na clonagem completa, a condição passa a apontar para o campo, a etapa, o formulário e a opção (Combo/Radio, pela descrição) do fluxo novo.
+
+## Nomes dos formulários
+
+**Fluxo: Nomes dos formulários** renomeia os formulários do fluxo aberto para `FOR_<ETAPA>_<fluxo sem FLX_>`, com prévia editável. Grava pelo mesmo caminho do "Salvar Formulário" e confere o nome no ACTO.
+
+## Dúvidas da Ísis
+
+Quando falta algo que muda o resultado (etapa, campo, cliente, quem executa, opção), a Ísis devolve `{"perguntas":[{"titulo","pergunta","opcoes":[{"rotulo","descricao"}],"multipla"}]}` e o chat mostra um quadro com o título, as opções, um campo "Outra resposta" e os botões **Enviar resposta** e **Pular**. A escolha segue a mesma conversa (`31-isis-perguntas.js`). O chat da Ísis da Home e da Inteligência Organizacional usa o mesmo quadro (`CartaoPergunta.jsx`).
+
+## Abrir um fluxo pelo chat do IACTO
+
+"Abra o fluxo boca de lobo em Osasco Inteligente", no chat da Home ou no assistente, abre este módulo, escolhe o cliente e abre o fluxo (`32-isis-rota.js`). Se a Ísis do IACTO já estiver conectada, a sessão ACTO vai junto; senão, a rota espera o login. Com mais de um cliente ou fluxo parecido, mostra a lista para escolher. Nada é alterado no ACTO.
+
 ## Limites
 
 - Gerar imagem ou PDF do fluxo usa o Edge ou o Chrome instalado na máquina. Na Vercel não há navegador: use o formato `.bpmn`.
@@ -97,7 +129,7 @@ python python/extrair-form-padrao.py "form padrao.har" [codFormulario] [saida.js
 ## Testes
 
 ```sh
-node --test "src/features/Modulos/qualidade-configuracao/implantacao-ia/testes/*.test.*"
+node --test "src/features/Modulos/qualidade-configuracao/implantacao-ia/tests/*.test.*"
 ```
 
 Os testes usam um ACTO simulado. O uso com ACTO, Copilot e provedores de IA reais precisa ser conferido com credenciais.

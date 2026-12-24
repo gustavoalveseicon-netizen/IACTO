@@ -1,5 +1,5 @@
 /* MODO ESCURO · Automação (lista de ferramentas e Verificação de OS duplicada). Toda regra começa com  .app[data-tema="escuro"].
-   O cabeçalho e os cartões da lista vêm de ../../../components/tema-escuro/categoria.css; a tela da Verificação de OS duplicada
+   O cabeçalho e os cartões da lista vêm de src/shared/styles/categoria.css; a tela da Verificação de OS duplicada
    reaproveita as classes aos-* de ../../../monitoracao-saude-ambiente/acompanhamento-os/tema-escuro/escuro.css. */
 
 /* ── Lista de ferramentas ── */

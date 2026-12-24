@@ -17,6 +17,9 @@
 .app[data-tema="escuro"] .io-isis-msg--user .io-isis-bolha { border-color: rgba(59, 140, 255, .55); color: var(--t-texto); background: rgba(59, 140, 255, .24); }
 .app[data-tema="escuro"] .io-isis-msg--nota .io-isis-bolha { border-color: var(--io-aviso-borda); color: var(--io-aviso-texto); background: var(--io-aviso-fundo); }
 .app[data-tema="escuro"] .io-isis-msg--erro .io-isis-bolha { border-color: var(--io-erro-borda); color: var(--io-erro-texto); background: var(--io-erro-fundo); }
+.app[data-tema="escuro"] .isis-pergunta, .app[data-tema="escuro"] .isis-pergunta-opcao, .app[data-tema="escuro"] .isis-pergunta-outra { border-color: var(--t-borda-forte); color: var(--t-texto); background: var(--t-superficie); }
+.app[data-tema="escuro"] .isis-pergunta-opcao:has(input:checked) { border-color: #3b8cff; background: rgba(59, 140, 255, .2); }
+.app[data-tema="escuro"] .isis-pergunta-opcao small { color: var(--t-texto-3); }
 
 /* Rodapé: conta, modelo e caixa de texto */
 .app[data-tema="escuro"] .io-isis-conta,

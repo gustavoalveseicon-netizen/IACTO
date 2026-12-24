@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { abasDoUsuario, paginaInicialDoUsuario, podeAbrir } from '../src/app/autenticacao/acessoAbas.js';
-import { usuarioPorId, exigeSenha, senhaConfere } from '../src/app/autenticacao/usuariosTeste.js';
+import { abasDoUsuario, paginaInicialDoUsuario, podeAbrir } from '../acessoAbas.js';
+import { usuarioPorId, exigeSenha, senhaConfere } from '../usuariosTeste.js';
 
 test('Gustavo e Isis pedem senha; Douglas e Matheus entram sem senha de teste', () => {
   assert.equal(exigeSenha('gustavo-berreto') && exigeSenha('isis-almeida'), true);

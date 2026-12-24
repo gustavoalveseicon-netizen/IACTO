@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { revisarRelatorio, aplicarVereditos } from '../src/features/Modulos/qualidade-configuracao/auditoria/qa-do-fluxo/isis/revisao.js';
-import { qaAnalisar } from '../src/features/Modulos/qualidade-configuracao/auditoria/qa-do-fluxo/original/analise.js';
-import { revisarBloco } from '../server/qaFluxo/isis/revisaoEtapa.js';
+import { revisarRelatorio, aplicarVereditos } from '../isis/revisao.js';
+import { qaAnalisar } from '../original/analise.js';
+import { revisarBloco } from '../../../../../../../server/qaFluxo/isis/revisaoEtapa.js';
 
 const etapa = (codEtapa, nome, dados = {}) => ({ codEtapa, nome, sequencia: codEtapa, campos: [{ nome: 'CAMPO', codCampo: 2 }],
   integracoes: {}, alertas: [], eventos: [], estruturaAdm: { encontrada: true, vazia: false }, estruturaExe: { encontrada: true, vazia: false },

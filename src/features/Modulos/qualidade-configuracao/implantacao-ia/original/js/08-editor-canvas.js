@@ -25,6 +25,28 @@
       el.scrollIntoView({ block: 'nearest' });
     }
 
+    // Campos do formulário prontos para o editor (formRaw fica só com os metadados,
+    // exatamente como o vm.formulario do editor nativo do ACTO).
+    async function lerCamposEditor(codForm) {
+      const r2 = await fetch(ACTO + '/api/Formulario/PesquisarCampos?codFormulario=' + codForm + '&configMode=true');
+      if (!r2.ok) { const t2 = await r2.text().catch(() => ''); throw new Error('Campos HTTP ' + r2.status + ': ' + t2.slice(0, 200)); }
+      const d2 = await r2.json();
+      const raw = d2.data || d2 || [];
+      let lista;
+      if (Array.isArray(raw)) lista = raw;
+      else if (raw.camposformulario) lista = raw.camposformulario;
+      else {
+        const k = Object.keys(raw).find(k => Array.isArray(raw[k]) && raw[k][0]?.codFormularioCampo !== undefined);
+        if (k) lista = raw[k];
+        else throw new Error('Estrutura de campos não reconhecida. Keys: ' + JSON.stringify(Object.keys(raw)).slice(0, 200));
+      }
+      if (!lista.length) throw new Error('API retornou 0 campos para codFormulario=' + codForm);
+      const hidr = await embutirOpcoesInternas(lista, { preservarIds: true, somenteInternas: true });
+      if (hidr.falhas.length) throw new Error('Não foi possível carregar as opções: ' + hidr.falhas.join('; '));
+      normalizarCamposEditor(lista);
+      return lista;
+    }
+
     // ── carrega e abre formulário ─────────────────────────────────────────────
     async function openForm(etapa) {
       const codForm = etapa.codFormulario || (etapa.formulario?.codFormulario);
@@ -48,27 +70,7 @@
 
         // Campos
         showOv('Carregando campos...');
-        const r2 = await fetch(ACTO + '/api/Formulario/PesquisarCampos?codFormulario=' + codForm + '&configMode=true');
-        console.log('[openForm] PesquisarCampos status=', r2.status);
-        if (!r2.ok) { const t2 = await r2.text().catch(() => ''); throw new Error('Campos HTTP ' + r2.status + ': ' + t2.slice(0, 200)); }
-        const d2 = await r2.json();
-        const raw = d2.data || d2 || [];
-        console.log('[openForm] d2.result=', d2.result, 'raw type=', typeof raw, 'isArray=', Array.isArray(raw), 'length=', Array.isArray(raw) ? raw.length : 'N/A');
-
-        // Extrai array de campos (formRaw fica só com os metadados do formulário,
-        // exatamente como o vm.formulario do editor nativo do ACTO)
-        let novosCampos;
-        if (Array.isArray(raw)) novosCampos = raw;
-        else if (raw.camposformulario) novosCampos = raw.camposformulario;
-        else {
-          const k = Object.keys(raw).find(k => Array.isArray(raw[k]) && raw[k][0]?.codFormularioCampo !== undefined);
-          if (k) novosCampos = raw[k];
-          else throw new Error('Estrutura de campos não reconhecida. Keys: ' + JSON.stringify(Object.keys(raw)).slice(0, 200));
-        }
-        if (!novosCampos.length) throw new Error('API retornou 0 campos para codFormulario=' + codForm);
-        const hidr = await embutirOpcoesInternas(novosCampos, { preservarIds: true, somenteInternas: true });
-        if (hidr.falhas.length) throw new Error('Não foi possível carregar as opções: ' + hidr.falhas.join('; '));
-        normalizarCamposEditor(novosCampos);
+        const novosCampos = await lerCamposEditor(codForm);
         // Só troca o formulário aberto depois de toda a leitura necessária.
         formRaw = novoFormRaw;
         campos = novosCampos;

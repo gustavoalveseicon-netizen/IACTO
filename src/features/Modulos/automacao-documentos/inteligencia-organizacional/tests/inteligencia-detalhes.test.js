@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-const BASE = '../src/features/Modulos/automacao-documentos/inteligencia-organizacional/';
+const BASE = '../';
 const { ErroHttp } = await import(BASE + 'services/actoEstruturas.js');
 const { acharNo, caminhoAte, contarNos, idsAntecessores, idsComFilhos, idsVisiveis, reconciliarArvore, todosIds } = await import(BASE + 'lib/arvoreDetalhes.js');
 const { filtrarLinhas, janelaDePaginas, ordenarLinhas, paginarLinhas, textoRodape } = await import(BASE + 'lib/tabelaDetalhes.js');

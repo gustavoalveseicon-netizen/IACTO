@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { reduzir } from '../src/features/organizacao-tarefas/lib/reducer.js';
-import { estadoInicial, USUARIO_LOCAL } from '../src/features/organizacao-tarefas/lib/modelo.js';
-import { indiceNaEtapa, tarefasDaEtapa } from '../src/features/organizacao-tarefas/components/kanban/posicao.js';
+import { reduzir } from '../lib/reducer.js';
+import { estadoInicial, USUARIO_LOCAL } from '../lib/modelo.js';
+import { indiceNaEtapa, tarefasDaEtapa } from '../components/kanban/posicao.js';
 
 function quadroComTarefas() {
   const base = { autor: USUARIO_LOCAL.id, autorNome: USUARIO_LOCAL.nome, agora: '2026-01-01T10:00:00.000Z' };

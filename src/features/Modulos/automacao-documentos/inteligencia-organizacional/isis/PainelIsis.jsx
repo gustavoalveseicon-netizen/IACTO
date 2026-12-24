@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Copy, ExternalLink, Link2, LogOut, Send, Square } from 'lucide-react';
-import { MODELO_PADRAO, enderecoAutorizacao, lerResposta, limitarCaracteres, limitarTurnos, montarSistema } from '../lib/isis.js';
+import { MODELO_PADRAO, enderecoAutorizacao, extrairPerguntas, lerResposta, limitarCaracteres, limitarTurnos, montarSistema } from '../lib/isis.js';
+import CartaoPergunta from './CartaoPergunta.jsx';
 import { coletarContexto } from '../lib/contextoIsis.js';
 import { conversar, consultarAutorizacao, consultarStatus, desconectar, iniciarConexao, listarModelos } from '../services/isisService.js';
 import { montarSistemaGeral } from '../../../../assistente/conhecimento.js';
@@ -42,7 +43,7 @@ function hostDe(endereco) {
   try { return new URL(endereco).host; } catch { return 'eicon.ghe.com'; }
 }
 
-export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoGeral = false, guiaGeral = '', perguntaInicial = '', onEstadoConexao, podeSugerirDestino, onAbrirDestino, areasBiblioteca }) {
+export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoGeral = false, guiaGeral = '', perguntaInicial = '', onEstadoConexao, podeSugerirDestino, onAbrirDestino, areasBiblioteca, onConversa, controle }) {
   const mem = memoriaDe(`${sessao.token}|${cliente?.id ?? cliente?.valor ?? ''}`, modoGeral);
   const [fase, setFase] = useState('verificando');
   const [login, setLogin] = useState('');
@@ -71,7 +72,7 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoG
     mem.mensagens = funcao(mem.mensagens).slice(-MAX_BOLHAS);
     if (ativo.current) setMensagens(mem.mensagens);
   };
-  const adicionar = (quem, texto, tipo = 'isis', destino = null) => trocarMensagens((atual) => [...atual, { id: ++sequencia, quem, texto, tipo, destino }]);
+  const adicionar = (quem, texto, tipo = 'isis', destino = null, perguntas = null) => trocarMensagens((atual) => [...atual, { id: ++sequencia, quem, texto, tipo, destino, perguntas }]);
   const pararPoll = () => { clearTimeout(timer.current); timer.current = null; };
 
   // Fechar o painel desmonta o componente: o código de autorização e a resposta em andamento deixam de valer.
@@ -217,14 +218,16 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoG
     voltarDesconectado();
   }
 
-  async function enviar() {
-    const texto = rascunho.trim();
+  async function enviar(valor = rascunho) {
+    const texto = valor.trim();
     if (!texto || ocupado) return;
+    // resposta de um quadro não apaga o que a pessoa está digitando
+    const limparRascunho = () => { if (valor === rascunho) setRascunho(''); };
     if (fase !== 'conectado') return adicionar('Ísis', 'Conecte sua conta do GitHub da Eicon primeiro.', 'erro');
     const sugestao = modoGeral ? [...mem.mensagens].reverse().find(mensagem => mensagem.destino) : null;
     const respostaSugestao = sugestao ? interpretarMensagem(texto, sugestao.destino) : null;
     if (respostaSugestao?.tipo === 'confirmar' || respostaSugestao?.tipo === 'cancelar') {
-      setRascunho('');
+      limparRascunho();
       adicionar('Você', texto, 'user');
       responderDestino(sugestao, respostaSugestao.tipo === 'confirmar');
       return;
@@ -236,7 +239,7 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoG
     const dadosTela = modoGeral ? null : coletarContexto({ contexto, usuario: sessao.usuario });
     if (!modoGeral && !dadosTela) return adicionar('Ísis', 'Abra a lista de estruturas ou o detalhe de uma estrutura para conversar com a Ísis.', 'erro');
 
-    setRascunho('');
+    limparRascunho();
     setOcupado(true);
     setParcial('');
     setAnuncio('Pedido enviado, aguardando a Ísis.');
@@ -263,13 +266,15 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoG
         if (r.status === 409 && ativo.current) voltarDesconectado();
         return adicionar('Ísis', r.d?.error || 'Falha ao falar com a Ísis.', 'erro');
       }
-      const resposta = lerResposta(r.d.text);
-      if (!resposta) {
+      const extraida = extrairPerguntas(r.d.text);
+      const resposta = lerResposta(extraida.texto);
+      const perguntas = extraida.perguntas.length ? extraida.perguntas : null;
+      if (!resposta && !perguntas) {
         mem.turnos.pop();
         return adicionar('Ísis', 'A Ísis respondeu sem conteúdo. Reformule o pedido e tente de novo.', 'erro');
       }
       mem.turnos.push({ role: 'assistant', content: r.d.text });
-      adicionar('Ísis', resposta + (r.d.cortado ? '\n\n(A resposta foi cortada no limite do modelo.)' : ''), 'isis', destino);
+      adicionar('Ísis', resposta + (r.d.cortado ? '\n\n(A resposta foi cortada no limite do modelo.)' : ''), 'isis', destino, perguntas);
     } finally {
       if (pedido.current === controlador) pedido.current = null;
       if (ativo.current) { setOcupado(false); setParcial(''); setAnuncio(''); }
@@ -281,6 +286,12 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoG
       evento.preventDefault();
       enviar();
     }
+  }
+
+  function responderPergunta(mensagem, resposta) {
+    if (ocupado) return;
+    trocarMensagens(atual => atual.map(item => item.id === mensagem.id ? { ...item, respondida: resposta } : item));
+    enviar(resposta);
   }
 
   function responderDestino(mensagem, aceitar) {
@@ -298,6 +309,25 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoG
   }[fase];
   // Resposta em texto simples aparece enquanto chega; formato JSON só vira texto no fim, então mostra o tamanho.
   const escrevendo = !parcial ? 'pensando…' : /^\s*[{`]/.test(parcial) ? `escrevendo… ${parcial.length.toLocaleString('pt-BR')} caracteres` : parcial;
+
+  // Quando outra tela mostra a conversa (chat da Home), ela lê daqui e age por `controle`.
+  useEffect(() => {
+    onConversa?.({ mensagens, ocupado, escrevendo });
+  }, [onConversa, mensagens, ocupado, escrevendo]);
+  useEffect(() => {
+    if (!controle) return;
+    controle.current = {
+      enviar,
+      responder: responderPergunta,
+      destino: responderDestino,
+      sair,
+      novaConversa: () => { pedido.current?.abort(); mem.turnos = []; trocarMensagens(() => []); },
+      ensinar: async (explicacao) => {
+        await requisitarBiblioteca(sessao, '/correcoes', { corpo: { explicacao } });
+        avisarMudanca();
+      },
+    };
+  });
 
   return (
     <div className="io-isis">
@@ -331,6 +361,8 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoG
           <div key={m.id} className={`io-isis-msg io-isis-msg--${m.tipo}`}>
             <span className="io-isis-quem">{m.quem}</span>
             <div className="io-isis-bolha">{m.texto}
+              {m.perguntas && <CartaoPergunta perguntas={m.perguntas} respondida={m.respondida} ocupado={ocupado}
+                onResponder={(resposta) => responderPergunta(m, resposta)} />}
               {m.tipo === 'isis' && <EnsinarIsis onSalvar={async (explicacao) => {
                 await requisitarBiblioteca(sessao, '/correcoes', { corpo: { explicacao } });
                 avisarMudanca();
@@ -373,7 +405,7 @@ export default function PainelIsis({ sessao, cliente, contexto, onExpirou, modoG
             <span className="io-isis-dica">{modoGeral ? 'A pergunta, um guia de funcionalidades e trechos da biblioteca da Ísis são enviados ao Copilot corporativo. Não inclua dados sensíveis; a tela não é enviada.' : 'Ctrl+Enter envia. A tela é enviada sem CPF, e-mails e senhas.'}</span>
             <div className="io-isis-botoes">
               {ocupado && <button type="button" className="aos-secondary" onClick={() => pedido.current?.abort()}><Square size={13} aria-hidden="true" />Parar</button>}
-              <button type="button" className="aos-primary" onClick={enviar} disabled={ocupado || !rascunho.trim()}><Send size={14} aria-hidden="true" />Enviar</button>
+              <button type="button" className="aos-primary" onClick={() => enviar()} disabled={ocupado || !rascunho.trim()}><Send size={14} aria-hidden="true" />Enviar</button>
             </div>
           </div>
         </div>

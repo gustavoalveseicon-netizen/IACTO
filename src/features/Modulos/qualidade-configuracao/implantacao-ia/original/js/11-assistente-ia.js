@@ -258,7 +258,17 @@ ${AI_REGRAS_OPCOES}
   maskphonecel (celular), maskrg (RG), masknumber (número), maskdecimal (decimal),
   maskmoney (moeda), maskdate (data digitada). Ex.: campo CPF → "mascara": "maskcpf".
   Sem formato conhecido, omita "mascara".
+- Endereço nunca é um campo só: TXT_CEP (maskcep), TXT_TIPO_LOGRADOURO, TXT_LOGRADOURO, TXT_NUMERO,
+  TXT_COMPLEMENTO, TXT_BAIRRO, TXT_CIDADE, TXT_UF.
 - Liste os campos na ordem lógica de preenchimento.`;
+
+    // Contrato de ajuste: a IA devolve só o que muda, nunca o formulário inteiro.
+    const AI_CONTRATO_AJUSTE = `{"criar":[{"nome":"TXT_NOME_COMPLETO","legenda":"Nome Completo","tipoCampo":2,"largura":6,"obrigatorio":true}],"alterar":[{"codFormularioCampo":123,"legenda":"Novo rótulo"}],"excluir":[124]}
+- Use só as chaves necessárias. NUNCA devolva campo que não muda: o que você não citar fica como está.
+- "alterar": "codFormularioCampo" (ou "campo":"<nome>") + somente as propriedades que mudam (legenda, descricao, obrigatorio, largura, mascara, opcoes).
+- "excluir": códigos ou nomes, só quando eu pedir para remover.
+- "criar": só os campos novos; omita "descricao" vazia. Trocar nome ou tipo de um campo existente = excluir e criar (avise).`;
+    const AI_FORMATO_LINHA = 'uma linha por campo: codFormularioCampo|nome|legenda|tipoCampo|largura|extras';
 
     const AI_TIPOS_VALIDOS = [1, 2, 3, 4, 5, 7, 9, 11, 21];
     const AI_MASCARAS_VALIDAS = ['maskcpf', 'maskcnpj', 'maskcep', 'maskphone', 'maskphonecel', 'maskrg',
@@ -329,17 +339,97 @@ ${AI_REGRAS_OPCOES}
       }));
     }
 
-    // Aplica no canvas a lista de campos devolvida pela IA. Extraída de
+    // Versão enxuta do resumo para o prompt: só o que difere do padrão.
+    function aiLinhasCampos(lista) {
+      const texto = v => (/[|\n\r]/.test(v) ? JSON.stringify(v) : v);
+      return lista.map(c => {
+        const extras = [
+          c.obrigatorio ? 'obrig' : '',
+          c.mascara ? 'mascara=' + c.mascara : '',
+          c.subformulario ? 'subformulario=' + c.subformulario : '',
+          c.origemFonte ? 'fonte=externa' : '',
+          c.descricao ? 'descricao=' + JSON.stringify(c.descricao) : '',
+          c.opcoes && c.opcoes.length
+            ? 'opcoes=' + JSON.stringify(c.opcoes.map(o => (o.descricao === o.valor ? o.descricao : o))) : '',
+        ].filter(Boolean);
+        return [c.codFormularioCampo, c.nome, texto(c.legenda), c.tipoCampo, c.largura, ...extras]
+          .filter(v => v !== undefined).join('|');
+      });
+    }
+
+    // Resposta no formato de ajuste: {"criar":[],"alterar":[],"excluir":[]}.
+    function aiEhAjuste(o) {
+      return !!o && typeof o === 'object' && !Array.isArray(o)
+        && !o.etapas && !o.formularios && !o.acao && !o.consulta
+        && ['criar', 'alterar', 'excluir'].some(k => Array.isArray(o[k]));
+    }
+
+    // Localiza o campo citado pela IA por código, nome ou legenda, sem ambiguidade.
+    function aiAcharCampo(ref) {
+      const alvo = String((ref && typeof ref === 'object' ? ref.codFormularioCampo ?? ref.campo ?? ref.nome : ref) ?? '').trim();
+      const iguais = valor => String(valor ?? '').trim().toLowerCase() === alvo.toLowerCase();
+      let achados = alvo ? campos.filter(c => String(c.codFormularioCampo) === alvo) : [];
+      if (alvo && !achados.length) achados = campos.filter(c => iguais(c.nome));
+      if (alvo && !achados.length) achados = campos.filter(c => iguais(c.legenda));
+      if (achados.length !== 1) {
+        throw new Error(achados.length
+          ? `Há mais de um campo "${alvo}" no formulário: informe o nome do campo. Nada foi alterado.`
+          : `Não achei o campo "${alvo}" no formulário. Nada foi alterado.`);
+      }
+      return achados[0];
+    }
+
+    // Altera só o que veio diferente do resumo atual; devolve se o campo mudou de fato.
+    function aiAlterarCampo(c, item, atual) {
+      const muda = (chave, vazio = '') => item[chave] !== undefined && String(item[chave]) !== String(atual[chave] ?? vazio);
+      const foto = () => JSON.stringify([c.legenda, c.descricao, c.mandatoryActo, c.mandatoryPortal,
+        c.colbsxs, c.colbssm, c.colbsmd, c.colbslg, c.colbsxl, c.mask, c.opcoes, c.origemFonte, c.externo, c.codDomProcesso]);
+      const antes = foto();
+      if (muda('legenda') && c.legenda !== undefined) c.legenda = item.legenda;
+      if (muda('descricao') && c.descricao !== undefined) c.descricao = item.descricao;
+      if (item.obrigatorio !== undefined && !!item.obrigatorio !== atual.obrigatorio) {
+        c.mandatoryActo = c.mandatoryPortal = item.obrigatorio ? 1 : 0;
+      }
+      if (item.largura && muda('largura')) {
+        const w = Math.min(12, Math.max(1, parseInt(item.largura, 10) || 12));
+        c.colbsxs = c.colbssm = c.colbsmd = c.colbslg = c.colbsxl = w;
+      }
+      if (c.codCampo === 2 && muda('mascara')) {
+        c.mask = AI_MASCARAS_VALIDAS.includes(String(item.mascara)) ? String(item.mascara) : '0';
+      }
+      aiAplicarOpcoes(c, item);
+      return foto() !== antes;
+    }
+
+    // Aplica no canvas os campos devolvidos pela IA. Extraída de
     // `generateFormFromAI` para o painel do Copilot poder aplicar a MESMA
-    // resposta — vinda do modal ou colada à mão — sem duplicar a lógica de
-    // criação, alteração e exclusão. Devolve a frase de status; lança quando a
-    // resposta não referencia nada aproveitável.
-    // `protegidos`: ids que ficam mesmo omitidos pela IA (cabeçalho/rodapé do
-    // base no formulário do rascunho — a Ísis não tem como "ver" todos eles).
-    function aiAplicarCampos(parsed, editarAtual, protegidos) {
-      // Valida antes de alterar qualquer campo: erro de contrato não pode
-      // deixar metade da resposta aplicada no canvas.
-      parsed.forEach(aiValidarOpcoes);
+    // resposta — vinda do modal ou colada à mão — sem duplicar a lógica.
+    // Aceita o ajuste {criar, alterar, excluir} ou um array de campos; um array
+    // nunca exclui: omitir um campo não pode apagá-lo. Devolve a frase de
+    // status; lança sem alterar nada quando a resposta não é aproveitável.
+    // `protegidos`: ids que não podem ser excluídos (cabeçalho/rodapé do base
+    // no formulário do rascunho).
+    function aiAplicarCampos(resposta, editarAtual, protegidos) {
+      const objetos = lista => (Array.isArray(lista) ? lista : []).filter(i => i && typeof i === 'object');
+      let criar = [], alterar = [], excluir = [];
+      if (aiEhAjuste(resposta)) {
+        criar = objetos(resposta.criar);
+        alterar = objetos(resposta.alterar);
+        excluir = Array.isArray(resposta.excluir) ? resposta.excluir : [];
+      } else {
+        objetos(resposta).forEach(item => {
+          const existe = editarAtual && item.codFormularioCampo != null
+            && campos.some(c => String(c.codFormularioCampo) === String(item.codFormularioCampo));
+          (existe ? alterar : criar).push(item);
+        });
+      }
+      // Valida e resolve tudo antes de mexer: erro não pode deixar metade aplicada.
+      [...criar, ...alterar].forEach(aiValidarOpcoes);
+      const alvos = alterar.map(item => [aiAcharCampo(item), item]);
+      const remover = new Set(excluir.map(ref => aiAcharCampo(ref)));
+      if (!criar.length && !alvos.length && !remover.size) {
+        throw new Error('A resposta da IA não trouxe nenhuma mudança — nada foi alterado.');
+      }
       const clampW = v => Math.min(12, Math.max(1, parseInt(v, 10) || 12));
       const criarCampoIA = (item, pai, ordem) => {
         let cod = parseInt(item.tipoCampo, 10);
@@ -371,60 +461,27 @@ ${AI_REGRAS_OPCOES}
       // destaque e em duas rodadas o formulário inteiro estaria verde.
       campos.forEach(c => { delete c.campoNovoIA; });
 
-      let statusMsg = '';
-      if (editarAtual) {
-        // ── modo edição: atualiza mantidos, exclui omitidos, cria novos ──
-        // `Object.create(null)`, não `{}`: `codFormularioCampo` vem de texto
-        // COLADO pelo usuário no painel do Copilot. Com a chave "__proto__" o
-        // `porId[...]` devolveria `Object.prototype`, o ramo de "campo
-        // existente" entraria e as escritas abaixo marcariam TODO objeto do
-        // editor como `campoAlterado` — e o próximo salvamento mandaria ao ACTO
-        // alterações que ninguém pediu.
-        const porId = Object.create(null);
-        campos.forEach(c => porId[String(c.codFormularioCampo)] = c);
-        const mantidos = new Set();
-        const itensNovos = [];
-        let alterados = 0;
-        parsed.forEach(item => {
-          const c = item.codFormularioCampo != null ? porId[String(item.codFormularioCampo)] : null;
-          if (c) {
-            mantidos.add(String(c.codFormularioCampo));
-            if (item.legenda !== undefined && c.legenda !== undefined) c.legenda = item.legenda;
-            if (item.descricao !== undefined && c.descricao !== undefined) c.descricao = item.descricao;
-            if (item.obrigatorio !== undefined) c.mandatoryActo = c.mandatoryPortal = item.obrigatorio ? 1 : 0;
-            if (item.largura) {
-              const w = clampW(item.largura);
-              c.colbsxs = c.colbssm = c.colbsmd = c.colbslg = c.colbsxl = w;
-            }
-            if (c.codCampo === 2 && item.mascara !== undefined) {
-              c.mask = AI_MASCARAS_VALIDAS.includes(String(item.mascara)) ? String(item.mascara) : '0';
-            }
-            aiAplicarOpcoes(c, item);
-            c.campoAlterado = true;
-            alterados++;
-          } else {
-            itensNovos.push(item);
-          }
-        });
-        if (!mantidos.size && !itensNovos.length) throw new Error('A resposta da IA não referencia nenhum campo válido — nada foi alterado.');
-        const antes = campos.length;
-        campos = campos.filter(c => mantidos.has(String(c.codFormularioCampo))
-          || (protegidos && protegidos.has(c.codFormularioCampo)));
-        const excluidos = antes - campos.length;
-        if (selCampo && !campos.includes(selCampo)) { selCampo = null; clearProps(); }
-        selCampos = selCampos.filter(c => campos.includes(c));
-        renderMultiBar();
-        const pais = campos.map(c => parseInt(c.codFormularioCampoPai, 10) || 0);
-        const paiNovo = (pais.length ? Math.max(...pais) : 0) + 1;
-        itensNovos.forEach((item, i) => campos.push(criarCampoIA(item, paiNovo, i + 1)));
-        statusMsg = alterados + ' alterado(s), ' + excluidos + ' excluído(s), ' + itensNovos.length + ' criado(s).';
-      } else {
-        // ── modo criação: todos os campos na MESMA seção (uma linha nova) ──
-        const paisExistentes = campos.map(c => parseInt(c.codFormularioCampoPai, 10) || 0);
-        const paiUnico = (paisExistentes.length ? Math.max(...paisExistentes) : 0) + 1;
-        parsed.forEach((item, i) => campos.push(criarCampoIA(item, paiUnico, i + 1)));
-        statusMsg = parsed.length + ' campo(s) gerados e adicionados na mesma seção.';
-      }
+      // Só o que mudou de fato é marcado, para o salvamento não reenviar o resto ao ACTO.
+      const atuais = aiResumoFormularioAtual();
+      let alterados = 0;
+      alvos.forEach(([c, item]) => {
+        if (!aiAlterarCampo(c, item, atuais[campos.indexOf(c)])) return;
+        c.campoAlterado = true;
+        alterados++;
+      });
+      const antes = campos.length;
+      campos = campos.filter(c => !remover.has(c) || (protegidos && protegidos.has(c.codFormularioCampo)));
+      const excluidos = antes - campos.length;
+      if (selCampo && !campos.includes(selCampo)) { selCampo = null; clearProps(); }
+      selCampos = selCampos.filter(c => campos.includes(c));
+      renderMultiBar();
+      // Campos novos vão juntos para uma seção nova no fim.
+      const pais = campos.map(c => parseInt(c.codFormularioCampoPai, 10) || 0);
+      const paiNovo = (pais.length ? Math.max(...pais) : 0) + 1;
+      criar.forEach((item, i) => campos.push(criarCampoIA(item, paiNovo, i + 1)));
+      const statusMsg = editarAtual
+        ? alterados + ' alterado(s), ' + excluidos + ' excluído(s), ' + criar.length + ' criado(s).'
+        : criar.length + ' campo(s) gerados e adicionados na mesma seção.';
 
       buildTree();
       renderCanvas();
@@ -436,6 +493,7 @@ ${AI_REGRAS_OPCOES}
     // em {"campos":[...]}).
     function aiExtrairCampos(bruto) {
       let parsed = iaParseJson(bruto);
+      if (aiEhAjuste(parsed)) return parsed;
       if (parsed && !Array.isArray(parsed)) {
         if (parsed.campos) parsed = parsed.campos;
         else parsed = Object.values(parsed)[0];
@@ -474,12 +532,8 @@ ${AI_REGRAS_OPCOES}
         prompt = `
 Você é um assistente especializado em formulários do sistema ACTO.
 O usuário quer ALTERAR o formulário existente abaixo conforme o pedido dele.
-Seu retorno DEVE SER EXCLUSIVAMENTE um array JSON válido com a lista COMPLETA e FINAL dos campos:
-- Para MANTER ou ALTERAR um campo existente, inclua-o com o MESMO "codFormularioCampo"
-  (você pode alterar legenda, descricao, obrigatorio, largura e opcoes).
-- Para EXCLUIR um campo, simplesmente NÃO o inclua na resposta.
-- Para CRIAR um campo novo, inclua-o com "codFormularioCampo": null e os demais atributos
-  (nome, legenda, descricao, obrigatorio, tipoCampo, largura).
+Seu retorno DEVE SER EXCLUSIVAMENTE um JSON válido, SÓ com o que muda, neste formato:
+${AI_CONTRATO_AJUSTE}
 ${REGRAS}
 
 Pedido do usuário:
@@ -488,8 +542,8 @@ ${dict ? '\nDicionário de Dados:\n' + dict : ''}
 ${layout ? '\nLayout de Referência:\n' + layout : ''}
 ${refCtx}
 
-Formulário atual (JSON):
-${JSON.stringify(resumo)}
+Formulário atual (${AI_FORMATO_LINHA}):
+${aiLinhasCampos(resumo).join('\n')}
       `;
       } else {
         prompt = `

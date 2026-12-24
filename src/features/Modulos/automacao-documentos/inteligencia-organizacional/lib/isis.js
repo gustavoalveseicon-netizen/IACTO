@@ -99,6 +99,43 @@ export function enderecoAutorizacao(uri, host) {
   return `https://${host}/login/device`;
 }
 
+// Dúvidas viram um quadro na conversa (título, opções e outra resposta).
+export const INSTRUCAO_PERGUNTAS = `DÚVIDAS
+Quando faltar algo que muda a resposta, não adivinhe: escreva uma frase curta e termine com um bloco assim, só com o JSON:
+\`\`\`perguntas
+{"perguntas":[{"titulo":"Curto","pergunta":"Qual…?","opcoes":[{"rotulo":"Opção","descricao":"opcional"}],"multipla":false}]}
+\`\`\`
+Até 4 perguntas, 2 a 6 opções, a recomendada primeiro. Detalhe sem importância: assuma e siga.`;
+
+export function normalizarPerguntas(obj) {
+  const lista = Array.isArray(obj?.perguntas) ? obj.perguntas : obj?.pergunta && typeof obj.pergunta === 'object' ? [obj.pergunta] : [];
+  return lista.slice(0, 4).map((p) => ({
+    titulo: String(p?.titulo || '').slice(0, 80),
+    pergunta: String(p?.pergunta || p?.texto || '').slice(0, 400),
+    multipla: Boolean(p?.multipla),
+    opcoes: (Array.isArray(p?.opcoes) ? p.opcoes : []).slice(0, 8)
+      .map((o) => (typeof o === 'string' ? { rotulo: o, descricao: '' } : { rotulo: String(o?.rotulo || ''), descricao: String(o?.descricao || '') }))
+      .filter((o) => o.rotulo),
+  })).filter((p) => p.pergunta || p.titulo);
+}
+
+// Separa o bloco de perguntas do texto da resposta.
+export function extrairPerguntas(texto) {
+  const bruto = String(texto ?? '');
+  const bloco = bruto.match(/```(?:perguntas|json)?\s*(\{[\s\S]*\})\s*```/i) || bruto.match(/^\s*(\{[\s\S]*"perguntas?"[\s\S]*\})\s*$/);
+  if (bloco) {
+    try {
+      const obj = JSON.parse(bloco[1]);
+      const perguntas = normalizarPerguntas(obj);
+      if (perguntas.length) {
+        const resto = [bruto.replace(bloco[0], '').trim(), typeof obj.mensagem === 'string' ? obj.mensagem.trim() : ''];
+        return { texto: resto.filter(Boolean).join('\n\n'), perguntas };
+      }
+    } catch { /* não era JSON: segue como texto */ }
+  }
+  return { texto: bruto, perguntas: [] };
+}
+
 // `contexto`: { linhas: string[], acionaveis: string[], html: string }
 export function montarSistema(contexto, biblioteca = '') {
   const c = contexto || {};
@@ -112,6 +149,8 @@ COMO RESPONDER — obrigatório:
 - Nunca peça nem repita senhas, tokens ou valores marcados com "${MARCA}".
 - Assunto: apenas ACTO, IACTO e este módulo. Fora disso, recuse em uma frase curta.
 - Tom: próximo e tranquilo, sem formalidade e sem emoji. Chame a pessoa pelo primeiro nome (campo "Pessoa logada") de vez em quando, sem exagero.
+
+${INSTRUCAO_PERGUNTAS}
 
 O QUE O MÓDULO TEM
 - Tela 1 · Estruturas Organizacionais: totais no topo, busca, tabela paginada, "Saber mais" (caminhos do integrante), "Ver Detalhes" (abre a Tela 2) e "Exportar Lista" (escolher estruturas e dados e baixar uma planilha CSV).

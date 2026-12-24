@@ -10,7 +10,7 @@ Estilos escuros da lista de ferramentas de Automação e da tela Verificação d
 
 | Seção | O que cobre |
 | --- | --- |
-| Lista de ferramentas | Link "Voltar" (`automacao-voltar`). O cabeçalho e os cartões vêm de `src/features/Modulos/components/tema-escuro/categoria.css`. |
+| Lista de ferramentas | Link "Voltar" (`automacao-voltar`). O cabeçalho e os cartões vêm de `src/shared/styles/categoria.css`. |
 | Verificação de OS duplicada: formulário | Status, datas de abertura (`duplicadas-status`, `duplicadas-periodo`) e a caixa de campos para comparar (`duplicadas-campos`). |
 | Verificação de OS duplicada: indicadores | Os quatro cartões do resultado (`duplicadas-indicador--*`), recoloridos pelas variáveis `--indicador-*`. |
 | Verificação de OS duplicada: grupos | Grupos de OSs repetidas (`duplicadas-grupo`) e o selo de status (`duplicadas-status-badge`). |

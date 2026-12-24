@@ -16,6 +16,29 @@ const destinos = [
 
 const normalizar = (texto) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
+// "Abra o fluxo boca de lobo em Osasco Inteligente": a Ísis percorre o caminho até o fluxo.
+const VERBO = '(?:abr\\w*|me leve (?:ao|para o|no)|me leva (?:ao|para o|no|pro)|vai (?:no|ao|para o|pro)|entr\\w* no)';
+export function interpretarAbertura(texto) {
+  const pergunta = normalizar(texto).replace(/[?!.,;"'“”]+/g, ' ').replace(/ (?:na|no) implantacao(?: ia)?\b/g, '')
+    .replace(/\s+/g, ' ').trim().replace(/ (?:por favor|pra mim|para mim)$/, '');
+  if (/\b(nao|excluir|exclua|apagar|apague|deletar)\b/.test(pergunta)) return null;
+  const clienteAntes = pergunta.match(new RegExp('\\b' + VERBO + ' (?:em|no|na) (.+?) o fluxo (.+)$'));
+  const fluxoDireto = !clienteAntes && pergunta.match(new RegExp('\\b' + VERBO + ' (?:o |a )?fluxo (.+)$'));
+  if (!clienteAntes && !fluxoDireto) return null;
+  let [fluxo, cliente] = clienteAntes ? [clienteAntes[2], clienteAntes[1]] : [fluxoDireto[1], ''];
+  const partes = !clienteAntes && fluxo.match(/^(.+) (?:em|no|na|do cliente) (.+)$/);
+  if (partes) [, fluxo, cliente] = partes;
+  fluxo = fluxo.replace(/^(?:(?:de|do|da|chamado) )+/, '');
+  cliente = cliente.replace(/^(?:(?:cliente|prefeitura municipal|prefeitura|de|do|da) )+/, '');
+  return fluxo && !/^(em|no|na) /.test(fluxo) ? { fluxo, cliente } : null;
+}
+
+// A Implantação IA (mesma aba) lê o pedido; a sessão ACTO da Ísis vai junto para não pedir login de novo.
+export function pedirRota({ fluxo, cliente, sessao }) {
+  window.sessionStorage.setItem('iacto.isis.rota', JSON.stringify({ fluxo, cliente, em: Date.now(),
+    sessao: sessao && { token: sessao.token, username: sessao.usuario, envKey: sessao.ambiente, clientes: sessao.clientes } }));
+}
+
 export function interpretarMensagem(texto, pendente = null) {
   const pergunta = normalizar(texto).replace(/[?!.,;]+/g, ' ').replace(/\s+/g, ' ').trim();
   if (pendente && /^(sim|pode|pode abrir|pode me levar|sim por favor|sim me leve|quero|me leve|abrir)$/.test(pergunta)) return { tipo: 'confirmar', destino: pendente };

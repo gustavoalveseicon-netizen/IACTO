@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import {
-  ArrowRight, BarChart3, Bell, ChevronRight, CircleHelp,
-  ClipboardList, Clock3, FileText, Grid2X2, Megaphone,
-  Plus, Settings2, Star, X, Zap,
+  BarChart3, Bell, ChevronRight, CircleHelp, ClipboardList, Clock3, FileText, Megaphone,
+  Plus, SearchCheck, Settings2, ShieldCheck, Sparkles, Zap,
 } from 'lucide-react';
 import TarefasDaHome from '../components/TarefasDaHome.jsx';
 import NovidadesDialog from '../novidades/NovidadesDialog.jsx';
 import { VERSOES, formatarData } from '../novidades/versoes.js';
+import Assistente from '../../assistente/Assistente.jsx';
 import '../styles/home.css';
 
 const quickActions = [
@@ -14,18 +14,6 @@ const quickActions = [
   { label: 'Indicadores', icon: BarChart3 },
   { label: 'Documentos', icon: FileText },
   { label: 'Suporte', icon: CircleHelp },
-];
-
-const mainModules = [
-  { label: 'Operação', description: 'Abertura e gestão de solicitações', icon: FileText, color: 'blue' },
-  { label: 'Painel de Acompanhamento', description: 'Acompanhe solicitações e atividades', icon: BarChart3, color: 'green' },
-  { label: 'Acompanhamento de OSs', description: 'Visão geral e status das demandas', icon: ClipboardList, color: 'orange' },
-];
-
-const favoriteOptions = [
-  { label: 'Operação', icon: Star },
-  { label: 'Painel de Acompanhamento', icon: BarChart3 },
-  { label: 'Documentos', icon: FileText },
 ];
 
 function HeroIllustration() {
@@ -53,54 +41,43 @@ function SectionTitle({ icon: Icon, children, action, onAction }) {
   return (
     <div className="section-title">
       <h2><Icon size={17} aria-hidden="true" />{children}</h2>
-      {action && <button className="text-action" onClick={onAction}>{action} <ArrowRight size={13} /></button>}
+      {action && <button className="text-action" onClick={onAction}>{action} <ChevronRight size={13} /></button>}
     </div>
   );
 }
 
-function FavoritesDialog({ options, favorites, onSave, onClose }) {
-  const dialogRef = useRef(null);
-  const [selection, setSelection] = useState(favorites);
+export default function HomePage({ onNavigate, usuario, podeAbrir = () => true }) {
+  const [novidadesAbertas, setNovidadesAbertas] = useState(false);
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog.open) dialog.showModal();
-  }, []);
+  const perguntas = [
+    { texto: 'Onde faço o QA do fluxo?', detalhe: 'Auditoria do fluxo', icon: ShieldCheck, cor: 'verde' },
+    { texto: 'Onde ficam minhas tarefas?', detalhe: 'Quadros e prazos', icon: ClipboardList, cor: 'laranja' },
+    { texto: 'Como acesso a Auditoria?', detalhe: 'Qualidade & Configuração', icon: SearchCheck, cor: 'roxo' },
+    { texto: 'Onde fica o Painel de Acompanhamento?', detalhe: 'Solicitações', icon: BarChart3, cor: 'azul' },
+  ];
 
-  function toggle(label) {
-    setSelection((selected) => selected.includes(label) ? selected.filter((item) => item !== label) : [...selected, label]);
-  }
-
-  return (
-    <dialog ref={dialogRef} className="favorites-dialog" onClose={onClose} aria-labelledby="favorites-title" aria-describedby="favorites-description">
-      <div className="dialog-heading">
-        <div><h2 id="favorites-title">Gerenciar favoritos</h2><p id="favorites-description">Escolha seus atalhos para esta prévia. Eles duram até atualizar a página.</p></div>
-        <button className="icon-button" aria-label="Fechar" onClick={() => dialogRef.current.close()}><X size={19} /></button>
-      </div>
-      <div className="favorite-options">
-        {options.map(({ label }) => (
-          <label key={label}><input type="checkbox" checked={selection.includes(label)} onChange={() => toggle(label)} /> {label}</label>
+  const inicio = (perguntar) => (
+    <div className="home-isis-inicio">
+      <span className="home-isis-orbe" aria-hidden="true"><Sparkles size={22} /></span>
+      <strong>Como posso ajudar hoje?</strong>
+      <p>Pergunte onde fica uma tela ou escolha uma sugestão.</p>
+      <div className="home-isis-sugestoes">
+        {perguntas.map(({ texto, detalhe, icon: Icon, cor }) => (
+          <button key={texto} type="button" className={`home-isis-sugestao home-isis-sugestao--${cor}`} onClick={() => perguntar(texto)}>
+            <span><Icon size={17} aria-hidden="true" /></span>
+            <span><b>{texto}</b><small>{detalhe}</small></span>
+          </button>
         ))}
       </div>
-      <div className="dialog-actions">
-        <button className="header-button" onClick={() => dialogRef.current.close()}>Cancelar</button>
-        <button className="header-button header-button--primary" onClick={() => { onSave(selection); dialogRef.current.close(); }}>Salvar favoritos</button>
-      </div>
-    </dialog>
+    </div>
   );
-}
-
-export default function HomePage({ onNavigate, favorites, onSaveFavorites, usuario, podeAbrir = () => true }) {
-  const [managingFavorites, setManagingFavorites] = useState(false);
-  const [novidadesAbertas, setNovidadesAbertas] = useState(false);
-  const favoritosVisiveis = favoriteOptions.filter(({ label }) => podeAbrir(label));
 
   return (
     <div className="home">
       <section className="welcome" aria-labelledby="welcome-title">
         <div className="welcome-copy">
           <span className="eyebrow">BEM-VINDO AO IACTO</span>
-          <h1 id="welcome-title">Bem-vindo ao <span>IACTO!</span> <span className="wave" aria-hidden="true">👋</span></h1>
+          <h1 id="welcome-title">Bem-vindo, <span>{usuario.nome.split(' ')[0]}!</span> <span className="wave" aria-hidden="true">👋</span></h1>
           <p>Encontre seus módulos, acesse documentos, acompanhe novidades e mantenha sua operação organizada.</p>
         </div>
         <HeroIllustration />
@@ -114,18 +91,7 @@ export default function HomePage({ onNavigate, favorites, onSaveFavorites, usuar
         </div>
       </section>
 
-      <section className="primary-section" aria-label="Principais módulos">
-        <SectionTitle icon={Grid2X2} action="Ver todos os módulos" onAction={() => onNavigate('Todos os módulos')}>Principais módulos</SectionTitle>
-        <div className="primary-grid">
-          {mainModules.map(({ label, description, icon: Icon, color }) => (
-            <button key={label} className={`module-card module-card--${color}`} onClick={() => onNavigate(label)}>
-              <span className="module-icon"><Icon size={23} /></span>
-              <span className="module-copy"><strong>{label}</strong><small>{description}</small></span>
-              <ChevronRight className="module-arrow" size={20} />
-            </button>
-          ))}
-        </div>
-      </section>
+      <Assistente embutido usuario={usuario} modulo="Home" onNavegar={onNavigate} inicio={inicio} />
 
       <div className="dashboard-grid">
         <TarefasDaHome usuario={usuario} podeAbrirAba={podeAbrir('Organização de Tarefas')} aoAbrir={() => onNavigate('Organização de Tarefas')} />
@@ -133,18 +99,6 @@ export default function HomePage({ onNavigate, favorites, onSaveFavorites, usuar
         <section className="panel activity-panel">
           <SectionTitle icon={Clock3} action="Ver todas" onAction={() => onNavigate('Atividades recentes')}>Atividades recentes</SectionTitle>
           <div className="empty-state"><span className="empty-icon"><Clock3 size={20} /></span><div><strong>Nenhuma atividade por aqui</strong><p>As atividades aparecerão quando estiverem disponíveis.</p></div></div>
-        </section>
-
-        <section className="panel favorites-panel">
-          <SectionTitle icon={Star} action="Gerenciar" onAction={() => setManagingFavorites(true)}>Favoritos</SectionTitle>
-          <p className="panel-subtitle">Acesse rapidamente o que você mais utiliza.</p>
-          {favorites.length ? (
-            <div className="favorite-grid">
-              {favoritosVisiveis.filter(({ label }) => favorites.includes(label)).map(({ label, icon: Icon }) => (
-                <button key={label} className="favorite-item" onClick={() => onNavigate(label)}><Icon size={19} /><span>{label}</span></button>
-              ))}
-            </div>
-          ) : <p className="empty-note">Nenhum favorito selecionado. Use <button onClick={() => setManagingFavorites(true)}>Gerenciar</button> para adicionar.</p>}
         </section>
 
         <section className="panel news-panel">
@@ -160,7 +114,6 @@ export default function HomePage({ onNavigate, favorites, onSaveFavorites, usuar
         </section>
       </div>
       <footer className="home-footer"><span>IACTO <span className="footer-dot">•</span> Uma nova experiência para sua rotina</span><span><Settings2 size={13} /> Projeto independente · módulos em desenvolvimento</span></footer>
-      {managingFavorites && <FavoritesDialog options={favoritosVisiveis} favorites={favorites} onSave={onSaveFavorites} onClose={() => setManagingFavorites(false)} />}
       {novidadesAbertas && <NovidadesDialog aoFechar={() => setNovidadesAbertas(false)} />}
     </div>
   );

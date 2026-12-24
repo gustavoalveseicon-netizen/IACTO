@@ -247,6 +247,46 @@
       margin-bottom: 2px;
     }
 
+    /* Clonar só os alertas e organizar nomes dos formulários */
+    .sa-intro { font-size: 12px; color: var(--t2); margin-bottom: 12px; line-height: 1.5; }
+    .sa-etapa { border: 1px solid var(--bd); border-radius: var(--r); margin-bottom: 10px; font-size: 12px; }
+    .sa-etapa-hd { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; background: var(--bg); border-bottom: 1px solid var(--bd); font-weight: 600; cursor: pointer; }
+    .sa-etapa-hd input { margin-top: 2px; accent-color: var(--blue); }
+    .sa-etapa-hd input:disabled { cursor: default; }
+    .sa-todas { font-size: 12px; gap: 6px; cursor: pointer; margin-bottom: 8px; }
+    .sa-topico { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+    .sa-num { font-weight: 400; font-size: 11px; color: var(--t3); border: 1px solid var(--bd); border-radius: 10px; padding: 0 7px; margin-right: 6px; white-space: nowrap; }
+    .sa-onde { font-size: 11px; font-weight: 600; color: var(--t3); text-transform: uppercase; margin: 6px 0 2px; }
+    .sa-locais { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .sa-locais th, .sa-locais td { text-align: left; vertical-align: top; padding: 3px 8px; border-top: 1px solid var(--bd); }
+    .sa-locais th { width: 34%; font-weight: 500; color: var(--t2); }
+    .sa-existe { font-size: 12px; margin: 4px 0; padding: 6px 8px; border-left: 3px solid var(--warn); background: var(--bg); }
+    .sa-existe-ligado { border-left-color: var(--ok); }
+    .sa-existe-erro { border-left-color: var(--danger); }
+    .sa-etapa-hd code { font-weight: 400; color: var(--t3); }
+    .sa-etapa-hd .sa-det { font-weight: 400; }
+    .sa-ok::before { content: '✓ '; color: var(--ok); }
+    .sa-falta { color: var(--danger); }
+    .sa-falta::before { content: '✕ '; }
+    .sa-item { padding: 8px 10px; }
+    .sa-item + .sa-item { border-top: 1px solid var(--bd); }
+    .sa-tag { display: inline-block; font-weight: 600; white-space: nowrap; margin-right: 6px; }
+    .sa-criar { color: var(--blue); }
+    .sa-conectar { color: var(--warn); }
+    .sa-ligado, .nf-ok { color: var(--ok); }
+    .sa-sem-etapa, .sa-erro, .nf-erro { color: var(--danger); }
+    .sa-det, .nf-det, .nf-res { display: block; font-size: 11px; color: var(--t3); }
+    .sa-texto { color: var(--warn); }
+    .sa-subst { font-size: 11px; gap: 6px; align-items: flex-start; cursor: pointer; margin: 4px 0; }
+    .sa-diag { margin-right: auto; }
+    .sa-diag[hidden] { display: none; }
+    /* caminho que a Ísis está percorrendo (pedido no chat do IACTO) */
+    .isis-rota { position: fixed; left: 50%; bottom: 18px; z-index: 100000; display: flex; max-width: min(560px, calc(100% - 32px)); align-items: center; gap: 12px; padding: 10px 14px; border-radius: 999px; color: #fff; background: linear-gradient(110deg, #06316c, #0965ec 60%, #7b3ff2); box-shadow: 0 10px 28px rgba(0, 0, 0, .25); font-size: 13px; transform: translateX(-50%); }
+    .isis-rota button { padding: 0; border: 0; color: #fff; background: transparent; cursor: pointer; }
+    .nf-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--bd); }
+    .nf-item > div { flex: 1; min-width: 0; }
+    .nf-item input[type="checkbox"] { margin-top: 20px; accent-color: var(--blue); }
+
     /* Checklist de passos no véu (clone de fluxo). Mesma armadilha do
        [hidden]: a regra explícita garante que ele some de verdade. */
     .ov-ck[hidden] {

@@ -1580,6 +1580,63 @@
     </div>
   </div>
 
+  <!-- MODAL CLONAR SÓ OS ALERTAS PARA UM FLUXO EXISTENTE -->
+  <div class="modal-bg" id="soAlertasModal" onclick="if(event.target===this)fecharSoAlertasModal()">
+    <div class="modal" style="max-width:720px">
+      <div class="modal-hd">
+        <div class="modal-title">Clonar s&oacute; os alertas</div>
+        <button class="mclose" onclick="fecharSoAlertasModal()" aria-label="Fechar">✕</button>
+      </div>
+      <div style="padding:16px 18px;max-height:75vh;overflow-y:auto">
+        <p class="sa-intro">Leva os alertas de <b id="saOrigem"></b> para um fluxo que j&aacute; existe e tem as mesmas
+          etapas. Alerta igual no destino (mesmo nome, etapa e fun&ccedil;&atilde;o) n&atilde;o &eacute; recriado: s&oacute;
+          ligamos as condi&ccedil;&otilde;es e os IDs.</p>
+        <div class="prop-section">
+          <span class="prop-label">Cliente de destino</span>
+          <select class="prop-select" id="saCliente" onchange="saClienteEscolhido()"></select>
+        </div>
+        <div class="prop-section">
+          <span class="prop-label">Fluxo de destino</span>
+          <input class="prop-input" type="text" id="saBusca" placeholder="Pesquisar fluxo ou servi&ccedil;o..."
+            oninput="saFiltrarFluxos()" style="margin-bottom:6px">
+          <select class="prop-select" id="saFluxo" size="6" style="height:auto" onchange="saAnalisar()"></select>
+        </div>
+        <label class="prop-check" style="font-size:12px;gap:6px;cursor:pointer;margin-bottom:10px">
+          <input type="checkbox" id="saEventos" onchange="saAnalisar()" style="accent-color:var(--blue)">
+          Incluir tamb&eacute;m os eventos
+        </label>
+        <div id="saPrevia"></div>
+        <div id="saStatus" role="status" aria-live="polite" style="font-size:12px;color:var(--t2);margin:8px 0"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn-s sa-diag" onclick="saBaixarDiagnostico()" id="btnSoAlertasDiag" hidden
+            title="Salva os textos de origem e destino para conferir">Baixar diagn&oacute;stico</button>
+          <button class="btn-s" onclick="fecharSoAlertasModal()">Cancelar</button>
+          <button class="btn-a" onclick="saExecutar()" id="btnSoAlertas" disabled>Clonar alertas</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ORGANIZAR NOMES DOS FORMULÁRIOS -->
+  <div class="modal-bg" id="nomesFormModal" onclick="if(event.target===this)fecharNomesFormModal()">
+    <div class="modal" style="max-width:640px">
+      <div class="modal-hd">
+        <div class="modal-title">Organizar nomes dos formul&aacute;rios</div>
+        <button class="mclose" onclick="fecharNomesFormModal()" aria-label="Fechar">✕</button>
+      </div>
+      <div style="padding:16px 18px;max-height:75vh;overflow-y:auto">
+        <p class="sa-intro">Padr&atilde;o: <code>FOR_&lt;ETAPA&gt;_&lt;nome do fluxo sem FLX_&gt;</code>. Se um formul&aacute;rio
+          tamb&eacute;m for usado em outro fluxo, o nome muda l&aacute; tamb&eacute;m.</p>
+        <div id="nfLista"></div>
+        <div id="nfStatus" role="status" aria-live="polite" style="font-size:12px;color:var(--t2);margin:8px 0"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn-s" onclick="fecharNomesFormModal()">Fechar</button>
+          <button class="btn-a" onclick="nfExecutar()" id="btnRenomearForms" disabled>Renomear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL COPIAR PARA OUTRO CLIENTE -->
   <div class="modal-bg" id="copiarModal" onclick="if(event.target===this)fecharCopiarModal()">
     <div class="modal" style="max-width:600px">
@@ -3462,6 +3519,8 @@
           <button class="btn-s"
             title="Renomear etapas e definir qual formulário vai em cada etapa" onclick="abrirEtapasModal()">Etapas do
             Fluxo</button>
+          <button class="btn-s" title="Renomear os formulários deste fluxo no padrão FOR_<ETAPA>_<fluxo>"
+            onclick="abrirNomesFormModal()">Nomes dos formul&aacute;rios</button>
           <button class="btn-s" title="Ver, criar e automatizar cópias de campo entre os formulários deste fluxo"
             onclick="abrirCopiasModal()">C&oacute;pias de Campo</button>
           <button class="btn-s" title="Copiar integrações de um formulário para outro, remapeando os campos pelo nome"
@@ -3480,6 +3539,8 @@
             onclick="abrirCopiarModal('fluxo')">Outro cliente</button>
           <button class="btn-s" title="Clonar fluxo para um ambiente diferente (Manaus, Ribeirão das Neves)"
             onclick="abrirClonarEntreAmbientes('fluxo')" style="color:var(--ok);border-color:var(--ok)">Entre ambientes</button>
+          <button class="btn-s" title="Levar só os alertas para um fluxo que já existe (mesmas etapas)"
+            onclick="abrirSoAlertasModal()">S&oacute; alertas</button>
           <div class="ed-sep"></div>
           <button class="btn-s" style="color:var(--blue);border-color:var(--blue)"
             title="Editar este fluxo com a IA — formulários, campos e ações"
@@ -4051,6 +4112,10 @@
   <script src="js/26-clonar-alertas-eventos.js"></script>
   <script src="js/27-relatorio-clone.js"></script>
   <script src="js/28-progresso-clone.js"></script>
+  <script src="js/29-clonar-so-alertas.js"></script>
+  <script src="js/30-organizar-nomes.js"></script>
+  <script src="js/31-isis-perguntas.js"></script>
+  <script src="js/32-isis-rota.js"></script>
   <script src="js/20-integracoes-entidades.js"></script>
   <script src="js/21-invisibilidades-diferencas.js"></script>
   <script src="js/22-alertas-editor-visual.js"></script>

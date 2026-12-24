@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { interpretarMensagem } from '../src/features/assistente/navegacao.js';
-import { montarGuiaIacto, montarSistemaGeral } from '../src/features/assistente/conhecimento.js';
+import { interpretarAbertura, interpretarMensagem } from '../navegacao.js';
+import { montarGuiaIacto, montarSistemaGeral } from '../conhecimento.js';
 
 test('identifica perguntas de navegação e mantém o caminho correto do QA', () => {
   const resultado = interpretarMensagem('Onde eu faço o QA do fluxo?');
@@ -10,6 +10,16 @@ test('identifica perguntas de navegação e mantém o caminho correto do QA', ()
   assert.equal(resultado.destino.pai, 'Auditoria');
   assert.equal(resultado.destino.aba, 'Qualidade & Configuração');
   assert.equal(interpretarMensagem('Onde ficam minhas tarefas?').destino.atual, 'Organização de Tarefas');
+});
+
+test('pedido para abrir um fluxo vira rota de cliente e fluxo', () => {
+  assert.deepEqual(interpretarAbertura('Quero que abra o Fluxo boca de lobo em Osasco inteligente'), { fluxo: 'boca de lobo', cliente: 'osasco inteligente' });
+  assert.deepEqual(interpretarAbertura('Abra o fluxo de poda de árvore do cliente Santos, por favor'), { fluxo: 'poda de arvore', cliente: 'santos' });
+  assert.deepEqual(interpretarAbertura('abre em Osasco o fluxo boca de lobo'), { fluxo: 'boca de lobo', cliente: 'osasco' });
+  assert.deepEqual(interpretarAbertura('abrir o fluxo FLX_CONSTRUCAO_BOCA_LOBO na implantação ia'), { fluxo: 'flx_construcao_boca_lobo', cliente: '' });
+  for (const outra of ['Onde faço o QA do fluxo?', 'abra a exclusão de fluxo em lote', 'não abra o fluxo boca de lobo', 'como abro um chamado?']) {
+    assert.equal(interpretarAbertura(outra), null, outra);
+  }
 });
 
 test('confirmação e cancelamento só se aplicam a um destino pendente', () => {

@@ -26,7 +26,7 @@ O visual escuro de **cada aba** fica na pasta da própria aba, em `tema-escuro/`
 
 | Aba / tela | Pasta |
 | --- | --- |
-| Cartões de todas as categorias (cabeçalho, módulos, aviso) | `src/features/Modulos/components/tema-escuro/` |
+| Cartões de todas as categorias (cabeçalho, módulos, aviso) | `src/shared/styles/categoria.css` |
 | Solicitações | `src/features/Modulos/solicitacoes/tema-escuro/` |
 | Qualidade & Configuração | `src/features/Modulos/qualidade-configuracao/tema-escuro/` |
 | Monitoração & Saúde do Ambiente | `src/features/Modulos/monitoracao-saude-ambiente/tema-escuro/` |

@@ -1,13 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { reduzir } from '../src/features/organizacao-tarefas/lib/reducer.js';
-import { estadoInicial, ETAPAS_PADRAO, USUARIO_LOCAL, dataValida } from '../src/features/organizacao-tarefas/lib/modelo.js';
-import { permissoes } from '../src/features/organizacao-tarefas/lib/permissoes.js';
+import { reduzir } from '../lib/reducer.js';
+import { estadoInicial, ETAPAS_PADRAO, USUARIO_LOCAL, dataValida } from '../lib/modelo.js';
+import { permissoes } from '../lib/permissoes.js';
 import {
   FILTROS_VAZIOS, atividadesRecentes, convitesDoUsuario, estaConcluida, filtrarTarefas, gradeDoMes, notificacoes, ordenarTarefas, progressoTarefa,
   quadrosDoUsuario, situacaoPrazo, somarDias, tarefasPendentes,
-} from '../src/features/organizacao-tarefas/lib/consultas.js';
-import { carregar, salvar, validar } from '../src/features/organizacao-tarefas/services/armazenamento.js';
+} from '../lib/consultas.js';
+import { carregar, salvar, validar } from '../services/armazenamento.js';
 
 const DONO = USUARIO_LOCAL.id;
 let relogio = 0;

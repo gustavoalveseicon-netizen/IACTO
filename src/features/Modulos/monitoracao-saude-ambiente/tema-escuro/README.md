@@ -1,6 +1,6 @@
 # Modo escuro · Monitoração & Saúde do Ambiente
 
-Ajustes escuros da categoria. Os cartões e o cabeçalho já ficam escuros por `src/features/Modulos/components/tema-escuro/categoria.css`; por isso `escuro.css` aqui só tem um comentário e nada específico da categoria foi necessário.
+Ajustes escuros da categoria. Os cartões e o cabeçalho já ficam escuros por `src/shared/styles/categoria.css`; por isso `escuro.css` aqui só tem um comentário e nada específico da categoria foi necessário.
 
 | Arquivo | O que é |
 | --- | --- |

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-const base = '../src/features/Modulos/automacao-documentos/inteligencia-organizacional';
+const base = '..';
 const { ErroHttp } = await import(`${base}/services/actoEstruturas.js`);
 const { mapearExportacao, carregarArvoreExportacao, lerJsTree, lerTreeView } = await import(`${base}/services/exportacaoService.js`);
 const { limparCache } = await import(`${base}/services/estruturasService.js`);

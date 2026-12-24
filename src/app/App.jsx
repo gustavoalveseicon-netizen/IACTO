@@ -46,7 +46,6 @@ export default function App() {
   const [current, setCurrent] = useState(navegacaoInicial.current);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [favorites, setFavorites] = useState([]);
   const [parentCategory, setParentCategory] = useState(navegacaoInicial.parentCategory);
   const [foco, setFoco] = useState(false); // quadro aberto em tela cheia: esconde menu lateral e barra superior
   const CategoryPage = categoryPages[current];
@@ -95,11 +94,10 @@ export default function App() {
     return true;
   }
 
-  // Sair volta ao login e deixa a próxima pessoa começar da Home, sem favoritos nem tela da pessoa anterior.
+  // Sair volta ao login e deixa a próxima pessoa começar da Home, sem a tela da pessoa anterior.
   function sairDaConta() {
     setCurrent('Home');
     setParentCategory(null);
-    setFavorites([]);
     setMobileOpen(false);
     sair();
   }
@@ -118,7 +116,7 @@ export default function App() {
       <div className="workspace">
         {basico && cabecalho}
         <main className={`main-content${current === 'Home' ? ' main-content--home' : ''}`}>
-          {current === 'Home' ? <HomePage onNavigate={navigate} favorites={favorites} onSaveFavorites={setFavorites} usuario={usuario} podeAbrir={(label) => podeAbrir(usuario, label)} /> : CategoryPage ? (
+          {current === 'Home' ? <HomePage onNavigate={navigate} usuario={usuario} podeAbrir={(label) => podeAbrir(usuario, label)} /> : CategoryPage ? (
             <CategoryPage onOpenModule={(label) => navigate(label, current)} modulosPermitidos={usuario.modulos} />
           ) : current === 'Ações em Lote' ? (
             <AcoesLotePage onBack={() => navigate('Solicitações')} />
